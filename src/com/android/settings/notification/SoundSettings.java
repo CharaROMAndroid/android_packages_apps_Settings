@@ -139,6 +139,12 @@ public class SoundSettings extends DashboardFragment implements OnActivityResult
             (SystemSettingSwitchPreference) findPreference("multi_audio_focus_enabled");
         mediaFocusPref.setChecked(mediaFocus);
         updateAmbientMusicPref();
+
+        boolean mediaFocus = Settings.System.getIntForUser(getContext().getContentResolver(),
+            Settings.System.MULTI_AUDIO_FOCUS_ENABLED, 0, UserHandle.USER_CURRENT) != 0;
+        SystemSettingSwitchPreference mediaFocusPref =
+            (SystemSettingSwitchPreference) findPreference("multi_audio_focus_enabled");
+        mediaFocusPref.setChecked(mediaFocus);
     }
 
     private void updateAmbientMusicPref() {
