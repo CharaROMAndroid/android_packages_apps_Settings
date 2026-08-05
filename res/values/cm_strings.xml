@@ -269,4 +269,17 @@
 
     <!-- Our "accountless" Private Space string -->
     <string name="private_space_hide_apps_summary_chara">Hide or lock private apps in a separate space.</string>
+
+    <!-- Timeout entries -->
+    <string name="timeout_summary_never">Never</string>
+    <string name="timeout_summary_1hour">1 hour</string>
+    <string name="timeout_summary_2hours">2 hours</string>
+    <string name="timeout_summary_4hours">4 hours</string>
+    <string name="timeout_summary_8hours">8 hours</string>
+    <string name="timeout_summary_12hours">12 hours</string>
+    <string name="timeout_summary_24hours">24 hours</string>
+    <string name="timeout_summary_36hours">36 hours</string>
+    <string name="timeout_summary_48hours">48 hours</string>
+    <string name="timeout_summary_72hours">72 hours</string>
+
 </resources>
