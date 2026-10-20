@@ -105,8 +105,9 @@ class LineageVersionDetailPreference :
         const val DELAY_TIMER_MILLIS = 500L
 
         const val LINEAGE_VERSION_PROPERTY: String = "ro.chara.build.version"
-        const val PLATLOGO_PACKAGE_NAME: String = "com.android.egg"
-        const val PLATLOGO_ACTIVITY_CLASS: String = "$PLATLOGO_PACKAGE_NAME.paint.PaintActivity"
+        const val PLATLOGO_PACKAGE_NAME: String = "com.android.settings"
+        const val PLATLOGO_ACTIVITY_CLASS: String =
+            "$PLATLOGO_PACKAGE_NAME.deviceinfo.firmwareversion.CharaEasterEggActivity"
     }
 }
 // LINT.ThenChange(LineageVersionDetailPreferenceController.java)

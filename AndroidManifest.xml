@@ -178,6 +178,11 @@
             android:gwpAsanMode="always"
             android:enableOnBackInvokedCallback="true">
 
+        <activity
+            android:name=".deviceinfo.firmwareversion.CharaEasterEggActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Settings.NoActionBar" />
+
         <uses-library android:name="org.apache.http.legacy" />
 
 
