@@ -37,6 +37,14 @@
         android:summary="@string/usb_tethering_subtext"
         settings:keywords="@string/keywords_hotspot_tethering" />
 
+    <ListPreference
+        android:key="usb_tether_mode"
+        android:title="@string/usb_tether_mode_title"
+        android:summary="@string/usb_tether_mode_summary"
+        android:entries="@array/usb_tether_mode_entries"
+        android:entryValues="@array/usb_tether_mode_values"
+        android:persistent="false" />
+
     <SwitchPreferenceCompat
         android:key="enable_bluetooth_tethering"
         android:title="@string/bluetooth_tether_checkbox_text"

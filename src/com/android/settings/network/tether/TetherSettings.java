@@ -44,6 +44,7 @@ import android.os.Handler;
 import android.os.UserHandle;
 import android.os.UserManager;
 import android.provider.SearchIndexableResource;
+import android.provider.Settings;
 import android.text.TextUtils;
 import android.util.Log;
 
@@ -52,6 +53,7 @@ import androidx.annotation.Nullable;
 import androidx.annotation.VisibleForTesting;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.preference.Preference;
+import androidx.preference.ListPreference;
 import androidx.preference.TwoStatePreference;
 
 import com.android.settings.R;
@@ -94,6 +96,12 @@ public class TetherSettings extends RestrictedDashboardFragment
     private static final String KEY_DATA_SAVER_FOOTER = "disabled_on_data_saver";
     @VisibleForTesting
     static final String KEY_TETHER_PREFS_TOP_INTRO = "tether_prefs_top_intro";
+
+    // TetheringConfiguration: 0 = RNDIS, 1 = NCM. Null preserves the device overlay default.
+    private static final String USB_MODE_SETTING = "tether_force_usb_functions";
+    private static final String KEY_USB_MODE = "usb_tether_mode";
+    private static final String USB_MODE_DEFAULT = "-1";
+    private ListPreference mUsbMode;
 
     private static final String TAG = "TetheringSettings";
     private static final boolean DEBUG = Log.isLoggable(TAG, Log.DEBUG);
@@ -204,6 +212,23 @@ public class TetherSettings extends RestrictedDashboardFragment
         mBluetoothRegexs = mTm.getTetherableBluetoothRegexs();
 
         final boolean usbAvailable = mUsbRegexs.length != 0;
+        mUsbMode = findPreference(KEY_USB_MODE);
+        if (mUsbMode != null) {
+            mUsbMode.setVisible(usbAvailable && !Utils.isMonkeyRunning());
+            updateUsbMode();
+            mUsbMode.setOnPreferenceChangeListener((preference, value) -> {
+                if (!(value instanceof String)) return false;
+                final String mode = (String) value;
+                if (!USB_MODE_DEFAULT.equals(mode) && !"0".equals(mode) && !"1".equals(mode)) {
+                    return false;
+                }
+                // Tethering observes this setting and stops active USB tethering when needed.
+                // Do not race the observer with an automatic restart or alter USB data policy.
+                final boolean saved = Settings.Global.putString(mContext.getContentResolver(),
+                        USB_MODE_SETTING, USB_MODE_DEFAULT.equals(mode) ? null : mode);
+                return saved;
+            });
+        }
         final boolean bluetoothAvailable = adapter != null && mBluetoothRegexs.length != 0;
         final boolean ethernetAvailable = (mEm != null);
 
@@ -386,6 +411,12 @@ public class TetherSettings extends RestrictedDashboardFragment
         }
     }
 
+    private void updateUsbMode() {
+        if (mUsbMode == null) return;
+        final String mode = Settings.Global.getString(mContext.getContentResolver(), USB_MODE_SETTING);
+        mUsbMode.setValue("0".equals(mode) || "1".equals(mode) ? mode : USB_MODE_DEFAULT);
+    }
+
     @Override
     public void onStart() {
         super.onStart();
@@ -400,6 +431,7 @@ public class TetherSettings extends RestrictedDashboardFragment
         }
 
 
+        updateUsbMode();
         mStartTetheringCallback = new OnStartTetheringCallback(this);
 
         mMassStorageActive = Environment.MEDIA_SHARED.equals(Environment.getExternalStorageState());
