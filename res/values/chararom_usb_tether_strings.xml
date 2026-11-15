@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="usb_tether_mode_title">USB tethering mode</string>
+    <string name="usb_tether_mode_summary">Choose NCM or RNDIS for older computers. Changing modes stops USB tethering; turn it on again to reconnect.</string>
+    <string-array name="usb_tether_mode_entries">
+        <item>Device default</item>
+        <item>RNDIS (legacy Windows)</item>
+        <item>NCM</item>
+    </string-array>
+    <string-array name="usb_tether_mode_values" translatable="false">
+        <item>-1</item>
+        <item>0</item>
+        <item>1</item>
+    </string-array>
+</resources>
