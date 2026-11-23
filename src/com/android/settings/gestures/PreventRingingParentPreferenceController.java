@@ -27,6 +27,7 @@ import android.net.Uri;
 import android.os.Handler;
 import android.provider.Settings;
 
+import androidx.appcompat.app.AlertDialog;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceScreen;
 
@@ -50,6 +51,7 @@ public class PreventRingingParentPreferenceController extends TogglePreferenceCo
 
     private PrimarySwitchPreference mPreference;
     private SettingObserver mSettingObserver;
+    private AlertDialog mDialog;
 
     public PreventRingingParentPreferenceController(Context context, String preferenceKey) {
         super(context, preferenceKey);
@@ -60,6 +62,39 @@ public class PreventRingingParentPreferenceController extends TogglePreferenceCo
         super.displayPreference(screen);
         mPreference = screen.findPreference(getPreferenceKey());
         mSettingObserver = new SettingObserver(mPreference);
+    }
+
+    @Override
+    public boolean handlePreferenceTreeClick(Preference preference) {
+        if (!getPreferenceKey().equals(preference.getKey())
+                || !isVolumePowerKeyChordSetToHush()) {
+            return false;
+        }
+        if (mDialog != null && mDialog.isShowing()) {
+            return true;
+        }
+        final int value = Settings.Secure.getInt(mContext.getContentResolver(),
+                VOLUME_HUSH_GESTURE, VOLUME_HUSH_VIBRATE);
+        final int checkedItem = value == VOLUME_HUSH_VIBRATE ? 0
+                : value == VOLUME_HUSH_MUTE ? 1 : -1;
+        mDialog = new AlertDialog.Builder(preference.getContext())
+                .setTitle(R.string.gesture_prevent_ringing_title)
+                .setSingleChoiceItems(new CharSequence[] {
+                        mContext.getText(R.string.prevent_ringing_option_vibrate),
+                        mContext.getText(R.string.prevent_ringing_option_mute)
+                }, checkedItem, (dialog, which) -> {
+                    // Choosing a mode enables the shortcut, using the existing secure setting.
+                    if (isVolumePowerKeyChordSetToHush()) {
+                        Settings.Secure.putInt(mContext.getContentResolver(), VOLUME_HUSH_GESTURE,
+                                which == 0 ? VOLUME_HUSH_VIBRATE : VOLUME_HUSH_MUTE);
+                        updateState(preference);
+                    }
+                    dialog.dismiss();
+                })
+                .setNegativeButton(android.R.string.cancel, null)
+                .create();
+        mDialog.show();
+        return true;
     }
 
     @Override
@@ -152,6 +187,10 @@ public class PreventRingingParentPreferenceController extends TogglePreferenceCo
 
     @Override
     public void onStop() {
+        if (mDialog != null) {
+            mDialog.dismiss();
+            mDialog = null;
+        }
         if (mSettingObserver != null) {
             mSettingObserver.unregister(mContext.getContentResolver());
         }
