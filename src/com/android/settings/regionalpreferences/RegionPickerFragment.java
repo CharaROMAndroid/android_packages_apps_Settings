@@ -20,6 +20,10 @@ import android.app.settings.SettingsEnums;
 import android.content.Context;
 import android.os.Bundle;
 import android.provider.Settings;
+import android.view.Menu;
+import android.view.MenuInflater;
+import android.view.MenuItem;
+import android.widget.SearchView;
 
 import androidx.annotation.NonNull;
 
@@ -38,16 +42,71 @@ import java.util.Locale;
 
 // LINT.IfChange
 @SearchIndexable(forTarget = SearchIndexable.ALL & ~SearchIndexable.ARC)
-public class RegionPickerFragment extends DashboardFragment{
+public class RegionPickerFragment extends DashboardFragment
+        implements SearchView.OnQueryTextListener {
 
     private static final String TAG = "RegionPickerFragment";
     private static final String KEY_PREFERENCE_SYSTEM_REGION_LIST = "system_region_list";
     private static final String KEY_PREFERENCE_SYSTEM_REGION_SUGGESTED_LIST =
             "system_region_suggested_list";
 
+    private static final String STATE_SEARCH_QUERY = "region_search_query";
+    private static final String STATE_SEARCH_EXPANDED = "region_search_expanded";
+    private SystemRegionSuggestedListPreferenceController mSuggestedListPreferenceController;
+    private SystemRegionAllListPreferenceController mSystemRegionAllListPreferenceController;
+    private SearchView mSearchView;
+    private String mSearchQuery = "";
+    private boolean mSearchExpanded;
+
     @Override
     public void onCreate(@NonNull Bundle icicle) {
         super.onCreate(icicle);
+        setHasOptionsMenu(true);
+        if (icicle != null) {
+            mSearchQuery = icicle.getString(STATE_SEARCH_QUERY, "");
+            mSearchExpanded = icicle.getBoolean(STATE_SEARCH_EXPANDED);
+        }
+    }
+
+    @Override
+    public void onCreateOptionsMenu(@NonNull Menu menu, @NonNull MenuInflater inflater) {
+        super.onCreateOptionsMenu(menu, inflater);
+        inflater.inflate(R.menu.language_selection_list, menu);
+        MenuItem item = menu.findItem(R.id.locale_search_menu);
+        mSearchView = (SearchView) item.getActionView();
+        mSearchView.setQueryHint(getText(R.string.search_region_hint));
+        mSearchView.setMaxWidth(Integer.MAX_VALUE);
+        if (mSearchExpanded || !mSearchQuery.isEmpty()) {
+            item.expandActionView();
+        }
+        mSearchView.setQuery(mSearchQuery, false);
+        mSearchView.setOnQueryTextListener(this);
+        onQueryTextChange(mSearchQuery);
+    }
+
+    @Override
+    public void onSaveInstanceState(@NonNull Bundle outState) {
+        super.onSaveInstanceState(outState);
+        outState.putString(STATE_SEARCH_QUERY, mSearchQuery);
+        outState.putBoolean(STATE_SEARCH_EXPANDED,
+                mSearchView != null && !mSearchView.isIconified());
+    }
+
+    @Override
+    public boolean onQueryTextChange(String query) {
+        mSearchQuery = query == null ? "" : query;
+        if (mSuggestedListPreferenceController != null) {
+            mSuggestedListPreferenceController.setSearchQuery(mSearchQuery);
+        }
+        if (mSystemRegionAllListPreferenceController != null) {
+            mSystemRegionAllListPreferenceController.setSearchQuery(mSearchQuery);
+        }
+        return true;
+    }
+
+    @Override
+    public boolean onQueryTextSubmit(String query) {
+        return false;
     }
 
     @Override
@@ -87,10 +146,10 @@ public class RegionPickerFragment extends DashboardFragment{
             @NonNull Context context) {
         Locale parentLocale = LocaleStore.getLocaleInfo(Locale.getDefault()).getParent();
         LocaleStore.LocaleInfo parentLocaleInfo = LocaleStore.getLocaleInfo(parentLocale);
-        SystemRegionSuggestedListPreferenceController mSuggestedListPreferenceController =
+        mSuggestedListPreferenceController =
                 new SystemRegionSuggestedListPreferenceController(
                     context, KEY_PREFERENCE_SYSTEM_REGION_SUGGESTED_LIST, parentLocaleInfo);
-        SystemRegionAllListPreferenceController mSystemRegionAllListPreferenceController =
+        mSystemRegionAllListPreferenceController =
                 new SystemRegionAllListPreferenceController(
                     context, KEY_PREFERENCE_SYSTEM_REGION_LIST, parentLocaleInfo);
         final List<AbstractPreferenceController> controllers = new ArrayList<>();
