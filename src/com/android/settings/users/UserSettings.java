@@ -614,7 +614,10 @@ public class UserSettings extends SettingsPreferenceFragment
         if (getActivity() == null) {
             return;
         }
-        mMePreference.setTitle(getString(R.string.user_you, profileName));
+        // The role is already shown in the summary for the main user.
+        mMePreference.setTitle(mUserCaps.mIsMain
+                ? getString(R.string.chararom_user_you)
+                : getString(R.string.user_you, profileName));
         int myUserId = UserHandle.myUserId();
         Bitmap b = mUserManager.getUserIcon(myUserId);
         if (b != null) {
