@@ -17,64 +17,33 @@ package com.android.settings.connecteddevice;
 
 import static com.google.common.truth.Truth.assertThat;
 
-import static org.mockito.Mockito.spy;
-
-import android.content.Context;
-import android.nfc.NfcAdapter;
-import android.provider.SearchIndexableResource;
-
-import com.android.settings.testutils.shadow.ShadowConnectivityManager;
-import com.android.settings.testutils.shadow.ShadowNfcAdapter;
-import com.android.settings.testutils.shadow.ShadowUserManager;
+import com.android.settings.R;
 import com.android.settingslib.drawer.CategoryKey;
 
-import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
-import org.mockito.MockitoAnnotations;
 import org.robolectric.RobolectricTestRunner;
 import org.robolectric.RuntimeEnvironment;
-import org.robolectric.annotation.Config;
-import org.robolectric.shadow.api.Shadow;
-
-import java.util.List;
 
 @RunWith(RobolectricTestRunner.class)
-@Config(shadows = {ShadowUserManager.class,
-        ShadowConnectivityManager.class, ShadowNfcAdapter.class})
 public class AdvancedConnectedDeviceDashboardFragmentTest {
-
-    private AdvancedConnectedDeviceDashboardFragment mFragment;
-
-    private Context mContext;
-    private ShadowNfcAdapter mShadowNfcAdapter;
-
-    @Before
-    public void setUp() {
-        MockitoAnnotations.initMocks(this);
-
-        mContext = spy(RuntimeEnvironment.application);
-        mFragment = new AdvancedConnectedDeviceDashboardFragment();
-        mShadowNfcAdapter = Shadow.extract(NfcAdapter.getDefaultAdapter(mContext));
-    }
+    private final AdvancedConnectedDeviceDashboardFragment mFragment =
+            new AdvancedConnectedDeviceDashboardFragment();
 
     @Test
-    public void testCategory_isConnectedDevice() {
+    public void compatibilityFragment_usesMainPage() {
+        assertThat(mFragment).isInstanceOf(ConnectedDeviceDashboardFragment.class);
+        assertThat(mFragment.getPreferenceScreenResId()).isEqualTo(R.xml.connected_devices);
+        assertThat(mFragment.getPreferenceScreenBindingKey(RuntimeEnvironment.application))
+                .isEqualTo(ConnectedDeviceDashboardScreen.KEY);
         assertThat(mFragment.getCategoryKey()).isEqualTo(CategoryKey.CATEGORY_DEVICE);
     }
 
     @Test
-    public void testSearchIndexProvider_shouldIndexResource() {
-        final List<SearchIndexableResource> indexRes =
-                AdvancedConnectedDeviceDashboardFragment.SEARCH_INDEX_DATA_PROVIDER
-                        .getXmlResourcesToIndex(RuntimeEnvironment.application, true /* enabled */);
-
-        assertThat(indexRes).isNotNull();
-        assertThat(indexRes.get(0).xmlResId).isEqualTo(mFragment.getPreferenceScreenResId());
-    }
-
-    @Test
-    public void testGetCategoryKey_returnCategoryDevice() {
-        assertThat(mFragment.getCategoryKey()).isEqualTo(CategoryKey.CATEGORY_DEVICE);
+    public void oldPage_isNotIndexed() {
+        assertThat(AdvancedConnectedDeviceDashboardFragment.SEARCH_INDEX_DATA_PROVIDER
+                .getXmlResourcesToIndex(RuntimeEnvironment.application, true)).isNull();
+        assertThat(AdvancedConnectedDeviceDashboardFragment.SEARCH_INDEX_DATA_PROVIDER
+                .getRawDataToIndex(RuntimeEnvironment.application, true)).isEmpty();
     }
 }

@@ -19,7 +19,7 @@ import android.app.settings.SettingsEnums
 import android.content.Context
 import androidx.fragment.app.Fragment
 import com.android.settings.R
-import com.android.settings.Settings.BluetoothDashboardActivity
+import com.android.settings.Settings.ConnectedDeviceDashboardActivity
 import com.android.settings.bluetooth.BluetoothDeviceRenamePreference
 import com.android.settings.bluetooth.BluetoothSummaryUpdater
 import com.android.settings.bluetooth.Utils
@@ -84,11 +84,17 @@ open class BluetoothDashboardScreen :
 
     override fun hasCompleteHierarchy() = false
 
-    override fun fragmentClass(): Class<out Fragment>? = BluetoothDashboardFragment::class.java
+    override fun fragmentClass(): Class<out Fragment>? = ConnectedDeviceDashboardFragment::class.java
 
     override fun getLaunchIntent(context: Context, metadata: PreferenceMetadata?) =
-        makeLaunchIntent(context, BluetoothDashboardActivity::class.java, metadata?.key)
+        makeLaunchIntent(
+            context,
+            ConnectedDeviceDashboardActivity::class.java,
+            metadata?.key?.takeUnless { it == KEY } ?: "bluetooth_category",
+        )
 
+    // Retain toggle and rename metadata for partially migrated Preferences API clients.
+    // fragmentClass and launch intents use the main page, never this former UI hierarchy.
     override fun getPreferenceHierarchy(context: Context, coroutineScope: CoroutineScope) =
         preferenceHierarchy(context) {
             val bluetoothDataStore = BluetoothPreference.createDataStore(context)

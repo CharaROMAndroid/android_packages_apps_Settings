@@ -15,123 +15,24 @@
  */
 package com.android.settings.connecteddevice;
 
-import android.app.settings.SettingsEnums;
 import android.content.Context;
-import android.provider.SearchIndexableResource;
 
-import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
-
-import com.android.settings.R;
-import com.android.settings.connecteddevice.virtual.VirtualDeviceListController;
-import com.android.settings.dashboard.DashboardFragment;
-import com.android.settings.print.PrintSettingPreferenceController;
 import com.android.settings.search.BaseSearchIndexProvider;
-import com.android.settings.uwb.UwbPreferenceController;
-import com.android.settingslib.core.AbstractPreferenceController;
-import com.android.settingslib.core.lifecycle.Lifecycle;
 import com.android.settingslib.search.SearchIndexable;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-
-/**
- * This fragment contains all the advanced connection preferences(i.e, Bluetooth, NFC, USB..)
- */
-// LINT.IfChange
+/** Compatibility entry point for shortcuts and apps targeting the former dedicated page. */
 @SearchIndexable(forTarget = SearchIndexable.ALL & ~SearchIndexable.ARC)
-public class AdvancedConnectedDeviceDashboardFragment extends DashboardFragment {
-
-    private static final String TAG = "AdvancedConnectedDeviceFrag";
+public class AdvancedConnectedDeviceDashboardFragment extends ConnectedDeviceDashboardFragment {
 
     static final String KEY_BLUETOOTH = "bluetooth_settings";
     static final String KEY_UWB = "uwb_settings";
 
-    @Override
-    public int getMetricsCategory() {
-        return SettingsEnums.CONNECTION_DEVICE_ADVANCED;
-    }
-
-    @Override
-    protected String getLogTag() {
-        return TAG;
-    }
-
-    @Override
-    public int getHelpResource() {
-        return R.string.help_url_connected_devices;
-    }
-
-    @Override
-    protected int getPreferenceScreenResId() {
-        return R.xml.connected_devices_advanced;
-    }
-
-    @Override
-    public @Nullable String getPreferenceScreenBindingKey(@NonNull Context context) {
-        return AdvancedConnectedDeviceScreen.KEY;
-    }
-
-    @Override
-    public void onAttach(Context context) {
-        super.onAttach(context);
-        UwbPreferenceController uwbPreferenceController = use(UwbPreferenceController.class);
-        // We only need the observer listen to the broadcast in the background for refreshing
-        // UI if the device supports UWB.
-        if (uwbPreferenceController != null && uwbPreferenceController.isUwbSupportedOnDevice()) {
-            if (getSettingsLifecycle() != null) {
-                getSettingsLifecycle().addObserver(uwbPreferenceController);
-            }
-        }
-        use(VirtualDeviceListController.class).setFragment(this);
-    }
-
-    @Override
-    protected List<AbstractPreferenceController> createPreferenceControllers(Context context) {
-        return buildControllers(context, getSettingsLifecycle());
-    }
-
-    @Override
-    public void onResume() {
-        super.onResume();
-        forceUpdatePreferences();
-    }
-
-    private static List<AbstractPreferenceController> buildControllers(Context context,
-            Lifecycle lifecycle) {
-        final List<AbstractPreferenceController> controllers = new ArrayList<>();
-
-        final PrintSettingPreferenceController printerController =
-                new PrintSettingPreferenceController(context);
-
-        if (lifecycle != null) {
-            lifecycle.addObserver(printerController);
-        }
-        controllers.add(printerController);
-
-        return controllers;
-    }
-
-    /**
-     * For Search.
-     */
+    // Index the merged Connected devices page only.
     public static final BaseSearchIndexProvider SEARCH_INDEX_DATA_PROVIDER =
             new BaseSearchIndexProvider() {
                 @Override
-                public List<SearchIndexableResource> getXmlResourcesToIndex(
-                        Context context, boolean enabled) {
-                    final SearchIndexableResource sir = new SearchIndexableResource(context);
-                    sir.xmlResId = R.xml.connected_devices_advanced;
-                    return Arrays.asList(sir);
-                }
-
-                @Override
-                public List<AbstractPreferenceController> createPreferenceControllers(
-                        Context context) {
-                    return buildControllers(context, null /* lifecycle */);
+                protected boolean isPageSearchEnabled(Context context) {
+                    return false;
                 }
             };
 }
-// LINT.ThenChange(AdvancedConnectedDeviceScreen.kt,
-// AdvancedConnectedDeviceApiScreen.kt)
