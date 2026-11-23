@@ -15696,4 +15696,5 @@
     <string name="duress_pwd_device_warning_proceed">Proceed anyway</string>
     <string name="chara_version_title">CharaROM version</string>
     <string name="chara_version_summary">%1$s (%2$s)\n%3$s</string>
+    <string name="development_debugging_summary">USB and wireless debugging, adb authorizations, and logging</string>
 </resources>
