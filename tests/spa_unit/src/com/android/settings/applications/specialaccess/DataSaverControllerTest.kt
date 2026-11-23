@@ -90,7 +90,7 @@ class DataSaverControllerTest {
             getUnrestrictedSummary(context = context, appListRepository = FakeAppListRepository)
 
         assertThat(summary)
-            .isEqualTo("2 apps allowed to use unrestricted mobile data when Data Saver is on")
+            .isEqualTo("2 apps allowed")
     }
 
     @Test
@@ -103,7 +103,19 @@ class DataSaverControllerTest {
             getUnrestrictedSummary(context = context, appListRepository = FakeAppListRepository)
 
         assertThat(summary)
-            .isEqualTo("0 apps allowed to use unrestricted mobile data when Data Saver is on")
+            .isEqualTo("0 apps allowed")
+    }
+
+    @Test
+    fun getUnrestrictedSummary_whenOneAppAllowed() = runTest {
+        whenever(
+            networkPolicyManager.getUidsWithPolicy(POLICY_ALLOW_METERED_BACKGROUND)
+        ).thenReturn(intArrayOf(APP1.uid))
+
+        val summary =
+            getUnrestrictedSummary(context = context, appListRepository = FakeAppListRepository)
+
+        assertThat(summary).isEqualTo("1 app allowed")
     }
 
     private companion object {

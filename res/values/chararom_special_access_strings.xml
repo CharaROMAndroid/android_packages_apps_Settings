@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chararom_special_access_files">Files and media</string>
+    <string name="chararom_special_access_display">Display and notifications</string>
+    <string name="chararom_special_access_system">System control</string>
+    <string name="chararom_special_access_network">Network</string>
+    <string name="chararom_special_access_other">Other</string>
+    <string name="chararom_modify_system_settings_summary">Change classic system settings with the modify settings permission</string>
+    <string name="chararom_settings_api_summary">Change preferences through Android’s newer settings preference service</string>
+    <string name="chararom_special_access_allowed_count">{count, plural, =1 {# app allowed} other {# apps allowed}}</string>
+</resources>
