@@ -170,6 +170,29 @@ public class LegacyNavigationSettingsFragment extends DashboardFragment implemen
     public void onResume() {
         super.onResume();
         refreshActionLists();
+        refreshNavbarStyleSummary();
+    }
+
+    private void refreshNavbarStyleSummary() {
+        final String category = "android.theme.customization.navbar";
+        final Preference style = findPreference(category);
+        if (style == null) return;
+        final String pkg = com.android.internal.util.crdroid.ThemeUtils
+                .getInstance(requireContext())
+                .getOverlayInfos(category, "com.android.launcher3").stream()
+                .filter(info -> info.isEnabled())
+                .map(info -> info.packageName)
+                .findFirst().orElse("com.android.launcher3");
+        if ("com.android.launcher3".equals(pkg)) {
+            style.setSummary(R.string.default_value);
+            return;
+        }
+        final android.content.pm.PackageManager pm = requireContext().getPackageManager();
+        try {
+            style.setSummary(pm.getApplicationInfo(pkg, 0).loadLabel(pm));
+        } catch (android.content.pm.PackageManager.NameNotFoundException e) {
+            style.setSummary(R.string.theme_customization_navbar_summary);
+        }
     }
 
     @Override
