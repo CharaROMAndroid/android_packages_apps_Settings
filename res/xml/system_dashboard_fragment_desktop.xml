@@ -129,20 +129,14 @@
             settings:userRestriction="no_debugging_features"
             settings:useAdminDisabledSummary="true"
             settings:controller="com.android.settings.system.DeveloperOptionsController"/>
-    </PreferenceCategory>
-
-    <PreferenceCategory
-        android:key="manage_data_category"
-        android:title="@string/manage_data_category_title"
-        android:order="-340">
-
-
         <Preference
             android:key="reset_dashboard"
+            android:order="2147483647"
             android:title="@string/reset_dashboard_title"
             android:icon="@drawable/ic_restore"
             android:fragment="com.android.settings.system.ResetDashboardFragment"
             settings:controller="com.android.settings.system.ResetPreferenceController"/>
 
     </PreferenceCategory>
+
 </PreferenceScreen>
