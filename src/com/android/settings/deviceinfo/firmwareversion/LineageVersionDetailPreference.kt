@@ -46,14 +46,8 @@ class LineageVersionDetailPreference :
         get() = R.string.os_firmware_version_purpose
 
     override val title: Int
-        get() = org.lineageos.platform.internal.R.string.lineage_version
-    
-    override val key: String
-        get() = "chara_build_default"
+        get() = R.string.chara_version_title
 
-    override val title: Int
-        get() = org.lineageos.platform.internal.R.string.chara_build_default
-    
     override val indexable
         get() = false
 
@@ -71,7 +65,7 @@ class LineageVersionDetailPreference :
     }
 
     override fun getSummary(context: Context): CharSequence =
-        SystemProperties.get(LINEAGE_VERSION_PROPERTY, context.getString(R.string.unknown));
+        LineageVersionDetailPreferenceController.getVersionSummary(context)
 
     // return true swallows the click event, while return false will start the intent
     override fun onPreferenceClick(preference: Preference): Boolean {

@@ -34,7 +34,7 @@ class KernelVersionPreferenceTest {
     @Test
     fun getSummary() {
         assertThat(kernelVersionPreference.getSummary(context))
-            .isEqualTo(DeviceInfoUtils.getFormattedKernelVersion(context))
+            .isEqualTo(DeviceInfoUtils.getFormattedKernelVersion(context).substringBefore("\n"))
     }
 }
 // LINT.ThenChange(KernelVersionPreferenceControllerTest.java)

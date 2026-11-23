@@ -15694,4 +15694,6 @@
     <string name="duress_pwd_device_warning_recovery_panic">Use caution. The wipe completes, but the device panics and reboots into recovery instead of shutting down quietly. This is visible to whoever is holding the device.</string>
     <string name="duress_pwd_device_warning_generic">Use caution. Duress may not behave as expected on this device.</string>
     <string name="duress_pwd_device_warning_proceed">Proceed anyway</string>
+    <string name="chara_version_title">CharaROM version</string>
+    <string name="chara_version_summary">%1$s (%2$s)\n%3$s</string>
 </resources>

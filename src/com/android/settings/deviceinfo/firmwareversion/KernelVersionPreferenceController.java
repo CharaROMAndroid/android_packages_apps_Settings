@@ -18,11 +18,15 @@ package com.android.settings.deviceinfo.firmwareversion;
 
 import android.content.Context;
 
+import androidx.preference.Preference;
+
 import com.android.settings.core.BasePreferenceController;
 import com.android.settingslib.DeviceInfoUtils;
 
 // LINT.IfChange
 public class KernelVersionPreferenceController extends BasePreferenceController {
+
+    private boolean mExpanded;
 
     public KernelVersionPreferenceController(Context context, String preferenceKey) {
         super(context, preferenceKey);
@@ -35,7 +39,19 @@ public class KernelVersionPreferenceController extends BasePreferenceController 
 
     @Override
     public CharSequence getSummary() {
-        return DeviceInfoUtils.getFormattedKernelVersion(mContext);
+        final String version = DeviceInfoUtils.getFormattedKernelVersion(mContext);
+        return mExpanded ? version : version.split("\\n", 2)[0];
     }
+
+    @Override
+    public boolean handlePreferenceTreeClick(Preference preference) {
+        if (!getPreferenceKey().equals(preference.getKey())) {
+            return false;
+        }
+        mExpanded = !mExpanded;
+        preference.setSummary(getSummary());
+        return true;
+    }
+
 }
 // LINT.ThenChange(KernelVersionPreference.kt)
