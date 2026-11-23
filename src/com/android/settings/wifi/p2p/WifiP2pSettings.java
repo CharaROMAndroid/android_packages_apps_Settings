@@ -72,7 +72,6 @@ public class WifiP2pSettings extends DashboardFragment
 
     private static final String TAG = "WifiP2pSettings";
     private static final boolean DBG = false;
-    @VisibleForTesting static final int MENU_ID_SEARCH = Menu.FIRST;
     @VisibleForTesting static final int MENU_ID_RENAME = Menu.FIRST + 1;
 
     private final IntentFilter mIntentFilter = new IntentFilter();
@@ -354,6 +353,7 @@ public class WifiP2pSettings extends DashboardFragment
         mIntentFilter.addAction(WifiP2pManager.WIFI_P2P_THIS_DEVICE_CHANGED_ACTION);
         mIntentFilter.addAction(WifiP2pManager.WIFI_P2P_DISCOVERY_CHANGED_ACTION);
         mIntentFilter.addAction(WifiP2pManager.ACTION_WIFI_P2P_PERSISTENT_GROUPS_CHANGED);
+        updateSearchMenu(false);
         final PreferenceScreen preferenceScreen = getPreferenceScreen();
         if (mWifiP2pManager != null && initChannel()) {
             // Register receiver after make sure channel exist
@@ -361,6 +361,7 @@ public class WifiP2pSettings extends DashboardFragment
             mWifiP2pManager.requestPeers(sChannel, WifiP2pSettings.this);
             mWifiP2pManager.requestDeviceInfo(sChannel, WifiP2pSettings.this);
             mIsIgnoreInitConnectionInfoCallback = false;
+            updateSearchPreference();
         }
     }
 
@@ -380,10 +381,6 @@ public class WifiP2pSettings extends DashboardFragment
 
     @Override
     public void onCreateOptionsMenu(Menu menu, MenuInflater inflater) {
-        int textId = mWifiP2pSearching ? R.string.wifi_p2p_menu_searching :
-                R.string.wifi_p2p_menu_search;
-        menu.add(Menu.NONE, MENU_ID_SEARCH, 0, textId)
-            .setEnabled(mWifiP2pEnabled);
         menu.add(Menu.NONE, MENU_ID_RENAME, 0, R.string.wifi_p2p_menu_rename)
             .setEnabled(mWifiP2pEnabled);
         super.onCreateOptionsMenu(menu, inflater);
@@ -391,29 +388,14 @@ public class WifiP2pSettings extends DashboardFragment
 
     @Override
     public void onPrepareOptionsMenu(Menu menu) {
-        MenuItem searchMenu = menu.findItem(MENU_ID_SEARCH);
         MenuItem renameMenu = menu.findItem(MENU_ID_RENAME);
-        if (mWifiP2pEnabled) {
-            searchMenu.setEnabled(true);
-            renameMenu.setEnabled(true);
-        } else {
-            searchMenu.setEnabled(false);
-            renameMenu.setEnabled(false);
-        }
-
-        if (mWifiP2pSearching) {
-            searchMenu.setTitle(R.string.wifi_p2p_menu_searching);
-        } else {
-            searchMenu.setTitle(R.string.wifi_p2p_menu_search);
-        }
+        if (renameMenu != null) renameMenu.setEnabled(mWifiP2pEnabled);
+        updateSearchPreference();
     }
 
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
         switch (item.getItemId()) {
-            case MENU_ID_SEARCH:
-                startSearch();
-                return true;
             case MENU_ID_RENAME:
                 showDialog(DIALOG_RENAME);
                 return true;
@@ -423,6 +405,10 @@ public class WifiP2pSettings extends DashboardFragment
 
     @Override
     public boolean onPreferenceTreeClick(Preference preference) {
+        if ("p2p_search".equals(preference.getKey())) {
+            startSearch();
+            return true;
+        }
         if (preference instanceof WifiP2pPeer) {
             mSelectedWifiPeer = (WifiP2pPeer) preference;
             if (mSelectedWifiPeer.device.status == WifiP2pDevice.CONNECTED) {
@@ -646,21 +632,37 @@ public class WifiP2pSettings extends DashboardFragment
         if (mWifiP2pEnabled) {
             startSearch();
         }
-        updateSearchMenu(mWifiP2pEnabled);
+        if (!mWifiP2pEnabled) {
+            updateSearchMenu(false);
+        }
+        updateSearchPreference();
     }
 
     private void updateSearchMenu(boolean searching) {
        mWifiP2pSearching = searching;
+       updateSearchPreference();
        Activity activity = getActivity();
        if (activity != null) activity.invalidateOptionsMenu();
     }
 
+    private void updateSearchPreference() {
+        Preference search = findPreference("p2p_search");
+        if (search != null) {
+            search.setTitle(mWifiP2pSearching ? R.string.wifi_p2p_menu_searching
+                    : R.string.wifi_p2p_search_devices);
+            search.setEnabled(mWifiP2pEnabled && !mWifiP2pSearching
+                    && mWifiP2pManager != null && sChannel != null);
+        }
+    }
+
     private void startSearch() {
         if (mWifiP2pManager != null && sChannel != null && !mWifiP2pSearching) {
+            updateSearchMenu(true);
             mWifiP2pManager.discoverPeers(sChannel, new WifiP2pManager.ActionListener() {
                 public void onSuccess() {
                 }
                 public void onFailure(int reason) {
+                    updateSearchMenu(false);
                     if (DBG) Log.d(TAG, " discover fail " + reason);
                 }
             });
