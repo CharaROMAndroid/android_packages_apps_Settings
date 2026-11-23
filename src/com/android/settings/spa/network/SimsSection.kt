@@ -79,7 +79,6 @@ private fun SimPreference(subInfo: SubscriptionInfo) {
         remember(subInfo.cardId) { EuiccRepository(context).isAvailableFlow(subInfo.cardId) }
             .collectAsStateWithLifecycle(initialValue = false)
     val isAvailable = !subInfo.isEmbedded || isEuiccAvailable
-    val phoneNumber = phoneNumber(subInfo)
     val canDisablePhysicalSubscription by
         remember { flow { emit(SubscriptionRepository(context).canDisablePhysicalSubscription()) } }
             .collectAsStateWithLifecycle(initialValue = false)
@@ -99,7 +98,10 @@ private fun SimPreference(subInfo: SubscriptionInfo) {
                     if (isConvertedPsim) {
                         context.getString(R.string.sim_category_converted_sim)
                     } else {
-                        phoneNumber.value ?: ""
+                        context.getString(
+                            if (checked.value) R.string.sim_category_active_sim
+                            else R.string.sim_category_inactive_sim
+                        )
                     }
                 }
                 override val icon = @Composable { SimIcon(subInfo.isEmbedded) }
