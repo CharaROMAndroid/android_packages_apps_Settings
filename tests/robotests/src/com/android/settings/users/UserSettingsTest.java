@@ -881,6 +881,28 @@ public class UserSettingsTest {
     }
 
     @Test
+    public void removeUserPreferences_keepsStaticActionsAcrossRefreshes() {
+        final PreferenceCategory group = new PreferenceCategory(mContext);
+        final PreferenceManager manager = new PreferenceManager(mContext);
+        manager.createPreferenceScreen(mContext).addPreference(group);
+        final Preference addUser = new RestrictedPreference(mContext);
+        final UserPreference user = new UserPreference(mContext, null, 0);
+        group.addPreference(user);
+        group.addPreference(addUser);
+
+        UserSettings.removeUserPreferences(group);
+
+        assertThat(group.getPreferenceCount()).isEqualTo(1);
+        assertThat(group.getPreference(0)).isSameInstanceAs(addUser);
+        group.addPreference(new UserPreference(mContext, null, 10));
+
+        UserSettings.removeUserPreferences(group);
+
+        assertThat(group.getPreferenceCount()).isEqualTo(1);
+        assertThat(group.getPreference(0)).isSameInstanceAs(addUser);
+    }
+
+    @Test
     public void updateUserList_userSwitcherDisabled_shouldShowAddUser() {
         givenUsers(getAdminUser(true));
         mUserCapabilities.mCanAddUser = true;
