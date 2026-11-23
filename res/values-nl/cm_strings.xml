@@ -95,7 +95,6 @@
     <string name="battery_health_unknown">Onbekend</string>
     <string name="battery_temperature">Temperatuur</string>
     <string name="battery_voltage">Voltage</string>
-    <string name="battery_charge_counter_summary">%1$d mAh</string>
     <string name="battery_design_capacity">Ontwerpcapaciteit</string>
     <string name="battery_design_capacity_summary">%1$d mAh</string>
     <string name="battery_maximum_capacity">Maximum capaciteit</string>

@@ -98,7 +98,6 @@
     <string name="battery_health_unknown">Necunoscută</string>
     <string name="battery_temperature">Temperatură</string>
     <string name="battery_voltage">Tensiune</string>
-    <string name="battery_charge_counter_summary">%1$d mAh</string>
     <string name="battery_design_capacity">Capacitate proiectată</string>
     <string name="battery_design_capacity_summary">%1$d mAh</string>
     <string name="battery_maximum_capacity">Capacitate maximă</string>

@@ -97,7 +97,6 @@
     <string name="battery_health_unknown">Desconhecida</string>
     <string name="battery_temperature">Temperatura</string>
     <string name="battery_voltage">Tensão</string>
-    <string name="battery_charge_counter_summary">%1$d mAh</string>
     <string name="battery_design_capacity">Capacidade original</string>
     <string name="battery_design_capacity_summary">%1$d mAh</string>
     <string name="battery_maximum_capacity">Capacidade máxima</string>

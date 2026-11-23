@@ -98,7 +98,6 @@
     <string name="battery_health_unknown">Neznámá</string>
     <string name="battery_temperature">Teplota</string>
     <string name="battery_voltage">Napětí</string>
-    <string name="battery_charge_counter_summary">%1$d mAh</string>
     <string name="battery_design_capacity">Konstrukční kapacita</string>
     <string name="battery_design_capacity_summary">%1$d mAh</string>
     <string name="battery_maximum_capacity">Maximální kapacita</string>

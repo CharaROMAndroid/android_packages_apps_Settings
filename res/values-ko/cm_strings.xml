@@ -97,7 +97,6 @@
     <string name="battery_health_unknown">알 수 없음</string>
     <string name="battery_temperature">온도</string>
     <string name="battery_voltage">전압</string>
-    <string name="battery_charge_counter_summary">%1$d mAh</string>
     <string name="battery_design_capacity">설계 용량</string>
     <string name="battery_design_capacity_summary">%1$d mAh</string>
     <string name="battery_maximum_capacity">최대 용량</string>

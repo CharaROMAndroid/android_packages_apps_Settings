@@ -97,7 +97,6 @@
     <string name="battery_health_unknown">Không rõ</string>
     <string name="battery_temperature">Nhiệt độ</string>
     <string name="battery_voltage">Điện áp</string>
-    <string name="battery_charge_counter_summary">%1$d mAh</string>
     <string name="battery_design_capacity">Công suất thiết kế</string>
     <string name="battery_design_capacity_summary">%1$d mAh</string>
     <string name="battery_maximum_capacity">Công suất tối đa</string>
