@@ -18,22 +18,38 @@ package com.android.settings.applications.specialaccess.vrlistener;
 
 import android.app.ActivityManager;
 import android.content.Context;
+import android.content.Intent;
+import android.content.pm.ResolveInfo;
+import android.service.vr.VrListenerService;
 
 import com.android.settings.R;
 import com.android.settings.core.BasePreferenceController;
 
 public class EnabledVrListenersController extends BasePreferenceController {
 
-    private final ActivityManager mActivityManager;
-
     public EnabledVrListenersController(Context context, String key) {
         super(context, key);
-        mActivityManager = mContext.getSystemService(ActivityManager.class);
     }
 
     @AvailabilityStatus
     public int getAvailabilityStatus() {
-        return mContext.getResources().getBoolean(R.bool.config_show_enabled_vr_listeners)
-                && !mActivityManager.isLowRamDevice() ? AVAILABLE : UNSUPPORTED_ON_DEVICE;
+        return isVrListenerAvailable(mContext) ? AVAILABLE : UNSUPPORTED_ON_DEVICE;
+    }
+
+    static boolean isVrListenerAvailable(Context context) {
+        if (!context.getResources().getBoolean(R.bool.config_show_enabled_vr_listeners)
+                || context.getSystemService(ActivityManager.class).isLowRamDevice()) {
+            return false;
+        }
+        // Match the installed, enabled services accepted by ManagedServiceSettings.
+        for (ResolveInfo info : context.getPackageManager().queryIntentServices(
+                new Intent(VrListenerService.SERVICE_INTERFACE), 0)) {
+            if (info.serviceInfo != null
+                    && android.Manifest.permission.BIND_VR_LISTENER_SERVICE.equals(
+                            info.serviceInfo.permission)) {
+                return true;
+            }
+        }
+        return false;
     }
 }

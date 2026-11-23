@@ -22,6 +22,10 @@ import static com.android.settings.core.BasePreferenceController.UNSUPPORTED_ON_
 import static com.google.common.truth.Truth.assertThat;
 
 import android.content.Context;
+import android.content.Intent;
+import android.content.pm.ResolveInfo;
+import android.content.pm.ServiceInfo;
+import android.service.vr.VrListenerService;
 
 import androidx.test.core.app.ApplicationProvider;
 
@@ -32,6 +36,9 @@ import org.robolectric.RobolectricTestRunner;
 import org.robolectric.annotation.Config;
 import org.robolectric.shadow.api.Shadow;
 import org.robolectric.shadows.ShadowActivityManager;
+import org.robolectric.Shadows;
+
+import java.util.Collections;
 
 @RunWith(RobolectricTestRunner.class)
 @Config(shadows = {
@@ -51,12 +58,35 @@ public class VrListenerScreenPreferenceControllerTest {
     }
 
     @Test
-    public void getAvailability_byDefault_searchable() {
+    public void getAvailability_noListener_unavailable() {
+        assertThat(mController.getAvailabilityStatus()).isEqualTo(UNSUPPORTED_ON_DEVICE);
+    }
+
+    private void installListener(String permission) {
+        ResolveInfo info = new ResolveInfo();
+        info.serviceInfo = new ServiceInfo();
+        info.serviceInfo.packageName = "com.example.vr";
+        info.serviceInfo.name = "Listener";
+        info.serviceInfo.permission = permission;
+        Shadows.shadowOf(mContext.getPackageManager()).setResolveInfosForIntent(
+                new Intent(VrListenerService.SERVICE_INTERFACE), Collections.singletonList(info));
+    }
+
+    @Test
+    public void getAvailability_validListener_available() {
+        installListener(android.Manifest.permission.BIND_VR_LISTENER_SERVICE);
         assertThat(mController.getAvailabilityStatus()).isEqualTo(AVAILABLE);
     }
 
     @Test
+    public void getAvailability_wrongPermission_unavailable() {
+        installListener("com.example.WRONG");
+        assertThat(mController.getAvailabilityStatus()).isEqualTo(UNSUPPORTED_ON_DEVICE);
+    }
+
+    @Test
     public void getAvailability_lowMemory_unavailable() {
+        installListener(android.Manifest.permission.BIND_VR_LISTENER_SERVICE);
         mActivityManager.setIsLowRamDevice(true);
         assertThat(mController.getAvailabilityStatus()).isEqualTo(UNSUPPORTED_ON_DEVICE);
     }
@@ -64,6 +94,7 @@ public class VrListenerScreenPreferenceControllerTest {
     @Test
     @Config(qualifiers = "mcc999")
     public void getAvailability_disabled_unavailable() {
+        installListener(android.Manifest.permission.BIND_VR_LISTENER_SERVICE);
         assertThat(mController.getAvailabilityStatus()).isEqualTo(UNSUPPORTED_ON_DEVICE);
     }
 }
