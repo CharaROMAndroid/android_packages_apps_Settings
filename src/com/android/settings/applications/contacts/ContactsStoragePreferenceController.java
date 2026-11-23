@@ -75,6 +75,12 @@ public class ContactsStoragePreferenceController extends BasePreferenceControlle
         return mCurrentDefaultAccountAndState != null;
     }
 
+    // Reflect the effective destination without persisting a default just by opening Settings.
+    static boolean isEffectivelyDeviceOnly(Context context, DefaultAccountAndState account) {
+        return account.getState() == DefaultAccountAndState.DEFAULT_ACCOUNT_STATE_NOT_SET
+                && DefaultAccount.getEligibleCloudAccounts(context.getContentResolver()).isEmpty();
+    }
+
     @Override
     public int getAvailabilityStatus() {
         return isContactsStorageAvailable(mContext) ? AVAILABLE : CONDITIONALLY_UNAVAILABLE;
@@ -91,7 +97,9 @@ public class ContactsStoragePreferenceController extends BasePreferenceControlle
             if (currentDefaultAccountState
                     == DefaultAccountAndState.DEFAULT_ACCOUNT_STATE_NOT_SET) {
                 return mContext.getResources().getString(
-                        R.string.contacts_storage_no_account_set_summary);
+                        isEffectivelyDeviceOnly(mContext, mCurrentDefaultAccountAndState)
+                                ? R.string.contacts_storage_local_account_summary
+                                : R.string.contacts_storage_no_account_set_summary);
             } else if (currentDefaultAccountState
                     == DefaultAccountAndState.DEFAULT_ACCOUNT_STATE_LOCAL) {
                 return mContext.getResources().getString(
