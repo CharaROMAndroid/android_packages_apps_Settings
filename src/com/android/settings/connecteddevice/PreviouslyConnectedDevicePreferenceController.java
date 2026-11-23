@@ -62,6 +62,7 @@ public class PreviouslyConnectedDevicePreferenceController extends BasePreferenc
     private final BluetoothAdapter mBluetoothAdapter;
 
     private PreferenceGroup mPreferenceGroup;
+    private final List<Preference> mRenderedDevices = new ArrayList<>();
     private BluetoothDeviceUpdater mBluetoothDeviceUpdater;
     private DockUpdater mSavedDockUpdater;
 
@@ -172,7 +173,10 @@ public class PreviouslyConnectedDevicePreferenceController extends BasePreferenc
     /** Sort the preferenceGroup by most recently used. */
     public void updatePreferenceGroup() {
         mContext.getMainExecutor().execute(() -> {
-            mPreferenceGroup.removeAll();
+            for (Preference preference : mRenderedDevices) {
+                mPreferenceGroup.removePreference(preference);
+            }
+            mRenderedDevices.clear();
             if (mBluetoothAdapter != null && mBluetoothAdapter.isEnabled()) {
                 // Bluetooth is supported
                 int order = 0;
@@ -181,8 +185,9 @@ public class PreviouslyConnectedDevicePreferenceController extends BasePreferenc
                     if (preference != null) {
                         Log.d(TAG, "Adding preference with order " + order + " when there are "
                                 + mPreferenceGroup.getPreferenceCount());
-                        preference.setOrder(order);
+                        preference.setOrder(100 + order);
                         mPreferenceGroup.addPreference(preference);
+                        mRenderedDevices.add(preference);
                         order += 1;
                     }
                     if (order == MAX_DEVICE_NUM) {
@@ -193,8 +198,9 @@ public class PreviouslyConnectedDevicePreferenceController extends BasePreferenc
                     if (order == MAX_DEVICE_NUM) {
                         break;
                     }
-                    preference.setOrder(order);
+                    preference.setOrder(100 + order);
                     mPreferenceGroup.addPreference(preference);
+                        mRenderedDevices.add(preference);
                     order += 1;
                 }
             }
