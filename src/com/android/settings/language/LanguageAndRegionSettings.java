@@ -52,6 +52,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.VisibleForTesting;
 import androidx.lifecycle.ViewModelProvider;
+import androidx.preference.Preference;
 
 import com.android.internal.app.LocalePicker;
 import com.android.internal.app.LocaleStore;
@@ -68,7 +69,6 @@ import com.android.settingslib.core.AbstractPreferenceController;
 import com.android.settingslib.core.instrumentation.Instrumentable;
 import com.android.settingslib.core.lifecycle.Lifecycle;
 import com.android.settingslib.search.SearchIndexable;
-import com.android.settingslib.widget.ButtonPreference;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -99,7 +99,7 @@ public class LanguageAndRegionSettings extends RestrictedDashboardFragment {
     private static final String TAG_DIALOG_NOT_AVAILABLE_WITH_CANCEL =
             "dialog_not_available_locale_with_cancel";
 
-    private ButtonPreference mAddLanguagePreference;
+    private Preference mAddLanguagePreference;
     private boolean mLocaleAdditionMode = false;
     private boolean mIsUiRestricted;
     private UserPreferredLocalePreferenceController mUserPreferredLocalePreferenceController;
@@ -129,15 +129,16 @@ public class LanguageAndRegionSettings extends RestrictedDashboardFragment {
     @Override
     public @NonNull View onCreateView(@NonNull LayoutInflater inflater,
             @NonNull ViewGroup container, @NonNull Bundle savedInstanceState) {
-        mAddLanguagePreference = (ButtonPreference) getPreferenceScreen().findPreference(
+        mAddLanguagePreference = getPreferenceScreen().findPreference(
                 KEY_ADD_A_LANGUAGE);
-        mAddLanguagePreference.setOnClickListener(v -> {
+        mAddLanguagePreference.setOnPreferenceClickListener(preference -> {
             FeatureFactory.getFeatureFactory().getMetricsFeatureProvider()
                     .logSettingsTileClick(INDEX_KEY_ADD_LANGUAGE, getMetricsCategory());
             new SubSettingLauncher(getContext())
                     .setDestination(SystemLocalePickerFragment.class.getName())
                     .setSourceMetricsCategory(Instrumentable.METRICS_CATEGORY_UNKNOWN)
                     .launch();
+            return true;
         });
         return super.onCreateView(inflater, container, savedInstanceState);
     }

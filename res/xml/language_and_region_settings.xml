@@ -18,7 +18,6 @@
 <PreferenceScreen
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:settings="http://schemas.android.com/apk/res-auto"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:title="@string/language_and_region_settings"
     android:key="language_and_region_settings">
 
@@ -31,13 +30,11 @@
       android:key="languages_category"
       android:title="@string/locale_picker_category_title">
 
-    <com.android.settingslib.widget.ButtonPreference
+    <Preference
         android:key="add_a_language"
         android:title="@string/add_a_language"
         android:icon="@drawable/ic_add_24dp"
-        android:order="500"
-        app:buttonPreferenceSize="large"
-        app:buttonPreferenceType="tonal"/>
+        android:order="500" />
   </PreferenceCategory>
 
   <PreferenceCategory

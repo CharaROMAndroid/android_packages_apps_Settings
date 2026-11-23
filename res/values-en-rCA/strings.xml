@@ -180,7 +180,6 @@
     <string name="locale_remove_menu" msgid="3521546263421387474">"Remove"</string>
     <string name="add_a_language" msgid="2126220398077503271">"Add a language"</string>
     <string name="app_locale_preference_title" msgid="5513627099300360232">"Language"</string>
-    <string name="locale_picker_category_title" msgid="296835514014453679">"Preferred Languages"</string>
     <string name="app_locales_picker_menu_title" msgid="7617427959223831373">"App languages"</string>
     <string name="app_locale_picker_summary" msgid="616928580653613998">"Choose the language for each app"</string>
     <string name="app_locale_picker_title" msgid="2431448962911301366">"App language"</string>
