@@ -90,18 +90,8 @@ open class SoundScreen : PreferenceScreenMixin, PreferenceIconProvider {
                 {
                     +MediaControlsScreen.KEY order -100
                 }
-            +PreferenceCategory(
-                key = SOUNDS_AND_VIBRATIONS_CATEGORY,
-                purpose = R.string.system_sounds_and_vibrations_category_purpose,
-                title = R.string.system_sounds_and_vibrations_category_title,
-            ) order -111 +=
-                {
-                    +DialPadTonePreference() order -50
-                    +ScreenLockSoundPreference() order -45
-                    +ChargingSoundPreference() order -40
-                    +DockingSoundPreference() order -35
-                    +TouchSoundPreference(context) order -30
-                }
+            // The legacy XML supplies the combined Sounds & vibrations group.
+            // Do not inject a second category with inline system sounds here.
         }
 
     override fun getLaunchIntent(context: Context, metadata: PreferenceMetadata?) =
@@ -111,6 +101,5 @@ open class SoundScreen : PreferenceScreenMixin, PreferenceIconProvider {
         const val KEY = "sound_screen"
         internal const val VOLUME_CONTROLS_CATEGORY = "volume_controls_category"
         internal const val AUDIO_CATEGORY = "audio_category"
-        internal const val SOUNDS_AND_VIBRATIONS_CATEGORY = "system_sounds_and_vibrations_category"
     }
 }

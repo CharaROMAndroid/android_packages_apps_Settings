@@ -109,41 +109,11 @@
             settings:controller="com.android.settings.notification.AssistantVolumePreferenceController"/>
     </com.android.settingslib.widget.UntitledPreferenceCategory>
 
-    <!-- Vibrations and haptics category -->
-    <com.android.settingslib.widget.UntitledPreferenceCategory
-        android:key="vibration_category"
-        android:order="-150">
-        <!-- Also vibration -->
-        <Preference
-            android:fragment="com.android.settings.accessibility.VibrationSettings"
-            android:key="vibration_and_haptics"
-            android:title="@string/accessibility_vibration_settings_title"
-            android:order="-90"
-            settings:controller="com.android.settings.accessibility.VibrationPreferenceController"
-            settings:keywords="@string/keywords_vibration"/>
-
-        <ListPreference
-            android:key="vibration_pattern"
-            android:title="@string/vibration_pattern_title"
-            android:order="-85"
-            android:entries="@array/vibration_pattern_entries"
-            android:entryValues="@array/vibration_pattern_values"/>
-
-        <!-- Custom ringtone vibration pattern preference -->
-        <Preference
-            android:key="custom_vibration_pattern"
-            android:title="@string/custom_vibration_pattern_title"
-            android:summary="@string/custom_vibration_pattern_summary"
-            android:order="-83"
-            android:fragment="com.android.settings.sound.CustomVibrationPreferenceFragment"
-            android:visibility="gone"/>
-    </com.android.settingslib.widget.UntitledPreferenceCategory>
-
     <!-- Sound patterns category -->
     <PreferenceCategory
         android:key="sound_patterns_category"
         android:order="-140"
-        android:title="@string/sound_patterns_category_title">
+        android:title="@string/chararom_sounds_vibrations_title">
         <!-- Phone ringtone -->
         <com.android.settings.DefaultRingtonePreference
             android:key="phone_ringtone"
@@ -182,6 +152,37 @@
             android:persistent="false"
             android:ringtoneType="alarm"
             android:order="-60"/>
+        <!-- Also vibration -->
+        <Preference
+            android:fragment="com.android.settings.accessibility.VibrationSettings"
+            android:key="vibration_and_haptics"
+            android:title="@string/accessibility_vibration_settings_title"
+            android:order="-50"
+            settings:controller="com.android.settings.accessibility.VibrationPreferenceController"
+            settings:keywords="@string/keywords_vibration"/>
+
+        <ListPreference
+            android:key="vibration_pattern"
+            android:title="@string/vibration_pattern_title"
+            android:order="-40"
+            android:entries="@array/vibration_pattern_entries"
+            android:entryValues="@array/vibration_pattern_values"/>
+
+        <!-- Custom ringtone vibration pattern preference -->
+        <Preference
+            android:key="custom_vibration_pattern"
+            android:title="@string/custom_vibration_pattern_title"
+            android:summary="@string/custom_vibration_pattern_summary"
+            android:order="-35"
+            android:fragment="com.android.settings.sound.CustomVibrationPreferenceFragment"
+            android:visibility="gone"/>
+
+        <Preference
+            android:key="sound_settings_system"
+            android:title="@string/sound_settings_system_title"
+            android:summary="@string/chararom_system_sounds_summary"
+            android:fragment="com.android.settings.notification.SystemSoundSettings"
+            android:order="-10" />
     </PreferenceCategory>
 
     <!-- Audio category -->
@@ -227,18 +228,6 @@
             android:title="@string/gesture_prevent_ringing_sound_title"
             android:order="-80"
             settings:controller="com.android.settings.gestures.PreventRingingParentPreferenceController" />
-    </PreferenceCategory>
-
-    <!-- System Sound Settings Category -->
-    <PreferenceCategory
-        android:key="system_sound_category"
-        android:order="-110"
-        android:title="@string/system_sounds_and_vibrations_category_title">
-        <Preference
-            android:key="sound_settings_system"
-            android:title="@string/sound_settings_system_title"
-            android:fragment="com.android.settings.notification.SystemSoundSettings"
-            android:order="-10" />
     </PreferenceCategory>
 
     <!-- Work profile sound category -->
