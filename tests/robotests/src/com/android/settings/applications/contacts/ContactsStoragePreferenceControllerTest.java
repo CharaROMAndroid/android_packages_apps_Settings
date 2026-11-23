@@ -29,6 +29,8 @@ import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.when;
 
+import java.util.ArrayList;
+
 import android.accounts.Account;
 import android.accounts.AccountManager;
 import android.content.ContentProviderClient;
@@ -149,7 +151,9 @@ public class ContactsStoragePreferenceControllerTest {
     }
 
     @Test
-    public void getSummary_noAccountIsSetAsDefault_shouldReturnNoAccountSetSummary() {
+    public void getSummary_noAccountIsSetAsDefault_shouldReturnNoAccountSetSummary()
+            throws Exception {
+        setEligibleAccounts(new Account("cloud@example.com", "com.google"));
         when(mContext.getResources()).thenReturn(mResources);
         when(mResources.getString(eq(R.string.contacts_storage_no_account_set_summary))).thenReturn(
                 "No default set");
@@ -159,6 +163,26 @@ public class ContactsStoragePreferenceControllerTest {
                 CONTACTS_DEFAULT_ACCOUNT_PREFERENCE_KEY);
 
         assertThat(mPreferenceController.getSummary()).isEqualTo("No default set");
+    }
+
+    @Test
+    public void getSummary_noDefaultAndNoEligibleAccounts_shouldReturnDeviceOnly() throws Exception {
+        setEligibleAccounts();
+        when(mContext.getResources()).thenReturn(mResources);
+        when(mResources.getString(eq(R.string.contacts_storage_local_account_summary)))
+                .thenReturn("Device only");
+
+        assertThat(mPreferenceController.getSummary()).isEqualTo("Device only");
+    }
+
+    private void setEligibleAccounts(Account... accounts) throws Exception {
+        Bundle bundle = new Bundle();
+        bundle.putParcelableArrayList(
+                ContactsContract.RawContacts.DefaultAccount.KEY_ELIGIBLE_DEFAULT_ACCOUNTS,
+                new ArrayList<>(java.util.List.of(accounts)));
+        when(mContentProviderClient.call(eq(
+                ContactsContract.RawContacts.DefaultAccount.QUERY_ELIGIBLE_DEFAULT_ACCOUNTS_METHOD),
+                any(), any())).thenReturn(bundle);
     }
 
     @Test

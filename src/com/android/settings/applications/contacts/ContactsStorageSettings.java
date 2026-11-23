@@ -148,7 +148,13 @@ public class ContactsStorageSettings extends DashboardFragment
         // when creating eligible account preferences.
         mAccountMap.clear();
         final PreferenceGroup preferenceGroup = findPreference(PREF_KEY_ACCOUNT_CATEGORY);
+        // Keep the static device option while rebuilding the dynamic account rows.
+        SelectorWithWidgetPreference deviceOnlyPreference = findPreference(PREF_KEY_DEVICE_ONLY);
         preferenceGroup.removeAll();
+        if (deviceOnlyPreference != null) {
+            deviceOnlyPreference.setChecked(false);
+            preferenceGroup.addPreference(deviceOnlyPreference);
+        }
         // If the default account is SIM, we should show in the page, otherwise don't show.
         SelectorWithWidgetPreference simAccountPreference = buildSimAccountPreference();
         if (simAccountPreference != null) {
@@ -188,7 +194,9 @@ public class ContactsStorageSettings extends DashboardFragment
     private void setDefaultAccountPreference(PreferenceGroup preferenceGroup) {
         DefaultAccountAndState currentDefaultAccountAndState =
                 DefaultAccount.getDefaultAccountForNewContacts(getContentResolver());
-        String preferenceKey = getAccountHashCode(currentDefaultAccountAndState);
+        String preferenceKey = ContactsStoragePreferenceController.isEffectivelyDeviceOnly(
+                getContext(), currentDefaultAccountAndState)
+                ? PREF_KEY_DEVICE_ONLY : getAccountHashCode(currentDefaultAccountAndState);
         Account currentDefaultAccount = currentDefaultAccountAndState.getAccount();
 
         // Set the current default account preference to be checked if found among existing
@@ -252,7 +260,7 @@ public class ContactsStorageSettings extends DashboardFragment
         }
         preference.setIcon(R.drawable.ic_add_24dp);
         preference.setOnPreferenceClickListener(this);
-        preference.setOrder(998);
+        preference.setOrder(1000);
         return preference;
     }
 

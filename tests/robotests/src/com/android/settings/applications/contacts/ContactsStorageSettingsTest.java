@@ -30,6 +30,7 @@ import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.spy;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.never;
 
 import android.accounts.Account;
 import android.app.settings.SettingsEnums;
@@ -161,6 +162,9 @@ public class ContactsStorageSettingsTest {
                 PREF_KEY_ACCOUNT_CATEGORY).getTitle()).isEqualTo("Where to save contacts");
 
         mContactsStorageSettings.refreshUI();
+        assertThat(deviceOnlyPreference.isChecked()).isTrue();
+        verify(mContentProviderClient, never()).call(
+                eq(SET_DEFAULT_ACCOUNT_FOR_NEW_CONTACTS_METHOD), any(), any());
         mContactsStorageSettings.onRadioButtonClicked(deviceOnlyPreference);
 
         assertThat(deviceOnlyPreference.isChecked()).isTrue();
@@ -192,7 +196,12 @@ public class ContactsStorageSettingsTest {
                 PREF_KEY_ACCOUNT_CATEGORY).getTitle()).isEqualTo("Where to save contacts");
         assertThat(mScreen.findPreference(PREF_KEY_ADD_ACCOUNT).getTitle()).isEqualTo(
                 "Add an account to get started");
-        assertThat(mScreen.findPreference(PREF_KEY_ADD_ACCOUNT).getOrder()).isEqualTo(998);
+        assertThat(mScreen.findPreference(PREF_KEY_ADD_ACCOUNT).getOrder()).isEqualTo(1000);
+
+        assertThat(mScreen.findPreference(PREF_KEY_ADD_ACCOUNT).getParent())
+                .isEqualTo(mScreen.findPreference(PREF_KEY_DEVICE_ONLY).getParent());
+        assertThat(mScreen.findPreference(PREF_KEY_ADD_ACCOUNT).getOrder())
+                .isGreaterThan(mScreen.findPreference(PREF_KEY_DEVICE_ONLY).getOrder());
 
         mScreen.findPreference(PREF_KEY_ADD_ACCOUNT).performClick();
 
