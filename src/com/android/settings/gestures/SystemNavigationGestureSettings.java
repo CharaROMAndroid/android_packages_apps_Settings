@@ -150,6 +150,7 @@ public class SystemNavigationGestureSettings extends RadioButtonPickerFragment i
         }
         for (CandidateInfo info : candidateList) {
             SelectorWithWidgetPreference pref = new SelectorWithWidgetPreference(getPrefContext());
+            pref.setLayoutResource(R.layout.navigation_mode_selector);
             bindPreference(pref, info.getKey(), info, defaultKey);
             bindPreferenceExtra(pref, info.getKey(), info, defaultKey, systemDefaultKey);
             screen.addPreference(pref);
@@ -302,7 +303,7 @@ public class SystemNavigationGestureSettings extends RadioButtonPickerFragment i
                 NAV_BAR_MODE_3BUTTON_OVERLAY)) {
             candidates.add(new CandidateInfoExtra(
                     c.getText(R.string.legacy_navigation_title),
-                    c.getText(R.string.legacy_navigation_summary),
+                    c.getText(R.string.chararom_legacy_navigation_summary),
                     KEY_SYSTEM_NAV_3BUTTONS, true /* enabled */));
         }
 
