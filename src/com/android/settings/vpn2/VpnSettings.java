@@ -145,6 +145,13 @@ public class VpnSettings extends RestrictedDashboardFragment implements
         setHasOptionsMenu(!mUnavailable);
 
         mPreferenceScreen = getPreferenceScreen();
+        final Preference addVpn = findPreference("vpn_add");
+        addVpn.setOnPreferenceClickListener(preference -> {
+            if (!mUnavailable && !isUiRestricted()) {
+                createVpn();
+            }
+            return true;
+        });
     }
 
     @Override
@@ -184,17 +191,37 @@ public class VpnSettings extends RestrictedDashboardFragment implements
 
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
-        // Generate a new key. Here we just use the current time.
         if (item.getItemId() == R.id.vpn_create) {
-            long millis = System.currentTimeMillis();
-            while (mLegacyVpnPreferences.containsKey(Long.toHexString(millis))) {
-                ++millis;
-            }
-            VpnProfile profile = new VpnProfile(Long.toHexString(millis));
-            ConfigDialogFragment.show(this, profile, true /* editing */, false /* exists */);
+            createVpn();
             return true;
         }
         return super.onOptionsItemSelected(item);
+    }
+
+    private void createVpn() {
+        // Generate a new key using the current time.
+        long millis = System.currentTimeMillis();
+        while (mLegacyVpnPreferences.containsKey(Long.toHexString(millis))) {
+            ++millis;
+        }
+        VpnProfile profile = new VpnProfile(Long.toHexString(millis));
+        ConfigDialogFragment.show(this, profile, true /* editing */, false /* exists */);
+    }
+
+    private void updateEmptyState() {
+        final boolean empty = mLegacyVpnPreferences.isEmpty() && mAppPreferences.isEmpty();
+        final Preference emptyState = mPreferenceScreen.findPreference("vpn_empty");
+        final Preference addVpn = mPreferenceScreen.findPreference("vpn_add");
+        if (emptyState != null) {
+            emptyState.setVisible(empty);
+        }
+        if (addVpn != null) {
+            addVpn.setVisible(empty && getContext().getResources().getBoolean(
+                    R.bool.config_show_vpn_options)
+                    && getContext().getPackageManager().hasSystemFeature(
+                            PackageManager.FEATURE_IPSEC_TUNNELS));
+            addVpn.setEnabled(!mUnavailable && !isUiRestricted());
+        }
     }
 
     @Override
@@ -389,6 +416,7 @@ public class VpnSettings extends RestrictedDashboardFragment implements
     @VisibleForTesting @UiThread
     public void setShownPreferences(final Collection<Preference> updates) {
         retainAllPreference(updates);
+        updateEmptyState();
 
         final PreferenceGroup vpnGroup = mPreferenceScreen;
         updatePreferenceGroup(vpnGroup, updates);
@@ -402,6 +430,7 @@ public class VpnSettings extends RestrictedDashboardFragment implements
     @VisibleForTesting @UiThread
     void setShownAdvancedPreferences(final Collection<Preference> updates) {
         retainAllPreference(updates);
+        updateEmptyState();
 
         PreferenceGroup advancedVpnGroup = mPreferenceScreen.findPreference(ADVANCED_VPN_GROUP_KEY);
         PreferenceGroup vpnGroup = mPreferenceScreen.findPreference(VPN_GROUP_KEY);
