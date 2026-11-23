@@ -420,7 +420,7 @@
     <string name="app_locale_preference_title">Language</string>
 
     <!-- Title for the locale picker category. [CHAR LIMIT=50]-->
-    <string name="locale_picker_category_title">Preferred Languages</string>
+    <string name="locale_picker_category_title">Preferred languages</string>
 
     <!-- Title for the Apps' locale menu entry [CHAR LIMIT=50]-->
     <string name="app_locales_picker_menu_title">App languages</string>

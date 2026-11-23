@@ -155,6 +155,23 @@ public class UserPreferredLocalePreferenceControllerTest {
     }
 
     @Test
+    public void updatePreferences_keepsAddLanguageAsLastRowInLanguageCategory() {
+        Preference addLanguage = new Preference(mContext);
+        addLanguage.setKey("add_a_language");
+        addLanguage.setOrder(500);
+        mPreferenceCategory.addPreference(addLanguage);
+
+        mController.displayPreference(mPreferenceScreen);
+        mController.updatePreferences();
+
+        assertThat(addLanguage.getParent()).isSameInstanceAs(mPreferenceCategory);
+        assertThat(mPreferenceCategory.getPreference(
+                mPreferenceCategory.getPreferenceCount() - 1)).isSameInstanceAs(addLanguage);
+        assertThat(mPreferenceCategory.getPreferenceCount())
+                .isEqualTo(mLocaleInfoList.size() + 1);
+    }
+
+    @Test
     public void setupPreference_localeCount() {
         ReflectionHelpers.setField(mController, "mPreferenceCategory", mPreferenceCategory);
         mController.setupPreference(mPreferences);
