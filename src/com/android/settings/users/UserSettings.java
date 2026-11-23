@@ -1611,6 +1611,11 @@ public class UserSettings extends SettingsPreferenceFragment
         if (mAddGuestFromSignInPreferenceController.isAvailable()) {
             mGuestUserCategory.setVisible(true);
         }
+        final Preference guestCallPreference = getPreferenceScreen().findPreference(
+                mGuestTelephonyPreferenceController.getPreferenceKey());
+        if (guestCallPreference.isVisible()) {
+            mGuestUserCategory.setVisible(true);
+        }
         if (isCurrentUserGuest()) {
             // guest category is not visible for guest user.
             mGuestUserCategory.setVisible(false);
