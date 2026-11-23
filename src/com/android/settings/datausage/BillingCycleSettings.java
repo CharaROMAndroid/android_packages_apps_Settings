@@ -23,6 +23,7 @@ import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.res.Resources;
+import android.icu.text.RuleBasedNumberFormat;
 import android.net.NetworkPolicy;
 import android.net.NetworkTemplate;
 import android.os.Bundle;
@@ -157,8 +158,18 @@ public class BillingCycleSettings extends DataUsageBaseFragment implements
 
     @VisibleForTesting
     void updatePrefs() {
-        mBillingCycle.setSummary(null);
+        final int cycleDay = services.mPolicyEditor.getPolicyCycleDay(mNetworkTemplate);
+        if (cycleDay >= 1 && cycleDay <= 31) {
+            final RuleBasedNumberFormat ordinalFormat = new RuleBasedNumberFormat(
+                    requireContext().getResources().getConfiguration().getLocales().get(0),
+                    RuleBasedNumberFormat.ORDINAL);
+            mBillingCycle.setSummary(requireContext().getString(R.string.data_usage_cycle_reset_day,
+                    ordinalFormat.format(cycleDay)));
+        } else {
+            mBillingCycle.setSummary(null);
+        }
         final long warningBytes = services.mPolicyEditor.getPolicyWarningBytes(mNetworkTemplate);
+        mDataWarning.setVisible(warningBytes != WARNING_DISABLED);
         DataUsageFormatter dataUsageFormatter = new DataUsageFormatter(requireContext());
         if (warningBytes != WARNING_DISABLED) {
             mDataWarning.setSummary(dataUsageFormatter.formatDataUsage(warningBytes));
@@ -170,6 +181,7 @@ public class BillingCycleSettings extends DataUsageBaseFragment implements
             mEnableDataWarning.setChecked(false);
         }
         final long limitBytes = services.mPolicyEditor.getPolicyLimitBytes(mNetworkTemplate);
+        mDataLimit.setVisible(limitBytes != LIMIT_DISABLED);
         if (limitBytes != LIMIT_DISABLED) {
             mDataLimit.setSummary(dataUsageFormatter.formatDataUsage(limitBytes));
             mDataLimit.setEnabled(true);
