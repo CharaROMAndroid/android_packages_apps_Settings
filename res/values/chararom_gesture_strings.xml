@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- English title override; other locales keep their existing translations. -->
+    <string name="double_tap_power_title">Double-press power button</string>
+</resources>
