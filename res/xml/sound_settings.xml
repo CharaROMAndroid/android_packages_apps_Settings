@@ -226,8 +226,7 @@
             android:key="gesture_prevent_ringing_sound"
             android:title="@string/gesture_prevent_ringing_sound_title"
             android:order="-80"
-            android:fragment="com.android.settings.gestures.PreventRingingGestureSettings"
-            settings:controller="com.android.settings.gestures.PreventRingingParentPreferenceController"/>
+            settings:controller="com.android.settings.gestures.PreventRingingParentPreferenceController" />
     </PreferenceCategory>
 
     <!-- System Sound Settings Category -->

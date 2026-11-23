@@ -78,6 +78,12 @@ public class PreventRingingGestureSettings extends DashboardFragment {
             new BaseSearchIndexProvider(R.xml.prevent_ringing_gesture_settings) {
 
                 @Override
+                protected boolean isPageSearchEnabled(Context context) {
+                    // Both parent rows now open the mode dialog directly.
+                    return false;
+                }
+
+                @Override
                 public List<AbstractPreferenceController> createPreferenceControllers(
                         Context context) {
                     return buildPreferenceControllers(context, null);
