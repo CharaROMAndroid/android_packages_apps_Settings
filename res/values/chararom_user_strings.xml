@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="chararom_user_you">You</string>
+    <string name="chararom_user_lock_screen">Lock screen</string>
+    <string name="chararom_user_switch_on_lock_screen">Switch users from lock screen</string>
 </resources>
