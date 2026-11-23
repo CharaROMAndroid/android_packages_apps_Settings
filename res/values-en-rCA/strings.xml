@@ -4885,7 +4885,7 @@
     <string name="gesture_preference_title" msgid="8291899281322647187">"Gestures"</string>
     <string name="double_tap_power_for_camera_title" msgid="7982364144330923683">"Quickly open camera"</string>
     <string name="double_tap_power_for_camera_summary" msgid="1100926048598415509">"To quickly open camera, press the power button twice. Works from any screen."</string>
-    <string name="double_tap_power_title" msgid="8129216801770589261">"Double press power button"</string>
+    <string name="double_tap_power_title" msgid="8129216801770589261">"Double-press power button"</string>
     <string name="double_tap_power_enabled" msgid="7609935047996304482">"Use double press"</string>
     <string name="double_tap_power_target_action_category" msgid="2568741597095863728">"Double press power button to open"</string>
     <string name="double_tap_power_camera_action_title" msgid="6641206739933181509">"Camera"</string>
