@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chararom_media_pin_summary">Keep the player in Quick Settings after playback stops</string>
+    <string name="chararom_media_lockscreen_summary">Show the media player on the lock screen</string>
+</resources>
