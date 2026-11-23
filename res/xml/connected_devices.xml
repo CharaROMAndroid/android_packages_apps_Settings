@@ -20,9 +20,51 @@
     android:key="connected_devices_screen"
     android:title="@string/connected_devices_dashboard_title">
 
-    <com.android.settingslib.widget.UntitledPreferenceCategory>
+    <PreferenceCategory
+        android:key="bluetooth_category"
+        android:title="@string/bluetooth_settings_title"
+        settings:controller="com.android.settings.connecteddevice.PreviouslyConnectedDevicePreferenceController">
+        <com.android.settingslib.RestrictedSwitchPreference
+            android:key="use_bluetooth"
+            android:order="0"
+            android:title="@string/bluetooth_main_switch_title"
+            settings:userRestriction="no_config_bluetooth"
+            settings:useAdminDisabledSummary="true" />
+        <Preference
+            android:key="bluetooth_screen_bt_pair_rename_devices"
+            android:order="1"
+            android:title="@string/bluetooth_device_name"
+            settings:controller="com.android.settings.bluetooth.BluetoothDeviceRenamePreferenceController" />
+      <com.android.settingslib.RestrictedPreference
+          android:fragment="com.android.settings.bluetooth.BluetoothPairingDetail"
+          android:icon="@drawable/ic_add_24dp"
+          android:key="add_bt_devices"
+          android:order="2"
+          android:summary="@string/connected_device_add_device_summary"
+          android:title="@string/bluetooth_pairing_pref_title"
+          settings:controller="com.android.settings.connecteddevice.AddDevicePreferenceController"
+          settings:keywords="@string/keywords_add_bt_device"
+          settings:useAdminDisabledSummary="true"
+          settings:userRestriction="no_config_bluetooth" />
+    <androidx.preference.ListPreference
+        android:key="bluetooth_timeout"
+        android:order="3"
+        android:title="@string/bluetooth_timeout"
+        android:summary="@string/summary_placeholder"
+        android:entries="@array/custom_timeout_entries"
+        android:entryValues="@array/custom_timeout_values"
+        settings:controller="com.android.settings.bluetooth.BluetoothTimeoutPreferenceController"/>
+
+        <Preference
+            android:fragment="com.android.settings.connecteddevice.PreviouslyConnectedDeviceDashboardFragment"
+            android:icon="@drawable/ic_chevron_right_24dp"
+            android:key="previously_connected_devices_see_all"
+            android:order="1000"
+            android:title="@string/previous_connected_see_all"
+            settings:searchable="false" />
+    <com.android.settings.connecteddevice.InlineDevicePreferenceGroup android:order="20">
       <com.android.settings.slices.SlicePreference
-          android:key="bt_nearby_slice"
+          android:key="bt_nearby_slice" android:order="20"
           android:title="@string/summary_placeholder"
           settings:allowDividerBelow="true"
           settings:controller="com.android.settings.slices.SlicePreferenceController" />
@@ -30,65 +72,31 @@
       <Preference
           android:fragment="com.android.settings.connecteddevice.audiosharing.AudioSharingDashboardFragment"
           android:icon="@drawable/ic_bt_le_audio_sharing"
-          android:key="connected_device_audio_sharing_settings"
+          android:key="connected_device_audio_sharing_settings" android:order="20"
           android:title="@string/audio_sharing_title"
           settings:controller="com.android.settings.connecteddevice.audiosharing.AudioSharingPreferenceController"
           settings:searchable="false" />
-    </com.android.settingslib.widget.UntitledPreferenceCategory>
+    </com.android.settings.connecteddevice.InlineDevicePreferenceGroup>
 
-    <PreferenceCategory
-        android:key="audio_sharing_device_list"
+    <com.android.settings.connecteddevice.InlineDevicePreferenceGroup
+        android:key="audio_sharing_device_list" android:order="30"
         android:title="@string/audio_sharing_device_group_title"
         settings:controller="com.android.settings.connecteddevice.audiosharing.AudioSharingDevicePreferenceController">
-    </PreferenceCategory>
+    </com.android.settings.connecteddevice.InlineDevicePreferenceGroup>
 
-    <PreferenceCategory
-        android:key="available_device_list"
+    <com.android.settings.connecteddevice.InlineDevicePreferenceGroup
+        android:key="available_device_list" android:order="30"
         android:title="@string/connected_device_media_device_title"
         settings:controller="com.android.settings.connecteddevice.AvailableMediaDeviceGroupController" />
 
-    <PreferenceCategory
-        android:key="connected_device_list"
+    <com.android.settings.connecteddevice.InlineDevicePreferenceGroup
+        android:key="connected_device_list" android:order="30"
         android:title="@string/connected_device_other_device_title"
         settings:controller="com.android.settings.connecteddevice.ConnectedDeviceGroupController" />
 
-    <com.android.settingslib.widget.UntitledPreferenceCategory>
-      <com.android.settingslib.RestrictedPreference
-          android:fragment="com.android.settings.bluetooth.BluetoothPairingDetail"
-          android:icon="@drawable/ic_add_24dp"
-          android:key="add_bt_devices"
-          android:summary="@string/connected_device_add_device_summary"
-          android:title="@string/bluetooth_pairing_pref_title"
-          settings:controller="com.android.settings.connecteddevice.AddDevicePreferenceController"
-          settings:keywords="@string/keywords_add_bt_device"
-          settings:useAdminDisabledSummary="true"
-          settings:userRestriction="no_config_bluetooth" />
-    </com.android.settingslib.widget.UntitledPreferenceCategory>
 
-    <androidx.preference.ListPreference
-        android:key="bluetooth_timeout"
-        android:title="@string/bluetooth_timeout"
-        android:summary="@string/summary_placeholder"
-        android:entries="@array/custom_timeout_entries"
-        android:entryValues="@array/custom_timeout_values"
-        settings:controller="com.android.settings.bluetooth.BluetoothTimeoutPreferenceController"/>
-
-    <PreferenceCategory
-        android:key="previously_connected_devices"
-        android:title="@string/connected_device_saved_title"
-        settings:controller="com.android.settings.connecteddevice.PreviouslyConnectedDevicePreferenceController">
-
-        <Preference
-            android:fragment="com.android.settings.connecteddevice.PreviouslyConnectedDeviceDashboardFragment"
-            android:icon="@drawable/ic_chevron_right_24dp"
-            android:key="previously_connected_devices_see_all"
-            android:order="10"
-            android:title="@string/previous_connected_see_all"
-            settings:searchable="false" />
-    </PreferenceCategory>
-
-    <PreferenceCategory
-        android:key="fast_pair_devices"
+    <com.android.settings.connecteddevice.InlineDevicePreferenceGroup
+        android:key="fast_pair_devices" android:order="30"
         android:title="@string/connected_device_previously_associated_fast_pair_device_title"
         settings:controller=
             "com.android.settings.connecteddevice.fastpair.FastPairDevicePreferenceController">
@@ -101,23 +109,76 @@
             android:order="10"
             android:title="@string/connected_device_fast_pair_device_see_all"
             settings:searchable="false" />
+    </com.android.settings.connecteddevice.InlineDevicePreferenceGroup>
+
     </PreferenceCategory>
 
-    <com.android.settingslib.widget.UntitledPreferenceCategory>
-      <!-- Lineage Accessories -->
-      <lineageos.preference.LineagePartsPreference
-          android:key="accessories"
-          settings:allowDividerAbove="true"
-          settings:requiresService="lineageaccessories" />
-
-      <Preference
-          android:fragment="com.android.settings.connecteddevice.AdvancedConnectedDeviceDashboardFragment"
-          android:key="connection_preferences"
-          android:summary="@string/summary_placeholder"
-          android:title="@string/connected_device_connections_title"
-          settings:allowDividerAbove="true"
-          settings:controller="com.android.settings.connecteddevice.AdvancedConnectedDeviceController" />
+    <com.android.settingslib.widget.UntitledPreferenceCategory android:key="connection_services">
+    <!-- Lineage Accessories -->
+    <lineageos.preference.LineagePartsPreference
+        android:key="accessories"
+        settings:requiresService="lineageaccessories" />
+    <com.android.settingslib.RestrictedPreference
+        android:fragment="com.android.settings.connecteddevice.NfcAndPaymentFragment"
+        android:icon="@drawable/ic_nfc"
+        android:key="nfc_and_payment_settings"
+        android:title="@string/nfc_quick_toggle_title"
+        settings:controller="com.android.settings.connecteddevice.NfcAndPaymentFragmentController"
+        settings:searchable="true"
+        settings:useAdminDisabledSummary="true"
+        settings:userRestriction="no_near_field_communication_radio" />
+    <Preference
+        android:fragment="com.android.settings.wfd.WifiDisplaySettings"
+        android:icon="@drawable/ic_cast_24dp"
+        android:key="wifi_display_settings"
+        android:title="@string/wifi_display_settings_title"
+        settings:controller="com.android.settings.wfd.WifiDisplayPreferenceController"
+        settings:keywords="@string/keywords_wifi_display_settings" />
+    <com.android.settingslib.RestrictedPreference
+        android:fragment="com.android.settings.print.PrintSettingsFragment"
+        android:icon="@*android:drawable/ic_settings_print"
+        android:key="connected_device_printing"
+        android:summary="@string/summary_placeholder"
+        android:title="@string/print_settings" />
     </com.android.settingslib.widget.UntitledPreferenceCategory>
+
+    <PreferenceCategory
+        android:key="other_connected_settings"
+        android:title="@string/connected_devices_other_settings">
+        <Preference
+            android:key="connected_usb_entry"
+            android:title="@string/usb_pref"
+            android:icon="@drawable/ic_usb"
+            android:fragment="com.android.settings.connecteddevice.usb.UsbDetailsFragment" />
+    <Preference
+        android:fragment="com.android.settings.connecteddevice.audiosharing.audiostreams.AudioStreamsDashboardFragment"
+        android:icon="@drawable/ic_bt_le_audio_sharing"
+        android:key="audio_streams_settings"
+        android:title="@string/audio_streams_pref_title"
+        settings:controller="com.android.settings.connecteddevice.audiosharing.audiostreams.AudioStreamsCategoryController"
+        settings:searchable="true" />
+    <com.android.settingslib.RestrictedPreference
+        android:fragment="com.android.settings.connecteddevice.threadnetwork.ThreadNetworkFragment"
+        android:key="thread_network_settings"
+        android:title="@string/thread_network_settings_title"
+        android:icon="@*android:drawable/ic_thread_network"
+        settings:searchable="false"
+        settings:controller="com.android.settings.connecteddevice.threadnetwork.ThreadNetworkFragmentController"
+        settings:userRestriction="no_thread_network"
+        settings:useAdminDisabledSummary="true"/>
+    <com.android.settingslib.RestrictedSwitchPreference
+        android:key="uwb_settings"
+        android:summary="@string/summary_placeholder"
+        android:title="@string/uwb_settings_title"
+        settings:controller="com.android.settings.uwb.UwbPreferenceController"
+        settings:useAdminDisabledSummary="true"
+        settings:userRestriction="no_ultra_wideband_radio" />
+    <com.android.settingslib.widget.UntitledPreferenceCategory
+        android:key="virtual_device_list"
+        settings:controller="com.android.settings.connecteddevice.virtual.VirtualDeviceListController" />
+    <PreferenceCategory
+        android:key="dashboard_tile_placeholder" />
+    </PreferenceCategory>
 
     <com.android.settingslib.widget.UntitledPreferenceCategory
         android:key="bluetooth_diagnostics_category">

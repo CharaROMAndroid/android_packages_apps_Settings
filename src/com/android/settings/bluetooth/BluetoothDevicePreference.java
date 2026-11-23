@@ -435,6 +435,17 @@ public final class BluetoothDevicePreference extends GearPreference {
                     getContext().getResources().getDimension(R.dimen.bt_icon_elevation));
         }
         super.onBindViewHolder(view);
+        // The gear is the only secondary action. Expressive TwoTargetPreference also
+        // supplies a decorative chevron inside the divider, which duplicates it.
+        View divider = view.findViewById(com.android.settingslib.R.id.two_target_divider);
+        if (divider instanceof android.view.ViewGroup) {
+            android.view.ViewGroup group = (android.view.ViewGroup) divider;
+            for (int i = 0; i < group.getChildCount(); i++) {
+                if (group.getChildAt(i) instanceof ImageView) {
+                    group.getChildAt(i).setVisibility(View.GONE);
+                }
+            }
+        }
         mItemView = view.itemView;
     }
 

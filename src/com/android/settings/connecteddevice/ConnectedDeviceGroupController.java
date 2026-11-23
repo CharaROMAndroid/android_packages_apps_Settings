@@ -214,11 +214,31 @@ public class ConnectedDeviceGroupController extends BasePreferenceController
         if (mPreferenceGroup.getPreferenceCount() == 0) {
             mPreferenceGroup.setVisible(true);
         }
+        if ("connected_usb".equals(preference.getKey())) {
+            PreferenceGroup other = mPreferenceGroup.getPreferenceManager()
+                    .findPreference("other_connected_settings");
+            if (other != null) {
+                Preference entry = other.findPreference("connected_usb_entry");
+                if (entry != null) entry.setVisible(false);
+                other.addPreference(preference);
+                return;
+            }
+        }
         mPreferenceGroup.addPreference(preference);
     }
 
     @Override
     public void onDeviceRemoved(Preference preference) {
+        if ("connected_usb".equals(preference.getKey())) {
+            PreferenceGroup other = mPreferenceGroup.getPreferenceManager()
+                    .findPreference("other_connected_settings");
+            if (other != null) {
+                other.removePreference(preference);
+                Preference entry = other.findPreference("connected_usb_entry");
+                if (entry != null) entry.setVisible(true);
+                return;
+            }
+        }
         mPreferenceGroup.removePreference(preference);
         if (mPreferenceGroup.getPreferenceCount() == 0) {
             mPreferenceGroup.setVisible(false);
