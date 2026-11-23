@@ -16,37 +16,19 @@
 
 package com.android.settings.development;
 
-import android.content.Context;
-
 import com.android.settings.R;
 import com.android.settings.search.BaseSearchIndexProvider;
-import com.android.settingslib.core.AbstractPreferenceController;
-import com.android.settingslib.development.DevelopmentSettingsEnabler;
 import com.android.settingslib.search.SearchIndexable;
 
-import java.util.List;
-
-/** Debugging subpage, sharing the complete developer-options lifecycle and dialog hosts. */
+/** Developer options for this category, with the shared developer-options lifecycle. */
 @SearchIndexable(forTarget = SearchIndexable.ALL & ~SearchIndexable.ARC)
 public class DebuggingSettingsFragment extends DevelopmentSettingsDashboardFragment {
 
     @Override
-    protected String getLogTag() {
-        return "DebuggingSettings";
+    protected String getVisibleDevelopmentCategory() {
+        return "debug_debugging_category";
     }
 
     public static final BaseSearchIndexProvider SEARCH_INDEX_DATA_PROVIDER =
-            new BaseSearchIndexProvider(R.xml.development_debugging_settings) {
-                @Override
-                protected boolean isPageSearchEnabled(Context context) {
-                    return DevelopmentSettingsEnabler.isDevelopmentSettingsEnabled(context);
-                }
-
-                @Override
-                public List<AbstractPreferenceController> createPreferenceControllers(
-                        Context context) {
-                    return DevelopmentSettingsDashboardFragment.SEARCH_INDEX_DATA_PROVIDER
-                            .createPreferenceControllers(context);
-                }
-            };
+            categorySearchIndexProvider(R.xml.development_debugging_settings);
 }

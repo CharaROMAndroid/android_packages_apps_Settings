@@ -94,6 +94,41 @@ public class DevelopmentSettingsDashboardFragment extends RestrictedDashboardFra
         NfcRebootDialog.OnNfcRebootDialogConfirmedListener {
 
     private static final String TAG = "DevSettingsDashboard";
+
+    private static final int[] CATEGORY_RESOURCES = {
+            R.xml.development_general_settings,
+            R.xml.development_debugging_settings,
+            R.xml.development_networking_settings,
+            R.xml.development_input_settings,
+            R.xml.development_drawing_settings,
+            R.xml.development_graphics_settings,
+            R.xml.development_media_settings,
+            R.xml.development_monitoring_settings,
+            R.xml.development_apps_settings,
+            R.xml.development_windows_settings,
+            R.xml.development_autofill_settings,
+            R.xml.development_storage_settings,
+            R.xml.development_location_settings,
+            R.xml.development_input_method_settings
+    };
+
+    private static final String[] CATEGORY_KEYS = {
+            "debug_misc_category",
+            "debug_debugging_category",
+            "debug_networking_category",
+            "debug_input_category",
+            "debug_drawing_category",
+            "debug_hw_drawing_category",
+            "media_category",
+            "debug_monitoring_category",
+            "debug_applications_category",
+            "window_management_category",
+            "debug_autofill_category",
+            "storage_category",
+            "location_category",
+            "input_method_category"
+    };
+
     @VisibleForTesting static final int REQUEST_BIOMETRIC_PROMPT = 100;
 
     private boolean mIsAvailable = true;
@@ -463,40 +498,62 @@ public class DevelopmentSettingsDashboardFragment extends RestrictedDashboardFra
     }
 
     /**
-     * Keep every controller bound on both pages, including the hidden page's preferences.
+     * Keep every controller bound on every page, including the hidden categories' preferences.
      * Disabling developer options must still reset settings outside the current page.
      */
     @Override
     protected void displayResourceTilesToScreen(PreferenceScreen screen) {
-        if (!Utils.isMonkeyRunning()) {
-            getPreferenceManager().inflateFromResource(screen.getContext(),
-                    R.xml.development_debugging_settings, screen);
+        if (Utils.isMonkeyRunning()) {
+            super.displayResourceTilesToScreen(screen);
+            return;
+        }
+        for (int resource : CATEGORY_RESOURCES) {
+            getPreferenceManager().inflateFromResource(screen.getContext(), resource, screen);
         }
         super.displayResourceTilesToScreen(screen);
-        if (!Utils.isMonkeyRunning()) {
-            final boolean debuggingPage = this instanceof DebuggingSettingsFragment;
-            final Preference debuggingCategory = screen.findPreference("debug_debugging_category");
-            debuggingCategory.setVisible(debuggingPage);
-            if (debuggingPage) {
-                // A hidden ancestor prevents individual controllers from revealing rows that
-                // belong to the other page during subsequent state/availability refreshes.
-                final PreferenceCategory hidden = new PreferenceCategory(screen.getContext());
-                hidden.setKey("development_hidden_preferences");
-                hidden.setVisible(false);
-                final List<Preference> otherPreferences = new ArrayList<>();
-                for (int i = 0; i < screen.getPreferenceCount(); i++) {
-                    final Preference preference = screen.getPreference(i);
-                    if (preference != debuggingCategory) {
-                        otherPreferences.add(preference);
-                    }
-                }
-                screen.addPreference(hidden);
-                for (Preference preference : otherPreferences) {
-                    screen.removePreference(preference);
-                    hidden.addPreference(preference);
-                }
+
+        final String visibleCategory = getVisibleDevelopmentCategory();
+        // Every original preference stays attached and bound. A hidden ancestor isolates
+        // the other pages even when a controller later refreshes an individual row's visibility.
+        final PreferenceCategory hidden = new PreferenceCategory(screen.getContext());
+        hidden.setKey("development_hidden_preferences");
+        hidden.setVisible(false);
+        final List<Preference> otherPreferences = new ArrayList<>();
+        for (int i = 0; i < screen.getPreferenceCount(); i++) {
+            final Preference preference = screen.getPreference(i);
+            final boolean category = java.util.Arrays.asList(CATEGORY_KEYS)
+                    .contains(preference.getKey());
+            final boolean hide = visibleCategory == null ? category
+                    : !visibleCategory.equals(preference.getKey());
+            if (hide) {
+                otherPreferences.add(preference);
             }
         }
+        screen.addPreference(hidden);
+        for (Preference preference : otherPreferences) {
+            screen.removePreference(preference);
+            hidden.addPreference(preference);
+        }
+    }
+
+    /** Null is the category overview; subpages expose exactly one original category. */
+    @Nullable
+    protected String getVisibleDevelopmentCategory() {
+        return null;
+    }
+
+    protected static BaseSearchIndexProvider categorySearchIndexProvider(int resource) {
+        return new BaseSearchIndexProvider(resource) {
+            @Override
+            protected boolean isPageSearchEnabled(Context context) {
+                return DevelopmentSettingsEnabler.isDevelopmentSettingsEnabled(context);
+            }
+
+            @Override
+            public List<AbstractPreferenceController> createPreferenceControllers(Context context) {
+                return buildPreferenceControllers(context, null, null, null);
+            }
+        };
     }
 
     private void registerReceivers() {
@@ -684,15 +741,32 @@ public class DevelopmentSettingsDashboardFragment extends RestrictedDashboardFra
         controllers.add(new ShadeDisplayAwarenessPreferenceController(context));
         controllers.add(new TextCursorBlinkRatePreferenceController(context));
 
-        final List<com.android.settings.core.BasePreferenceController> xmlControllers =
-                PreferenceControllerListHelper.filterControllers(
-                        PreferenceControllerListHelper.getPreferenceControllersFromXml(
-                                context, R.xml.development_debugging_settings), controllers);
-        for (com.android.settings.core.BasePreferenceController controller : xmlControllers) {
-            if (lifecycle != null && controller instanceof LifecycleObserver) {
-                lifecycle.addObserver((LifecycleObserver) controller);
+        // Category navigation also follows the global developer-options switch state.
+        controllers.add(new DefaultLaunchPreferenceController(context, "development_general"));
+        controllers.add(new DefaultLaunchPreferenceController(context, "development_networking"));
+        controllers.add(new DefaultLaunchPreferenceController(context, "development_input"));
+        controllers.add(new DefaultLaunchPreferenceController(context, "development_drawing"));
+        controllers.add(new DefaultLaunchPreferenceController(context, "development_graphics"));
+        controllers.add(new DefaultLaunchPreferenceController(context, "development_media"));
+        controllers.add(new DefaultLaunchPreferenceController(context, "development_monitoring"));
+        controllers.add(new DefaultLaunchPreferenceController(context, "development_apps"));
+        controllers.add(new DefaultLaunchPreferenceController(context, "development_windows"));
+        controllers.add(new DefaultLaunchPreferenceController(context, "development_autofill"));
+        controllers.add(new DefaultLaunchPreferenceController(context, "development_storage"));
+        controllers.add(new DefaultLaunchPreferenceController(context, "development_location"));
+        controllers.add(new DefaultLaunchPreferenceController(context, "development_input_method"));
+
+        for (int resource : CATEGORY_RESOURCES) {
+            final List<com.android.settings.core.BasePreferenceController> xmlControllers =
+                    PreferenceControllerListHelper.filterControllers(
+                            PreferenceControllerListHelper.getPreferenceControllersFromXml(
+                                    context, resource), controllers);
+            for (com.android.settings.core.BasePreferenceController controller : xmlControllers) {
+                if (lifecycle != null && controller instanceof LifecycleObserver) {
+                    lifecycle.addObserver((LifecycleObserver) controller);
+                }
+                controllers.add(controller);
             }
-            controllers.add(controller);
         }
         return controllers;
     }
