@@ -67,7 +67,7 @@ class DataSaverController(context: Context, key: String) : BasePreferenceControl
             appListRepository: AppListRepository = AppListRepositoryImpl(context.applicationContext),
         ) =
             context.formatString(
-                R.string.data_saver_unrestricted_summary,
+                R.string.chararom_special_access_allowed_count,
                 "count" to getAllowCount(context.applicationContext, appListRepository),
             )
 
