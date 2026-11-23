@@ -86,7 +86,6 @@
     <string name="battery_health_unknown">Disconnotu</string>
     <string name="battery_temperature">Temperadura</string>
     <string name="battery_voltage">Voltàgiu</string>
-    <string name="battery_charge_counter_summary">%1$d mAh</string>
     <string name="battery_design_capacity">Capatzidade progetada</string>
     <string name="battery_design_capacity_summary">%1$d mAh</string>
     <string name="battery_maximum_capacity">Capatzidade màssima</string>

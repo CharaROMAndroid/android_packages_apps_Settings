@@ -99,7 +99,6 @@
     <string name="battery_health_unknown">Неизвестно</string>
     <string name="battery_temperature">Температура</string>
     <string name="battery_voltage">Напрежение</string>
-    <string name="battery_charge_counter_summary">%1$d mAh</string>
     <string name="battery_design_capacity">Фабричен капацитет</string>
     <string name="battery_design_capacity_summary">%1$d mAh</string>
     <string name="battery_maximum_capacity">Максимален капацитет</string>

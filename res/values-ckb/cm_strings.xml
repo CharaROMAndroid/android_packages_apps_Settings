@@ -97,7 +97,6 @@
     <string name="battery_health_unknown">نادیار</string>
     <string name="battery_temperature">پلەی گەرمی</string>
     <string name="battery_voltage">ڤۆڵتیە</string>
-    <string name="battery_charge_counter_summary">%1$d میلی ئەمپێر کاتژمێر (mAh)</string>
     <string name="battery_design_capacity">توانستی بنەڕەتی</string>
     <string name="battery_design_capacity_summary">%1$d میلی ئەمپێر کاتژمێر (mAh)</string>
     <string name="battery_maximum_capacity">زۆرترین توانست</string>

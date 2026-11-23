@@ -97,7 +97,6 @@
     <string name="battery_health_unknown">ناشناخته</string>
     <string name="battery_temperature">دما</string>
     <string name="battery_voltage">ولتاژ</string>
-    <string name="battery_charge_counter_summary">%1$d میلی آمپر</string>
     <string name="battery_design_capacity">ظرفیت طراحی شده</string>
     <string name="battery_design_capacity_summary">%1$d میلی آمپر</string>
     <string name="battery_maximum_capacity">حداکثر ظرفیت</string>

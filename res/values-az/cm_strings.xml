@@ -97,7 +97,6 @@
     <string name="battery_health_unknown">Bilinmir</string>
     <string name="battery_temperature">Temperatur</string>
     <string name="battery_voltage">Gərginlik</string>
-    <string name="battery_charge_counter_summary">%1$d mAh</string>
     <string name="battery_design_capacity">Dizany tutumu</string>
     <string name="battery_design_capacity_summary">%1$d mAh</string>
     <string name="battery_maximum_capacity">Maksimum tutum</string>

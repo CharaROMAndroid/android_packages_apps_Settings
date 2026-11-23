@@ -97,7 +97,6 @@
     <string name="battery_health_unknown">يوچۇن</string>
     <string name="battery_temperature">تېمپېراتۇرا</string>
     <string name="battery_voltage">توك بېسىمى</string>
-    <string name="battery_charge_counter_summary">%1$d mAh</string>
     <string name="battery_design_capacity">لايىھەلەش ئىقتىدارى</string>
     <string name="battery_design_capacity_summary">%1$d mAh</string>
     <string name="battery_maximum_capacity">ئەڭ چوڭ سىغىمى</string>
