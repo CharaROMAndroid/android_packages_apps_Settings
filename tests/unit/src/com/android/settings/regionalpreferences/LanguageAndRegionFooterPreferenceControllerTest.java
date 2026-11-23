@@ -18,10 +18,16 @@ package com.android.settings.regionalpreferences;
 
 import static org.mockito.Mockito.anyString;
 import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.any;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
+import static org.junit.Assert.assertEquals;
 
 import android.content.Context;
 import android.os.Looper;
 
+import androidx.preference.PreferenceScreen;
 import androidx.test.core.app.ApplicationProvider;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 
@@ -55,8 +61,20 @@ public class LanguageAndRegionFooterPreferenceControllerTest {
     }
 
     @Test
-    public void setupFooterPreference_shouldSetAsTextInLearnMore() {
-        mFooterPreferenceController.setupFooterPreference(mMockFooterPreference);
-        verify(mMockFooterPreference).setLearnMoreText(anyString());
+    public void displayPreference_doesNotInstallLearnMoreLink() {
+        PreferenceScreen screen = mock(PreferenceScreen.class);
+        when(screen.findPreference(KEY_FOOTER_PREFERENCE)).thenReturn(mMockFooterPreference);
+
+        mFooterPreferenceController.displayPreference(screen);
+
+        verify(mMockFooterPreference, never()).setLearnMoreText(anyString());
+        verify(mMockFooterPreference, never()).setLearnMoreAction(any());
+    }
+
+    @Test
+    public void getAvailabilityStatus_footerRemainsUnsearchable() {
+        assertEquals(
+                com.android.settings.core.BasePreferenceController.AVAILABLE_UNSEARCHABLE,
+                mFooterPreferenceController.getAvailabilityStatus());
     }
 }
