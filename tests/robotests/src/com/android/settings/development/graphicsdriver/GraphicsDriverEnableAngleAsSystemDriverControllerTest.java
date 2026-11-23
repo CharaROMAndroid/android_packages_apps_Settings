@@ -19,6 +19,7 @@ package com.android.settings.development.graphicsdriver;
 import static com.android.settings.development.graphicsdriver.GraphicsDriverEnableAngleAsSystemDriverController.ANGLE_DRIVER_SUFFIX;
 import static com.android.settings.development.graphicsdriver.GraphicsDriverEnableAngleAsSystemDriverController.PROPERTY_DEBUG_ANGLE_DEVELOPER_OPTION;
 import static com.android.settings.development.graphicsdriver.GraphicsDriverEnableAngleAsSystemDriverController.PROPERTY_PERSISTENT_GRAPHICS_EGL;
+import static com.android.settings.development.graphicsdriver.GraphicsDriverEnableAngleAsSystemDriverController.PROPERTY_VENDOR_API_LEVEL;
 
 import static com.google.common.truth.Truth.assertThat;
 
@@ -128,4 +129,33 @@ public class GraphicsDriverEnableAngleAsSystemDriverControllerTest {
         mController.updateState(mPreference);
         verify(mPreference).setChecked(false);
     }
+    @Test
+    public void isAvailable_angleUnavailable_shouldBeHidden() {
+        ShadowSystemProperties.override(PROPERTY_PERSISTENT_GRAPHICS_EGL, "");
+        ShadowSystemProperties.override(PROPERTY_VENDOR_API_LEVEL, "202504");
+        assertThat(mController.isAvailable()).isFalse();
+    }
+
+    @Test
+    public void isAvailable_angleActive_shouldRemainAvailableToDisable() {
+        ShadowSystemProperties.override(PROPERTY_PERSISTENT_GRAPHICS_EGL, ANGLE_DRIVER_SUFFIX);
+        ShadowSystemProperties.override(PROPERTY_VENDOR_API_LEVEL, "202504");
+        assertThat(mController.isAvailable()).isTrue();
+    }
+
+    @Test
+    public void isAvailable_newVendorApi_shouldRemainHidden() {
+        ShadowSystemProperties.override(PROPERTY_PERSISTENT_GRAPHICS_EGL, ANGLE_DRIVER_SUFFIX);
+        ShadowSystemProperties.override(PROPERTY_VENDOR_API_LEVEL, "202604");
+        assertThat(mController.isAvailable()).isFalse();
+    }
+
+    @Test
+    public void isAvailable_rolloutDisabled_shouldNotBypassExistingGate() {
+        ShadowSystemProperties.override(PROPERTY_PERSISTENT_GRAPHICS_EGL, "");
+        ShadowSystemProperties.override(PROPERTY_VENDOR_API_LEVEL, "202504");
+        ShadowSystemProperties.override(PROPERTY_DEBUG_ANGLE_DEVELOPER_OPTION, "true");
+        assertThat(mController.isAvailable()).isFalse();
+    }
+
 }
