@@ -28,7 +28,7 @@ import androidx.preference.PreferenceCategory;
 
 import com.android.settings.R;
 import com.android.settings.network.telephony.ConvertToEsimPreferenceController;
-import com.android.settingslib.widget.IntroPreference;
+import androidx.preference.Preference;
 
 import java.util.List;
 
@@ -146,7 +146,7 @@ public class ProtectSimPrimaryScreenFragment extends BaseSimPinFragment {
     }
 
     private void initSlotHeader(String categoryKey, String slotHeaderKey, int slotIndex) {
-        IntroPreference introPreference = findPreference(slotHeaderKey);
+        Preference introPreference = findPreference(slotHeaderKey);
         PreferenceCategory category = findPreference(categoryKey);
         if (introPreference == null || category == null) {
             Log.d(TAG, "Missing preference for category " + categoryKey + " or " + slotHeaderKey);
@@ -174,7 +174,7 @@ public class ProtectSimPrimaryScreenFragment extends BaseSimPinFragment {
                     getContext().getResources().getString(R.string.sim_editor_title,
                             slotIndex + 1));
         }
-        introPreference.setVisible(true);
+        introPreference.setVisible(activeSlots.length > 1);
         category.setVisible(true);
     }
 

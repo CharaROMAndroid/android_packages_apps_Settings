@@ -15,13 +15,26 @@ package com.android.settings.enterprise;
 
 import static android.app.admin.DevicePolicyResources.Strings.Settings.NUMBER_OF_DEVICE_ADMINS_NONE;
 
+import android.app.admin.DeviceAdminInfo;
+import android.app.admin.DeviceAdminReceiver;
 import android.app.admin.DevicePolicyManager;
 import android.content.Context;
+import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.content.pm.ResolveInfo;
+import android.os.UserHandle;
+import android.os.UserManager;
+import android.util.Log;
 
 import com.android.settings.R;
 import com.android.settings.core.BasePreferenceController;
 import com.android.settings.overlay.FeatureFactory;
 import com.android.settingslib.utils.StringUtil;
+
+import org.xmlpull.v1.XmlPullParserException;
+
+import java.io.IOException;
+import java.util.List;
 
 // LINT.IfChange
 public class ManageDeviceAdminPreferenceController extends BasePreferenceController {
@@ -54,8 +67,33 @@ public class ManageDeviceAdminPreferenceController extends BasePreferenceControl
 
     @Override
     public int getAvailabilityStatus() {
-        return mContext.getResources().getBoolean(R.bool.config_show_manage_device_admin)
-                ? AVAILABLE : UNSUPPORTED_ON_DEVICE;
+        if (!mContext.getResources().getBoolean(R.bool.config_show_manage_device_admin)) {
+            return UNSUPPORTED_ON_DEVICE;
+        }
+        if (mFeatureProvider.getNumberOfActiveDeviceAdminsForCurrentUserAndManagedProfile() > 0) {
+            return AVAILABLE;
+        }
+        for (UserHandle profile : mContext.getSystemService(UserManager.class).getUserProfiles()) {
+            List<ResolveInfo> receivers = mContext.getPackageManager().queryBroadcastReceiversAsUser(
+                    new Intent(DeviceAdminReceiver.ACTION_DEVICE_ADMIN_ENABLED),
+                    PackageManager.GET_META_DATA
+                            | PackageManager.MATCH_DISABLED_UNTIL_USED_COMPONENTS,
+                    profile.getIdentifier());
+            if (receivers == null) {
+                continue;
+            }
+            for (ResolveInfo receiver : receivers) {
+                try {
+                    DeviceAdminInfo admin = new DeviceAdminInfo(mContext, receiver.activityInfo);
+                    if (admin.isVisible() && admin.getActivityInfo().applicationInfo.isInternal()) {
+                        return AVAILABLE;
+                    }
+                } catch (XmlPullParserException | IOException e) {
+                    Log.w("ManageDeviceAdmin", "Ignoring invalid device admin", e);
+                }
+            }
+        }
+        return CONDITIONALLY_UNAVAILABLE;
     }
 
 }

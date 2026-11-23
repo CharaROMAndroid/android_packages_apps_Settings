@@ -4365,8 +4365,8 @@
     <string name="screen_pinning_switch_off_text" msgid="5032105155623003875">"Off"</string>
     <string name="screen_pinning_title" msgid="6927227272780208966">"App pinning"</string>
     <string name="app_pinning_intro" msgid="6409063008733004245">"App pinning allows you to keep the current app in view until you unpin it. This feature can be used, for example, to let a trusted friend play a specific game."</string>
-    <string name="screen_pinning_description" msgid="5822120806426139396">"When an app is pinned, the pinned app may open other apps and personal data may be accessible. \n\nTo use app pinning: 	\n{0,number,integer}. Turn on app pinning 	\n{1,number,integer}. Open Overview 	\n{2,number,integer}. Tap the app icon at the top of the screen, then tap Pin"</string>
-    <string name="screen_pinning_guest_user_description" msgid="2307270321127139579">"When an app is pinned, the pinned app may open other apps and personal data may be accessible. \n\nIf you want to securely share your device with someone, try using a guest user instead. \n\nTo use app pinning: 	\n{0,number,integer}. Turn on app pinning 	\n{1,number,integer}. Open Overview 	\n{2,number,integer}. Tap the app icon at the top of the screen, then tap Pin"</string>
+    <string name="screen_pinning_description" msgid="5822120806426139396">Pinned apps may open other apps and expose personal data.\n\nTo pin an app\n{0,number,integer}. Turn on app pinning\n{1,number,integer}. Open Overview\n{2,number,integer}. Tap the app icon, then tap Pin</string>
+    <string name="screen_pinning_guest_user_description" msgid="2307270321127139579">Pinned apps may open other apps and expose personal data.\n\nTo share your device more securely, use a guest user instead.\n\nTo pin an app\n{0,number,integer}. Turn on app pinning\n{1,number,integer}. Open Overview\n{2,number,integer}. Tap the app icon, then tap Pin</string>
     <string name="screen_pinning_dialog_message" msgid="8144925258679476654">"When app is pinned: \n\n•		Personal data may be accessible \n		(such as contacts and email content) \n•		Pinned app may open other apps \n\nOnly use app pinning with people you trust."</string>
     <string name="screen_pinning_unlock_pattern" msgid="1345877794180829153">"Ask for unlock pattern before unpinning"</string>
     <string name="screen_pinning_unlock_pin" msgid="8716638956097417023">"Ask for PIN before unpinning"</string>
@@ -6267,4 +6267,6 @@
     <string name="meid_primary" msgid="3256732684155678106">"MEID (primary)"</string>
     <string name="lock_screen_title" msgid="4701994278040604018">"Screen lock"</string>
     <string name="device_unlock_subpage_default_summary" msgid="7321899509231836294"/>
-    </resources>
+
+    <string name="credentials_install_summary">Install certificates from storage</string>
+</resources>

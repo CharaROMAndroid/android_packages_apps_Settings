@@ -62,8 +62,8 @@ public class CredentialManagementAppPreferenceController extends BasePreferenceC
     @Override
     public void updateState(Preference preference) {
         mExecutor.execute(() -> {
-            try {
-                IKeyChainService service = KeyChain.bind(mContext).getService();
+            try (KeyChain.KeyChainConnection connection = KeyChain.bind(mContext)) {
+                IKeyChainService service = connection.getService();
                 mHasCredentialManagerPackage = service.hasCredentialManagementApp();
                 mCredentialManagerPackageName = service.getCredentialManagementAppPackageName();
             } catch (InterruptedException | RemoteException e) {
@@ -75,6 +75,7 @@ public class CredentialManagementAppPreferenceController extends BasePreferenceC
 
     @VisibleForTesting
     void displayPreference(Preference preference) {
+        preference.setVisible(mHasCredentialManagerPackage);
         if (mHasCredentialManagerPackage) {
             preference.setEnabled(true);
             try {

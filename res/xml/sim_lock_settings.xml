@@ -16,7 +16,7 @@
 
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
     android:key="sim_lock_settings"
-    android:title="@string/sim_lock_settings">
+    android:title="@string/automatic_sim_lock_settings_title">
 
     <lineageos.preference.LineageSystemSettingSwitchPreference
         android:key="sim_scramble_pin_layout"
