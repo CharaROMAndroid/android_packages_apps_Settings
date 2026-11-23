@@ -1450,8 +1450,8 @@ public class UserSettings extends SettingsPreferenceFragment
             mUserListCategory.setTitle(R.string.user_category_title);
         }
 
-        // Remove everything from mUserListCategory and add new users.
-        mUserListCategory.removeAll();
+        // Refresh dynamic user rows without removing the creation actions in this group.
+        removeUserPreferences(mUserListCategory);
 
         final Preference addUserOnLockScreen = getPreferenceScreen().findPreference(
                 mAddUserWhenLockedPreferenceController.getPreferenceKey());
@@ -1474,11 +1474,24 @@ public class UserSettings extends SettingsPreferenceFragment
         updateAddSupervisedUser(context);
         updateAddUserSettingsCategory();
 
+        // Keep the sorted users before the creation actions, including on large devices.
+        mAddUser.setOrder(Integer.MAX_VALUE - 1);
+        mAddSupervisedUser.setOrder(Integer.MAX_VALUE);
+        int userOrder = 0;
         for (UserPreference userPreference : userPreferences) {
-            userPreference.setOrder(Preference.DEFAULT_ORDER);
+            userPreference.setOrder(userOrder++);
             mUserListCategory.addPreference(userPreference);
         }
 
+    }
+
+    private static void removeUserPreferences(PreferenceGroup group) {
+        for (int i = group.getPreferenceCount() - 1; i >= 0; i--) {
+            Preference preference = group.getPreference(i);
+            if (preference instanceof UserPreference) {
+                group.removePreference(preference);
+            }
+        }
     }
 
     @VisibleForTesting
@@ -1548,7 +1561,7 @@ public class UserSettings extends SettingsPreferenceFragment
                                 && !mUserCaps.mDisallowSwitchUser
                                 && mUserCaps.mUserSwitchingUiEnabled);
 
-        mGuestUserCategory.removeAll();
+        removeUserPreferences(mGuestUserCategory);
         mGuestUserCategory.setVisible(false);
         for (UserInfo user : users) {
             if (!user.isGuest() || !user.isEnabled()) {
@@ -1569,7 +1582,7 @@ public class UserSettings extends SettingsPreferenceFragment
                     UserIcons.convertToBitmapAtUserIconSize(
                             getContext().getResources(), icon)));
             pref.setKey(KEY_USER_GUEST);
-            pref.setOrder(Preference.DEFAULT_ORDER);
+            pref.setOrder(0);
 
             pref.setDisabledByAdmin((EnforcingAdmin) null);
             mGuestUserCategory.addPreference(pref);
