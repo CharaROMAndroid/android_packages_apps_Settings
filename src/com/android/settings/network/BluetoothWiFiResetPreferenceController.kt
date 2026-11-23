@@ -66,9 +66,11 @@ class BluetoothWiFiResetPreferenceController(context: Context, preferenceKey: St
             Text(stringResource(R.string.reset_bluetooth_wifi_desc))
         }
 
+        val summary = stringResource(R.string.reset_bluetooth_wifi_options_summary)
         RestrictedPreference(
             model = object : PreferenceModel {
                 override val title = stringResource(R.string.reset_bluetooth_wifi_title)
+                override val summary = { summary }
                 override val onClick = dialogPresenter::open
             },
             restrictions = Restrictions(keys = listOf(UserManager.DISALLOW_NETWORK_RESET)),

@@ -23,6 +23,7 @@
     <!-- Mobile Network reset -->
     <com.android.settingslib.RestrictedPreference
         android:key="network_reset_mobile_network_settings_pref"
+        android:summary="@string/reset_mobile_network_options_summary"
         android:title="@string/reset_mobile_network_settings_title"
         settings:userRestriction="no_network_reset"
         settings:useAdminDisabledSummary="true"
@@ -32,18 +33,21 @@
     <!-- Bluetooth and WiFi reset -->
     <com.android.settings.spa.preference.ComposePreference
         android:key="network_reset_bluetooth_wifi_pref"
+        android:summary="@string/reset_bluetooth_wifi_options_summary"
         android:title="@string/reset_bluetooth_wifi_title"
         settings:controller="com.android.settings.network.BluetoothWiFiResetPreferenceController" />
 
     <!-- Reset app preferences -->
     <com.android.settingslib.RestrictedPreference
         android:key="reset_app_prefs"
+        android:summary="@string/reset_app_preferences_options_summary"
         android:title="@string/reset_app_preferences"
         settings:userRestriction="no_control_apps" />
 
     <!-- Erase Euicc data -->
     <Preference
         android:key="erase_euicc_data"
+        android:summary="@string/reset_esim_options_summary"
         android:title="@string/reset_esim_title"
         settings:isPreferenceVisible="@bool/config_show_sim_info"
         settings:controller="com.android.settings.network.EraseEuiccDataController" />
@@ -51,12 +55,14 @@
     <!-- Delete private space -->
     <Preference
         android:key="reset_delete_private_space"
+        android:summary="@string/reset_private_space_options_summary"
         android:title="@string/reset_private_space_delete_title"
         settings:controller="com.android.settings.privatespace.delete.ResetOptionsDeletePrivateSpaceController" />
 
     <!-- Factory reset -->
     <com.android.settingslib.RestrictedPreference
         android:key="factory_reset"
+        android:summary="@string/factory_reset_options_summary"
         android:title="@string/main_clear_title"
         settings:keywords="@string/keywords_factory_data_reset"
         settings:userRestriction="no_factory_reset"
@@ -66,6 +72,7 @@
 
     <Preference
         android:key="factory_reset_demo_user"
+        android:summary="@string/factory_reset_options_summary"
         android:title="@string/main_clear_title"
         settings:keywords="@string/keywords_factory_data_reset"
         settings:controller="com.android.settings.system.FactoryResetDemoUserPreferenceController"
