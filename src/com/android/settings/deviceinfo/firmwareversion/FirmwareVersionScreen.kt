@@ -73,13 +73,11 @@ open class FirmwareVersionScreen : PreferenceScreenMixin, PreferenceSummaryProvi
             +AboutDeviceNamePreference()
             +FirmwareVersionDetailPreference()
             +LineageVersionDetailPreference()
-            +CharaCodenameDetailPreference()
             +BuildMaintainerPreference()
             +SecurityPatchLevelPreference()
             +LineageVendorSecurityPatchLevelPreference()
             +BasebandVersionPreference()
             +KernelVersionPreference()
-            +LineageBuildDatePreference()
             +SimpleBuildNumberPreference()
         }
 

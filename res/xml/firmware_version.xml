@@ -38,13 +38,14 @@
         settings:searchable="false"
         settings:controller="com.android.settings.deviceinfo.firmwareversion.FirmwareVersionDetailPreferenceController"/>
 
-    <!-- Bliss Codename Handler, adapted for CharaROM -->
+    <!-- CharaROM version, codename and build date -->
     <Preference
-        android:key="chara_codename"
-        android:title="@string/chara_codename"
+        android:key="lineage_version"
+        android:title="@string/chara_version_title"
         android:summary="@string/summary_placeholder"
         settings:enableCopying="true"
-        settings:controller="com.android.settings.deviceinfo.deviceinfo.CharaCodenamePreferenceController"/>
+        settings:searchable="false"
+        settings:controller="com.android.settings.deviceinfo.firmwareversion.LineageVersionDetailPreferenceController"/>
 
     <!-- Security patch -->
     <Preference
@@ -75,17 +76,15 @@
         android:key="kernel_version"
         android:title="@string/kernel_version"
         android:summary="@string/summary_placeholder"
-        android:selectable="false"
         settings:enableCopying="true"
         settings:controller="com.android.settings.deviceinfo.firmwareversion.KernelVersionPreferenceController"/>
 
     <!-- Build -->
     <Preference
         android:key="os_build_number"
-        android:title="@string/build_number"
-        android:summary="@string/summary_placeholder"
-        android:selectable="false"
-        settings:enableCopying="true"
+        android:title="@string/build_fingerprint"
+        android:summary="@string/device_info_protected_single_press"
+        settings:searchable="false"
         settings:controller="com.android.settings.deviceinfo.firmwareversion.SimpleBuildNumberPreferenceController"/>
 
 </PreferenceScreen>

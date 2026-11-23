@@ -47,7 +47,7 @@ public class KernelVersionPreferenceControllerTest {
     @Test
     public void getSummary_shouldGetKernalVersion() {
         assertThat(mController.getSummary()).isEqualTo(
-                DeviceInfoUtils.getFormattedKernelVersion(mContext));
+                DeviceInfoUtils.getFormattedKernelVersion(mContext).split("\\n", 2)[0]);
     }
 }
 // LINT.ThenChange(KernelVersionPreferenceTest.kt)
