@@ -97,7 +97,6 @@
     <string name="battery_health_unknown">לא ידוע</string>
     <string name="battery_temperature">טמפרטורה</string>
     <string name="battery_voltage">מתח</string>
-    <string name="battery_charge_counter_summary">%1$d מיליאמפר/שעה</string>
     <string name="battery_design_capacity">קיבולת מקורית</string>
     <string name="battery_design_capacity_summary">%1$d מיליאמפר/שעה</string>
     <string name="battery_maximum_capacity">קיבולת מרבית</string>

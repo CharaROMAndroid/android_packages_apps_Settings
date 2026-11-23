@@ -88,6 +88,5 @@
     <string name="battery_health_unknown">Anhysybys</string>
     <string name="battery_temperature">Tymheredd</string>
     <string name="battery_voltage">Foltedd</string>
-    <string name="battery_charge_counter_summary">%1$d mAh</string>
     <string name="battery_design_capacity">Capasiti dylunio</string>
 </resources>

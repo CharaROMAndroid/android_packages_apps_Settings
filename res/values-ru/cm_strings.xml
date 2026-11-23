@@ -97,7 +97,6 @@
     <string name="battery_health_unknown">Неизвестно</string>
     <string name="battery_temperature">Температура</string>
     <string name="battery_voltage">Напряжение</string>
-    <string name="battery_charge_counter_summary">%1$d mAh</string>
     <string name="battery_design_capacity">Расчетная емкость</string>
     <string name="battery_design_capacity_summary">%1$d mAh</string>
     <string name="battery_maximum_capacity">Максимальная емкость</string>

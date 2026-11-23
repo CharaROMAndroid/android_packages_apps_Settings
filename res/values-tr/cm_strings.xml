@@ -97,7 +97,6 @@
     <string name="battery_health_unknown">Bilinmeyen</string>
     <string name="battery_temperature">Sıcaklık</string>
     <string name="battery_voltage">Voltaj</string>
-    <string name="battery_charge_counter_summary">%1$d mAh</string>
     <string name="battery_design_capacity">Tasarım kapasitesi</string>
     <string name="battery_design_capacity_summary">%1$d mAh</string>
     <string name="battery_maximum_capacity">Maksimum kapasite</string>

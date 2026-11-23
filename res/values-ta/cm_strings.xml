@@ -97,7 +97,6 @@
     <string name="battery_health_unknown">அறியா</string>
     <string name="battery_temperature">வெப்பநிலை</string>
     <string name="battery_voltage">மின்னழுத்தம்</string>
-    <string name="battery_charge_counter_summary">%1$d mAh</string>
     <string name="battery_design_capacity">வடிவமைப்புக் கொள்ளளவு</string>
     <string name="battery_design_capacity_summary">%1$d mAh</string>
     <string name="battery_maximum_capacity">உச்ச கொள்ளளவு</string>

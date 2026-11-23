@@ -97,7 +97,6 @@
     <string name="battery_health_unknown">Ismeretlen</string>
     <string name="battery_temperature">Hőmérséklet</string>
     <string name="battery_voltage">Feszültség</string>
-    <string name="battery_charge_counter_summary">%1$d mAh</string>
     <string name="battery_design_capacity">Elvárt kapacitás</string>
     <string name="battery_design_capacity_summary">%1$d mAh</string>
     <string name="battery_maximum_capacity">Maximum kapacitás</string>
