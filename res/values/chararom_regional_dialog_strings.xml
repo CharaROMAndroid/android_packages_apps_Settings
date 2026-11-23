@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Default choice followed by the region-derived value. -->
+    <string name="regional_preference_default_with_value">%1$s (%2$s)</string>
+    <string name="regional_measurement_us_customary">US customary</string>
+    <string name="regional_measurement_uk_imperial">UK imperial</string>
+</resources>

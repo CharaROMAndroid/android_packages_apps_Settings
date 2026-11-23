@@ -24,6 +24,7 @@ import android.provider.Settings;
 import androidx.test.core.app.ApplicationProvider;
 
 import com.android.settings.testutils.ResourcesUtils;
+import com.android.settings.R;
 
 import org.junit.After;
 import org.junit.Before;
@@ -91,7 +92,11 @@ public class FirstDayOfWeekPreferenceControllerTest {
 
         String summary = mController.getSummary().toString();
 
-        assertEquals(ResourcesUtils.getResourcesString(
-                mApplicationContext, "default_string_of_regional_preference"), summary);
+        assertEquals(mApplicationContext.getString(
+                R.string.regional_preference_default_with_value,
+                ResourcesUtils.getResourcesString(
+                        mApplicationContext, "default_string_of_regional_preference"),
+                ResourcesUtils.getResourcesString(
+                        mApplicationContext, "sunday_first_day_of_week")), summary);
     }
 }

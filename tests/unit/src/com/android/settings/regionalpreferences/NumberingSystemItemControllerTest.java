@@ -19,7 +19,7 @@ package com.android.settings.regionalpreferences;
 import static com.google.common.truth.Truth.assertThat;
 
 import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.assertFalse;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.spy;
 import static org.mockito.Mockito.verify;
@@ -29,7 +29,6 @@ import android.content.Context;
 import android.os.Bundle;
 import android.os.LocaleList;
 import android.os.Looper;
-import android.util.AndroidRuntimeException;
 
 import androidx.preference.PreferenceManager;
 import androidx.preference.PreferenceScreen;
@@ -77,31 +76,14 @@ public class NumberingSystemItemControllerTest {
 
     @Test
     @UiThreadTest
-    public void handlePreferenceTreeClick_languageSelect_launchFragment() {
+    public void handlePreferenceTreeClick_languageSelect_dialogOwnsClick() {
         Bundle bundle = new Bundle();
         bundle.putString(NumberingSystemItemController.ARG_KEY_REGIONAL_PREFERENCE,
                 NumberingSystemItemController.ARG_VALUE_LANGUAGE_SELECT);
-        bundle.putString(
-                NumberingSystemItemController.KEY_SELECTED_LANGUAGE, Locale.US.toLanguageTag());
-        SelectorWithWidgetPreference preference =
-                new SelectorWithWidgetPreference(mApplicationContext);
-        preference.setKey("I_am_the_key");
-        mPreferenceScreen.addPreference(preference);
         mController = new NumberingSystemItemController(mApplicationContext, bundle);
-        mController.setParentFragment(mFragment);
-        mController.displayPreference(mPreferenceScreen);
 
-        boolean isCallingStartActivity = false;
-        try {
-            mController.handlePreferenceTreeClick(preference);
-        } catch (AndroidRuntimeException exception) {
-            isCallingStartActivity = true;
-        }
-
-        assertTrue(isCallingStartActivity);
-        verify(mFeatureFactory.metricsFeatureProvider).action(
-                mApplicationContext,
-                SettingsEnums.ACTION_CHOOSE_LANGUAGE_FOR_NUMBERS_PREFERENCES);
+        assertFalse(mController.handlePreferenceTreeClick(
+                new androidx.preference.ListPreference(mApplicationContext)));
     }
 
     @Test
@@ -188,6 +170,15 @@ public class NumberingSystemItemControllerTest {
         mController.displayPreference(mPreferenceScreen);
 
         assertEquals(2, mPreferenceScreen.getPreferenceCount());
+        for (int i = 0; i < mPreferenceScreen.getPreferenceCount(); i++) {
+            assertThat(mPreferenceScreen.getPreference(i))
+                    .isInstanceOf(androidx.preference.ListPreference.class);
+            androidx.preference.ListPreference preference =
+                    (androidx.preference.ListPreference) mPreferenceScreen.getPreference(i);
+            assertThat(preference.isPersistent()).isFalse();
+            assertThat(preference.getEntryValues()[0].toString()).isEqualTo("default");
+            assertThat(preference.getSummary().toString()).contains("(");
+        }
     }
 
     @Test
