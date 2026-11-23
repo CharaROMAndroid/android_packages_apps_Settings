@@ -97,7 +97,7 @@ public class SimStatusPreferenceController extends BasePreferenceController {
         final PreferenceCategory category = screen.findPreference(KEY_PREFERENCE_CATEGORY);
 
         mSlotSimStatus.setBasePreferenceOrdering(preference.getOrder());
-        screen.removePreference(preference);
+        category.removePreference(preference);
         preference.setVisible(false);
 
         // Add additional preferences for each sim in the device
@@ -105,6 +105,8 @@ public class SimStatusPreferenceController extends BasePreferenceController {
             final Preference multiSimPreference = createNewPreference(screen.getContext());
             multiSimPreference.setOrder(mSlotSimStatus.getPreferenceOrdering(simSlotNumber));
             multiSimPreference.setKey(mSlotSimStatus.getPreferenceKey(simSlotNumber));
+            multiSimPreference.setVisible(
+                    getSubscriptionInfo(simSlotNumber) != null);
             category.addPreference(multiSimPreference);
         }
     }
@@ -139,6 +141,7 @@ public class SimStatusPreferenceController extends BasePreferenceController {
 
     protected void updateStateBySlot(Preference preference, int simSlot) {
         SubscriptionInfo subInfo = getSubscriptionInfo(simSlot);
+        preference.setVisible(subInfo != null);
         preference.setEnabled(subInfo != null);
         preference.setCopyingEnabled(subInfo != null);
         preference.setTitle(getPreferenceTitle(simSlot));
@@ -199,7 +202,7 @@ public class SimStatusPreferenceController extends BasePreferenceController {
         SearchIndexableRaw data = new SearchIndexableRaw(mContext);
         data.key = getPreferenceKey();
         data.title = getPreferenceTitle(simSlot);
-        data.screenTitle = mContext.getString(R.string.about_settings);
+        data.screenTitle = mContext.getString(R.string.network_addresses_title);
         data.keywords = mContext.getString(keywordId).toString();
         rawData.add(data);
     }

@@ -173,7 +173,7 @@ public class ImeiInfoPreferenceControllerTest {
         mController.updateState(mPreference);
 
         verify(mPreference).setTitle(mContext.getString(R.string.status_meid_number));
-        verify(mPreference).setSummary(meid);
+        verify(mPreference).setSummary(mContext.getString(R.string.device_info_protected_single_press));
     }
 
     @Test
@@ -191,8 +191,8 @@ public class ImeiInfoPreferenceControllerTest {
         verify(mPreference).setTitle(mContext.getString(R.string.meid_multi_sim, 1 /* sim slot */));
         verify(mSecondSimPreference).setTitle(
                 mContext.getString(R.string.meid_multi_sim, 2 /* sim slot */));
-        verify(mPreference).setSummary(meid);
-        verify(mSecondSimPreference).setSummary(meid);
+        verify(mPreference).setSummary(mContext.getString(R.string.device_info_protected_single_press));
+        verify(mSecondSimPreference).setSummary(mContext.getString(R.string.device_info_protected_single_press));
     }
 
     @Test
@@ -207,7 +207,8 @@ public class ImeiInfoPreferenceControllerTest {
         mController.updateState(mPreference);
 
         verify(mPreference).setTitle(mContext.getString(R.string.status_imei));
-        verify(mPreference).setSummary(imei);
+        verify(mPreference).setSummary(mContext.getString(R.string.device_info_protected_single_press));
+        verify(mPreference).setCopyingEnabled(false);
     }
 
     @Test
@@ -226,8 +227,8 @@ public class ImeiInfoPreferenceControllerTest {
         verify(mPreference).setTitle(mContext.getString(R.string.imei_multi_sim, 1 /* sim slot */));
         verify(mSecondSimPreference).setTitle(
                 mContext.getString(R.string.imei_multi_sim, 2 /* sim slot */));
-        verify(mPreference).setSummary(imei);
-        verify(mSecondSimPreference).setSummary(imei);
+        verify(mPreference).setSummary(mContext.getString(R.string.device_info_protected_single_press));
+        verify(mSecondSimPreference).setSummary(mContext.getString(R.string.device_info_protected_single_press));
     }
 
     @Test
@@ -248,8 +249,8 @@ public class ImeiInfoPreferenceControllerTest {
         verify(mPreference).setTitle(mContext.getString(R.string.imei_multi_sim, 1 /* sim slot */));
         verify(mSecondSimPreference).setTitle(
                 mContext.getString(R.string.imei_multi_sim, 2 /* sim slot */));
-        verify(mPreference).setSummary(imei);
-        verify(mSecondSimPreference).setSummary(imei2);
+        verify(mPreference).setSummary(mContext.getString(R.string.device_info_protected_single_press));
+        verify(mSecondSimPreference).setSummary(mContext.getString(R.string.device_info_protected_single_press));
     }
 
     @Test
