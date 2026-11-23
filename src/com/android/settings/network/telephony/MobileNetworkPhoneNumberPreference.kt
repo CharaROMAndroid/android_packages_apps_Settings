@@ -85,12 +85,15 @@ class MobileNetworkPhoneNumberPreference(private val data: MobileNetworkData) :
     override val supportsWrite = false
 
     override val sensitivityLevel
-        get() = SensitivityLevel.NO_SENSITIVITY
+        get() = SensitivityLevel.DO_NOT_EXPOSE
 
     override fun onCreate(context: PreferenceLifecycleContext) {
-        context.requirePreference<Preference>(key).onPreferenceClickListener =
+        val preference = context.requirePreference<Preference>(key)
+        preference.isCopyingEnabled = false
+        preference.onPreferenceClickListener =
             Preference.OnPreferenceClickListener { p ->
                 p.summary = data.phoneNumberDataFlow.value.summary
+                p.isCopyingEnabled = true
                 return@OnPreferenceClickListener true
             }
     }

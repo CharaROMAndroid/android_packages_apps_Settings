@@ -46,6 +46,7 @@ public class SimStatusDialogFragment extends InstrumentedDialogFragment {
     private static final String TAG = "SimStatusDialog";
 
     private View mRootView;
+    private boolean mPhoneNumberRevealed;
     private SimStatusDialogController mController;
 
     @Override
@@ -71,6 +72,7 @@ public class SimStatusDialogFragment extends InstrumentedDialogFragment {
         final Bundle bundle = getArguments();
         final int slotId = bundle.getInt(SIM_SLOT_BUNDLE_KEY);
         final String dialogTitle = bundle.getString(DIALOG_TITLE_BUNDLE_KEY);
+        mPhoneNumberRevealed = false;
         mController = new SimStatusDialogController(this, mLifecycle, slotId);
         final AlertDialog.Builder builder = new AlertDialog.Builder(getActivity())
                 .setTitle(dialogTitle)
@@ -129,6 +131,19 @@ public class SimStatusDialogFragment extends InstrumentedDialogFragment {
         } else if (Arrays.binarySearch(sViewIdsInDigitFormat, viewId) >= 0) {
             text = PhoneNumberUtil.expandByTts(text);
         }
-        textView.setText(text);
+        if (viewId == SimStatusDialogController.PHONE_NUMBER_VALUE_ID
+                && !mPhoneNumberRevealed) {
+            final CharSequence phoneNumber = text;
+            textView.setText(R.string.device_info_protected_single_press);
+            textView.setTextIsSelectable(false);
+            textView.setOnClickListener(view -> {
+                mPhoneNumberRevealed = true;
+                textView.setText(phoneNumber);
+                textView.setOnClickListener(null);
+                textView.setTextIsSelectable(true);
+            });
+        } else {
+            textView.setText(text);
+        }
     }
 }
