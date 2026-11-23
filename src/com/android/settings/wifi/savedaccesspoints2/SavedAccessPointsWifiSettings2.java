@@ -34,6 +34,9 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.VisibleForTesting;
 import androidx.preference.PreferenceScreen;
+import androidx.preference.PreferenceCategory;
+
+import com.android.settingslib.widget.UntitledPreferenceCategory;
 
 import com.android.settings.R;
 import com.android.settings.core.SubSettingLauncher;
@@ -66,6 +69,8 @@ public class SavedAccessPointsWifiSettings2 extends DashboardFragment
     @VisibleForTesting
     HandlerThread mWorkerThread;
 
+    private int mSavedCategoryLayout;
+
     @Override
     public int getMetricsCategory() {
         return SettingsEnums.WIFI_SAVED_ACCESS_POINTS;
@@ -93,6 +98,7 @@ public class SavedAccessPointsWifiSettings2 extends DashboardFragment
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
+        mSavedCategoryLayout = findPreference("saved_access_points_category").getLayoutResource();
         final Context context = getContext();
         mWorkerThread = new HandlerThread(TAG
                 + "{" + Integer.toHexString(System.identityHashCode(this)) + "}",
@@ -165,6 +171,7 @@ public class SavedAccessPointsWifiSettings2 extends DashboardFragment
         final PreferenceScreen screen = getPreferenceScreen();
         use(SavedAccessPointsPreferenceController2.class)
                 .displayPreference(screen, mSavedNetworkTracker.getSavedWifiEntries());
+        updateSavedCategoryHeader();
     }
 
     @Override
@@ -175,6 +182,15 @@ public class SavedAccessPointsWifiSettings2 extends DashboardFragment
         final PreferenceScreen screen = getPreferenceScreen();
         use(SubscribedAccessPointsPreferenceController2.class)
                 .displayPreference(screen, mSavedNetworkTracker.getSubscriptionWifiEntries());
+        updateSavedCategoryHeader();
+    }
+
+    private void updateSavedCategoryHeader() {
+        PreferenceCategory saved = findPreference("saved_access_points_category");
+        boolean hasSubscriptions = !mSavedNetworkTracker.getSubscriptionWifiEntries().isEmpty();
+        saved.setTitle(hasSubscriptions ? getString(R.string.wifi_saved_other_networks_tab) : null);
+        saved.setLayoutResource(hasSubscriptions ? mSavedCategoryLayout
+                : new UntitledPreferenceCategory(getPrefContext()).getLayoutResource());
     }
 
     @Override

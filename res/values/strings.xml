@@ -2825,6 +2825,7 @@
     <!-- Used in the 1st-level settings screen to launch Wi-fi Direct settings [CHAR LIMIT=25] -->
     <string name="wifi_p2p_settings_title">Wi\u2011Fi Direct</string>
     <!-- Menu option to discover peers-->
+    <string name="wifi_p2p_search_devices">Search for devices</string>
     <string name="wifi_p2p_menu_search">Search for devices</string>
     <!-- Menu option when discovery is in progress [CHAR LIMIT=25] -->
     <string name="wifi_p2p_menu_searching">Searching\u2026</string>
@@ -11774,7 +11775,7 @@
     <string name="wifi_data_usage">Wi\u2011Fi data usage</string>
 
     <!-- Label for non-carrier data usage in data usage screen [CHAR LIMIT=60] -->
-    <string name="non_carrier_data_usage">Non-carrier data usage</string>
+    <string name="non_carrier_data_usage">Wi-Fi data usage</string>
 
     <!-- Label for ethernet data usage in data usage screen [CHAR LIMIT=60] -->
     <string name="ethernet_data_usage">Ethernet data usage</string>
