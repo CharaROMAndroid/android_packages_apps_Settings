@@ -1020,7 +1020,9 @@ public class UserSettings extends SettingsPreferenceFragment
                     }
 
                     if (!TextUtils.isEmpty(newUserName) && !newUserName.equals(user.name)) {
-                        mMePreference.setTitle(newUserName);
+                        mMePreference.setTitle(mUserCaps.mIsMain
+                                ? getString(R.string.chararom_user_you)
+                                : getString(R.string.user_you, newUserName));
                         mUserManager.setUserName(user.id, newUserName);
                     }
                 }, () -> {
@@ -1488,7 +1490,8 @@ public class UserSettings extends SettingsPreferenceFragment
 
     }
 
-    private static void removeUserPreferences(PreferenceGroup group) {
+    @VisibleForTesting
+    static void removeUserPreferences(PreferenceGroup group) {
         for (int i = group.getPreferenceCount() - 1; i >= 0; i--) {
             Preference preference = group.getPreference(i);
             if (preference instanceof UserPreference) {
