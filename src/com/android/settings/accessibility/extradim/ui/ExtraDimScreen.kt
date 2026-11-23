@@ -122,7 +122,6 @@ open class ExtraDimScreen(private val context: Context) :
         preferenceHierarchy(context) {
             val extraDimStorage = ExtraDimDataStore(context)
             +IntroPreference()
-            +ExtraDimIllustrationPreference()
             +ExtraDimMainSwitchPreference(context, extraDimStorage)
             +PreferenceCategory(
                 key = "general_categories",
