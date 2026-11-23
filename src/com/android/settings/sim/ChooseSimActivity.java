@@ -245,10 +245,8 @@ public class ChooseSimActivity extends Activity
             if (mIsSwitching && mSelectedItemIndex == INDEX_PSIM) {
                 item.setSummary(getString(R.string.choose_sim_activating));
             } else {
-                // Phone number
-                String phoneNumber =
-                        SubscriptionUtil.getFormattedPhoneNumber(this, mRemovableSubscription);
-                item.setSummary(TextUtils.isEmpty(phoneNumber) ? "" : phoneNumber);
+                item.setSummary(mRemovableSubscription == null
+                        ? "" : mRemovableSubscription.getCarrierName());
             }
 
             // pSIM profile has index -1.
@@ -267,8 +265,7 @@ public class ChooseSimActivity extends Activity
             if (mIsSwitching && mSelectedItemIndex == index) {
                 item.setSummary(getString(R.string.choose_sim_activating));
             } else {
-                String phoneNumber = SubscriptionUtil.getFormattedPhoneNumber(this, sub);
-                item.setSummary(TextUtils.isEmpty(phoneNumber) ? "" : phoneNumber);
+                item.setSummary(sub.getCarrierName());
             }
             item.setId(index++);
             mItemGroup.addChild(item);

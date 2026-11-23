@@ -22,7 +22,6 @@ import android.telephony.SubscriptionManager
 import android.util.Log
 import com.android.internal.telephony.flags.Flags
 import com.android.settings.R
-import com.android.settings.network.SubscriptionUtil
 import com.android.settingslib.spa.widget.preference.ListPreferenceOption
 
 class PrimarySimRepository(private val context: Context) {
@@ -53,7 +52,7 @@ class PrimarySimRepository(private val context: Context) {
             val item = ListPreferenceOption(
                 id = info.subscriptionId,
                 text = "${info.displayName}",
-                summary = SubscriptionUtil.getBidiFormattedPhoneNumber(context, info) ?: "",
+                summary = info.carrierName.toString(),
             )
             callsList += item
             smsList += item
