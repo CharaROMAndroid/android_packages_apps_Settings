@@ -9097,7 +9097,7 @@
     <string name="boot_sounds_title">Power on sounds</string>
 
     <!-- Sound: Title for the sound patterns category. [CHAR LIMIT=60] -->
-    <string name="sound_patterns_category_title">Sound patterns</string>
+    <string name="sound_patterns_category_title">Sounds</string>
 
     <!-- Sound: Title for the audio category. [CHAR LIMIT=60] -->
     <string name="sound_audio_category_title">Audio</string>

@@ -19,13 +19,15 @@ package com.android.settings.notification;
 import android.content.Context;
 import android.media.RingtoneManager;
 import android.media.audio.Flags;
-import android.telephony.TelephonyManager;
 
 import androidx.preference.Preference;
 import androidx.preference.PreferenceScreen;
 
 import com.android.settings.DefaultRingtonePreference;
 import com.android.settings.Utils;
+import com.android.settings.R;
+import android.telephony.SubscriptionInfo;
+import java.util.List;
 
 public class PhoneRingtonePreferenceController extends RingtonePreferenceControllerBase {
 
@@ -44,17 +46,14 @@ public class PhoneRingtonePreferenceController extends RingtonePreferenceControl
         if (preference instanceof DefaultRingtonePreference) {
             ((DefaultRingtonePreference) preference).setSlotId(SLOT_ID);
         }
-        if (preference != null && isMultiSimEnabled()) {
-            updateSimSlotPreference(preference, SLOT_ID);
+        if (preference != null) {
+            updateRingtonePreference(preference);
         }
     }
 
     @Override
     public void updateState(Preference preference) {
-        // Re-evaluated on every resume so SIM / eSIM profile changes are picked up.
-        if (isMultiSimEnabled()) {
-            updateSimSlotPreference(preference, SLOT_ID);
-        }
+        updateRingtonePreference(preference);
         super.updateState(preference);
     }
 
@@ -76,10 +75,23 @@ public class PhoneRingtonePreferenceController extends RingtonePreferenceControl
         return RingtoneManager.TYPE_RINGTONE;
     }
 
-    private boolean isMultiSimEnabled() {
-        final TelephonyManager telephonyManager =
-                (TelephonyManager) mContext.getSystemService(Context.TELEPHONY_SERVICE);
-        return telephonyManager != null && telephonyManager.isMultiSimEnabled();
+    private void updateRingtonePreference(Preference preference) {
+        final List<SubscriptionInfo> subscriptions = getActiveSubscriptions();
+        if (subscriptions.size() >= 2) {
+            if (preference instanceof DefaultRingtonePreference) {
+                ((DefaultRingtonePreference) preference).setSlotId(SLOT_ID);
+            }
+            updateSimSlotPreference(preference, SLOT_ID);
+        } else {
+            // A sole active SIM may occupy logical slot 1, including an eSIM.
+            final int slot = subscriptions.isEmpty()
+                    ? SLOT_ID : subscriptions.get(0).getSimSlotIndex();
+            if (preference instanceof DefaultRingtonePreference) {
+                ((DefaultRingtonePreference) preference).setSlotId(slot);
+            }
+            preference.setTitle(R.string.ringtone_title);
+            preference.setEnabled(true);
+        }
     }
 
     private boolean isRingtoneVibrationEnabled() {

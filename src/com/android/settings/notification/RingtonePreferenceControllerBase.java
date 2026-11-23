@@ -25,15 +25,79 @@ import android.telephony.SubscriptionManager;
 import android.util.Log;
 
 import androidx.preference.Preference;
+import androidx.preference.PreferenceScreen;
 
 import com.android.settings.R;
 import com.android.settings.RingtonePreference;
 import com.android.settings.core.PreferenceControllerMixin;
 import com.android.settingslib.core.AbstractPreferenceController;
 import com.android.settingslib.utils.ThreadUtils;
+import com.android.settingslib.core.lifecycle.LifecycleObserver;
+import com.android.settingslib.core.lifecycle.events.OnStart;
+import com.android.settingslib.core.lifecycle.events.OnStop;
+
+import java.util.Collections;
+import java.util.List;
 
 public abstract class RingtonePreferenceControllerBase extends AbstractPreferenceController
-        implements PreferenceControllerMixin {
+        implements PreferenceControllerMixin, LifecycleObserver, OnStart, OnStop {
+
+    private Preference mPreference;
+    private SubscriptionManager.OnSubscriptionsChangedListener mSubscriptionListener;
+
+    @Override
+    public void displayPreference(PreferenceScreen screen) {
+        super.displayPreference(screen);
+        mPreference = screen.findPreference(getPreferenceKey());
+    }
+
+    @Override
+    public void onStart() {
+        if (getRingtoneType() != RingtoneManager.TYPE_RINGTONE) {
+            return;
+        }
+        final SubscriptionManager manager = mContext.getSystemService(SubscriptionManager.class);
+        if (manager != null) {
+            mSubscriptionListener = new SubscriptionManager.OnSubscriptionsChangedListener() {
+                @Override
+                public void onSubscriptionsChanged() {
+                    if (mPreference != null) {
+                        updateState(mPreference);
+                    }
+                }
+            };
+            manager.addOnSubscriptionsChangedListener(
+                    mContext.getMainExecutor(), mSubscriptionListener);
+        }
+        if (mPreference != null) {
+            updateState(mPreference);
+        }
+    }
+
+    @Override
+    public void onStop() {
+        final SubscriptionManager manager = mContext.getSystemService(SubscriptionManager.class);
+        if (manager != null && mSubscriptionListener != null) {
+            manager.removeOnSubscriptionsChangedListener(mSubscriptionListener);
+        }
+        mSubscriptionListener = null;
+    }
+
+    protected List<SubscriptionInfo> getActiveSubscriptions() {
+        final SubscriptionManager manager = (SubscriptionManager) mContext.getSystemService(
+                Context.TELEPHONY_SUBSCRIPTION_SERVICE);
+        if (manager != null) {
+            try {
+                final List<SubscriptionInfo> subscriptions = manager.getActiveSubscriptionInfoList();
+                if (subscriptions != null) {
+                    return subscriptions;
+                }
+            } catch (SecurityException e) {
+                Log.w(TAG, "Unable to query active subscriptions", e);
+            }
+        }
+        return Collections.emptyList();
+    }
 
     public RingtonePreferenceControllerBase(Context context) {
         super(context);
@@ -97,9 +161,8 @@ public abstract class RingtonePreferenceControllerBase extends AbstractPreferenc
      */
     protected void updateSimSlotPreference(Preference preference, int slotIndex) {
         final SubscriptionInfo info = getActiveSubscriptionInfo(slotIndex);
-        String title = mContext.getString(R.string.ringtone_title) + " - "
-                + String.format(mContext.getString(R.string.sim_card_number_title),
-                        slotIndex + 1);
+        String title = mContext.getString(R.string.ringtone_title) + " ("
+                + mContext.getString(R.string.sim_card_number_title, slotIndex + 1) + ")";
         if (info != null && info.isEmbedded()) {
             title += " (e-SIM)";
         }
