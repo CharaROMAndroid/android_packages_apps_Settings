@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chararom_legacy_navigation_summary">Go back, home, and switch apps with buttons at the bottom of your screen.</string>
+    <string name="chararom_gesture_navigation_title">Gesture navigation</string>
+    <string name="chararom_back_sensitivity_title">Back sensitivity</string>
+</resources>
