@@ -16,9 +16,13 @@
 
 package com.android.settings.deviceinfo.storage;
 
+import android.Manifest;
 import android.app.ActivityManager;
 import android.app.settings.SettingsEnums;
+import android.content.ComponentName;
 import android.content.Context;
+import android.content.Intent;
+import android.content.pm.ResolveInfo;
 import android.os.SystemProperties;
 import android.provider.Settings;
 
@@ -70,7 +74,21 @@ public class AutomaticStorageManagementSwitchPreferenceController extends
         if (!mContext.getResources().getBoolean(R.bool.config_show_smart_storage_toggle)) {
             return UNSUPPORTED_ON_DEVICE;
         }
-        return !ActivityManager.isLowRamDeviceStatic() ? AVAILABLE : UNSUPPORTED_ON_DEVICE;
+        if (ActivityManager.isLowRamDeviceStatic()) {
+            return UNSUPPORTED_ON_DEVICE;
+        }
+        // The manual ACTION_MANAGE_STORAGE activity is not an automatic deletion provider.
+        // Resolve the actual job service instead; disabled components/apps do not resolve.
+        final ComponentName component = ComponentName.unflattenFromString(
+                mContext.getString(R.string.config_automatic_storage_manager_service));
+        if (component == null) {
+            return UNSUPPORTED_ON_DEVICE;
+        }
+        final ResolveInfo handler = mContext.getPackageManager().resolveService(
+                new Intent().setComponent(component), 0);
+        return handler != null && handler.serviceInfo != null
+                && Manifest.permission.BIND_JOB_SERVICE.equals(handler.serviceInfo.permission)
+                ? AVAILABLE : UNSUPPORTED_ON_DEVICE;
     }
 
     @Override
