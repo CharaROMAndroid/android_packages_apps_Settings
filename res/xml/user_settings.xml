@@ -51,19 +51,19 @@
         android:key="user_list"
         android:title="@string/user_category_title"
         android:order="10"
-        settings:searchable="false"/>
+        settings:searchable="false">
+        <com.android.settingslib.RestrictedPreference
+            android:key="user_add"
+            android:title="@string/user_add_user_or_profile_menu"
+            android:icon="@drawable/ic_add_40dp"
+            android:order="20"/>
 
-    <com.android.settingslib.RestrictedPreference
-        android:key="user_add"
-        android:title="@string/user_add_user_or_profile_menu"
-        android:icon="@drawable/ic_add_40dp"
-        android:order="20"/>
-
-    <com.android.settingslib.RestrictedPreference
-        android:key="supervised_user_add"
-        android:title="@*android:string/supervised_user_creation_label"
-        android:icon="@drawable/ic_add_40dp"
-        android:order="25"/>
+        <com.android.settingslib.RestrictedPreference
+            android:key="supervised_user_add"
+            android:title="@*android:string/supervised_user_creation_label"
+            android:icon="@drawable/ic_add_40dp"
+            android:order="25"/>
+    </PreferenceCategory>
 
     <PreferenceCategory
         android:key="add_user_settings_category"
@@ -76,34 +76,34 @@
     <PreferenceCategory
         android:key="guest_user_category"
         android:title="@*android:string/guest_name"
-        android:order="50"/>
+        android:order="50">
+        <com.android.settingslib.RestrictedPreference
+            android:key="guest_add"
+            android:title="@string/guest_new_guest"
+            android:icon="@drawable/ic_add_40dp"
+            android:order="55"/>
 
-    <com.android.settingslib.RestrictedPreference
-        android:key="guest_add"
-        android:title="@string/guest_new_guest"
-        android:icon="@drawable/ic_add_40dp"
-        android:order="55"/>
+        <com.android.settingslib.RestrictedSwitchPreference
+            android:key="add_guests_from_signin"
+            android:title="@string/add_guests_from_signin"
+            android:summary="@string/add_guests_from_signin_summary"
+            android:order="59"
+            settings:keywords="@string/add_guests_from_signin_keywords"/>
 
-    <com.android.settingslib.RestrictedSwitchPreference
-        android:key="add_guests_from_signin"
-        android:title="@string/add_guests_from_signin"
-        android:summary="@string/add_guests_from_signin_summary"
-        android:order="59"
-        settings:keywords="@string/add_guests_from_signin_keywords"/>
+        <com.android.settingslib.RestrictedSwitchPreference
+            android:key="remove_guest_on_exit"
+            android:title="@string/remove_guest_on_exit"
+            android:summary="@string/remove_guest_on_exit_summary"
+            android:order="60"
+            settings:keywords="@string/remove_guest_on_exit_keywords"/>
 
-    <com.android.settingslib.RestrictedSwitchPreference
-        android:key="remove_guest_on_exit"
-        android:title="@string/remove_guest_on_exit"
-        android:summary="@string/remove_guest_on_exit_summary"
-        android:order="60"
-        settings:keywords="@string/remove_guest_on_exit_keywords"/>
-
-    <com.android.settingslib.RestrictedSwitchPreference
-        android:key="enable_guest_calling"
-        android:title="@string/enable_guest_calling"
-        android:summary="@string/enable_guest_calling_summary"
-        android:singleLineTitle="false"
-        android:order="65"/>
+        <com.android.settingslib.RestrictedSwitchPreference
+            android:key="enable_guest_calling"
+            android:title="@string/enable_guest_calling"
+            android:summary="@string/enable_guest_calling_summary"
+            android:singleLineTitle="false"
+            android:order="65"/>
+    </PreferenceCategory>
 
     <com.android.settingslib.RestrictedSwitchPreference
         android:key="user_settings_switch_users_when_locked"
