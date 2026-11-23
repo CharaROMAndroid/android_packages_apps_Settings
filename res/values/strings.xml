@@ -15689,4 +15689,9 @@
     <!-- NTP Server preference [CharaROM] -->
     <string name="ntp_server_title">NTP server</string>
     <string name="ntp_server_dialog_title">Enter NTP server address</string>
+    <!-- Device-specific duress setup warning, shown only on affected devices. -->
+    <string name="duress_pwd_device_warning_title">Duress is unstable on this device</string>
+    <string name="duress_pwd_device_warning_recovery_panic">Use caution. The wipe completes, but the device panics and reboots into recovery instead of shutting down quietly. This is visible to whoever is holding the device.</string>
+    <string name="duress_pwd_device_warning_generic">Use caution. Duress may not behave as expected on this device.</string>
+    <string name="duress_pwd_device_warning_proceed">Proceed anyway</string>
 </resources>
