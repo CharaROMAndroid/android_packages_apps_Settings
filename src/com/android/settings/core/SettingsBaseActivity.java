@@ -144,6 +144,24 @@ public class SettingsBaseActivity extends FragmentActivity implements CategoryHa
 
         if (isAnySetupWizard) {
             findViewById(R.id.content_parent).setFitsSystemWindows(false);
+        } else {
+            // The Settings themes disable clipping for edge-to-edge preference lists.
+            // Keep that behaviour inside the list, not at the scrolling content boundary:
+            // otherwise cards can draw above content_frame and over the collapsing title.
+            final ViewGroup contentFrame = findViewById(R.id.content_frame);
+            contentFrame.setClipChildren(true);
+            contentFrame.setClipToPadding(true);
+
+            final ViewGroup contentParent = findViewById(R.id.content_parent);
+            contentParent.setClipChildren(true);
+            contentParent.setClipToPadding(true);
+
+            // Utils.setupEdgeToEdge already reserves system-bar/IME padding here and
+            // consumes those insets. Honour that boundary instead of adding the same
+            // bottom inset again to each preference list (Catalyst or legacy).
+            final ViewGroup windowContent = findViewById(android.R.id.content);
+            windowContent.setClipChildren(true);
+            windowContent.setClipToPadding(true);
         }
 
         // This is to hide the toolbar from those pages which don't need a toolbar originally.
