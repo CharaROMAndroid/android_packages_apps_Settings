@@ -955,7 +955,7 @@
     <string name="external_display_topology_a11y_display_moved_down" msgid="6028544722984648702">"Display: %1$s moved down"</string>
     <string name="external_display_topology_a11y_display_moved_left" msgid="5308110789317472437">"Display: %1$s moved left"</string>
     <string name="external_display_topology_a11y_display_moved_right" msgid="3802527156765844475">"Display: %1$s moved right"</string>
-    <string name="wifi_display_settings_title" msgid="2622548133505158832">"Google Cast"</string>
+    <string name="wifi_display_settings_title" msgid="2622548133505158832">"Cast"</string>
     <string name="keywords_wifi_display_settings" msgid="5753883229564422679">"mirror"</string>
     <string name="wifi_display_enable_menu_item" msgid="7391841780777318134">"Enable wireless display"</string>
     <string name="wifi_display_no_devices_found" msgid="7904877793677102805">"No nearby devices were found."</string>

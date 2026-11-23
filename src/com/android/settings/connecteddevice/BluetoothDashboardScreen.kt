@@ -21,9 +21,14 @@ import androidx.fragment.app.Fragment
 import com.android.settings.R
 import com.android.settings.Settings.BluetoothDashboardActivity
 import com.android.settings.bluetooth.BluetoothDeviceRenamePreference
+import com.android.settings.bluetooth.BluetoothSummaryUpdater
+import com.android.settings.bluetooth.Utils
 import com.android.settings.core.PreferenceScreenMixin
 import com.android.settings.flags.Flags
 import com.android.settings.utils.makeLaunchIntent
+import com.android.settingslib.metadata.PreferenceLifecycleContext
+import com.android.settingslib.metadata.PreferenceLifecycleProvider
+import com.android.settingslib.metadata.PreferenceSummaryProvider
 import com.android.settingslib.metadata.PreferenceMetadata
 import com.android.settingslib.metadata.ProvidePreferenceScreen
 import com.android.settingslib.metadata.preferenceHierarchy
@@ -32,7 +37,29 @@ import kotlinx.coroutines.CoroutineScope
 
 // LINT.IfChange
 @ProvidePreferenceScreen(BluetoothDashboardScreen.KEY)
-open class BluetoothDashboardScreen : PreferenceScreenMixin {
+open class BluetoothDashboardScreen :
+    PreferenceScreenMixin, PreferenceSummaryProvider, PreferenceLifecycleProvider {
+
+    private var summaryUpdater: BluetoothSummaryUpdater? = null
+
+    override fun getSummary(context: Context): CharSequence =
+        BluetoothEntryPreferenceController.getSummary(
+            context, BluetoothSummaryUpdater(context, null, Utils.getLocalBtManager(context))
+        )
+
+    override fun onStart(context: PreferenceLifecycleContext) {
+        if (isEntryPoint(context)) {
+            summaryUpdater = BluetoothSummaryUpdater(
+                context, { context.notifyPreferenceChange(KEY) }, Utils.getLocalBtManager(context)
+            ).also { it.register(true) }
+        }
+    }
+
+    override fun onStop(context: PreferenceLifecycleContext) {
+        summaryUpdater?.register(false)
+        summaryUpdater = null
+    }
+
     override fun tags(context: Context) = arrayOf(APP_FUNCTION_UNCATEGORIZED)
 
     override val key: String
