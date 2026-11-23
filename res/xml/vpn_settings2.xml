@@ -15,7 +15,20 @@
 -->
 
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
         android:title="@string/vpn_title">
+    <Preference
+        android:key="vpn_empty"
+        android:title="@string/vpn_no_vpns_added"
+        android:selectable="false"
+        app:isPreferenceVisible="false" />
+
+    <Preference
+        android:key="vpn_add"
+        android:title="@string/vpn_add_row_title"
+        android:icon="@drawable/ic_add_24dp"
+        app:isPreferenceVisible="false" />
+
     <Preference
         android:key="vpn_state_hiding"
         android:title="@string/vpn_state_hiding_title"
