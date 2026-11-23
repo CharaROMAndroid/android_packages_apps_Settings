@@ -22,6 +22,7 @@ import android.content.pm.PackageManager
 import android.graphics.drawable.Drawable
 import androidx.compose.runtime.SideEffect
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.junit4.StateRestorationTester
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -94,6 +95,23 @@ class AllAppListTest {
         composeTestRule.setContent { AllAppListPage {} }
 
         composeTestRule.onNodeWithText(context.getString(R.string.all_apps)).assertIsDisplayed()
+    }
+
+    @Test
+    fun systemFilter_updatesListAndSurvivesRestoration() {
+        val restorationTester = StateRestorationTester(composeTestRule)
+        lateinit var input: AppListInput<AppRecordWithSize>
+        restorationTester.setContent {
+            AllAppListPage { SideEffect { input = this } }
+        }
+        composeTestRule.runOnIdle { assertThat(input.state.showSystem()).isFalse() }
+        composeTestRule.onNodeWithText(context.getString(R.string.all_apps_hide_system))
+            .performClick()
+        composeTestRule.onNodeWithText(context.getString(R.string.all_apps_include_system))
+            .performClick()
+        composeTestRule.runOnIdle { assertThat(input.state.showSystem()).isTrue() }
+        restorationTester.emulateSavedInstanceStateRestore()
+        composeTestRule.runOnIdle { assertThat(input.state.showSystem()).isTrue() }
     }
 
     @Test
