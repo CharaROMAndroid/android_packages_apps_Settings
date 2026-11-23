@@ -38,6 +38,8 @@ constructor(
 ) : TelephonyBasePreferenceController(context, key) {
 
     private lateinit var preference: Preference
+    private var phoneNumber: CharSequence? = null
+    private var revealed = false
 
     fun init(subId: Int) {
         mSubId = subId
@@ -56,13 +58,24 @@ constructor(
     override fun displayPreference(screen: PreferenceScreen) {
         super.displayPreference(screen)
         preference = screen.findPreference(preferenceKey)!!
+        revealed = false
+        preference.isCopyingEnabled = false
+        preference.summary = mContext.getString(R.string.device_info_protected_single_press)
+        preference.setOnPreferenceClickListener {
+            revealed = true
+            preference.summary = phoneNumber ?: getStringUnknown()
+            preference.isCopyingEnabled = true
+            true
+        }
     }
 
     override fun onViewCreated(viewLifecycleOwner: LifecycleOwner) {
         subscriptionRepository.phoneNumberFlow(mSubId).collectLatestWithLifecycle(
             viewLifecycleOwner
         ) { phoneNumber ->
-            preference.summary = phoneNumber ?: getStringUnknown()
+            this.phoneNumber = phoneNumber
+            preference.summary = if (revealed) phoneNumber ?: getStringUnknown()
+                else mContext.getString(R.string.device_info_protected_single_press)
         }
     }
 
