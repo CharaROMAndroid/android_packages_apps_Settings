@@ -27,7 +27,7 @@
         settings:userRestriction="no_config_date_time"
         settings:controller="com.android.settings.datetime.AutoTimePreferenceController" />
 
-    <EditTextPreference
+    <com.android.settings.datetime.NtpServerPreference
         android:key="ntp_server"
         android:title="@string/ntp_server_title"
         android:summary="@string/summary_placeholder"
