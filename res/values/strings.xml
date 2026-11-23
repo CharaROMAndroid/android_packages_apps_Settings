@@ -15711,4 +15711,12 @@
     <string name="development_storage_summary">Shared app data and storage diagnostics</string>
     <string name="development_location_summary">Mock locations and raw GNSS measurements</string>
     <string name="development_input_method_summary">Stylus handwriting and input methods</string>
+
+    <!-- Descriptions for the actions on the Reset options page. -->
+    <string name="reset_mobile_network_options_summary">Mobile data, APNs and carrier preferences go back to defaults</string>
+    <string name="reset_bluetooth_wifi_options_summary">Forgets saved Wi-Fi networks and paired Bluetooth devices</string>
+    <string name="reset_app_preferences_options_summary">Re-enables disabled apps and clears default apps and permission restrictions. No app data is lost</string>
+    <string name="reset_esim_options_summary">Removes downloaded eSIM profiles. Your mobile plan isn\'t cancelled</string>
+    <string name="reset_private_space_options_summary">Permanently removes your private space and the apps inside it</string>
+    <string name="factory_reset_options_summary">Wipes everything on this device and starts fresh</string>
 </resources>
