@@ -66,16 +66,6 @@
         android:selectable="false"
         android:title="@string/my_device_info_device_details_category_title">
 
-        <!-- SIM status -->
-        <Preference
-            android:key="sim_status"
-            android:order="19"
-            android:title="@string/sim_status_title"
-            settings:keywords="@string/keywords_sim_status"
-            android:summary="@string/summary_placeholder"
-            settings:isPreferenceVisible="@bool/config_show_sim_info"
-            settings:controller="com.android.settings.deviceinfo.simstatus.SimStatusPreferenceController"/>
-
         <!-- Model & hardware -->
         <Preference
             android:key="device_model"
@@ -87,28 +77,6 @@
             settings:keywords="@string/keywords_model_and_hardware"
             settings:controller="com.android.settings.deviceinfo.HardwareInfoPreferenceController"/>
 
-        <!-- EID -->
-        <com.android.settings.deviceinfo.simstatus.SimEidInfoPreference
-            android:key="eid_info"
-            android:order="31"
-            android:title="@string/status_eid"
-            android:positiveButtonText="@string/dlg_ok"
-            android:dialogLayout="@layout/dialog_eid_status"
-            settings:isPreferenceVisible="@bool/config_show_sim_info"
-            settings:enableCopying="true"
-            settings:controller="com.android.settings.deviceinfo.simstatus.SimEidPreferenceController"/>
-
-        <!-- IMEI -->
-        <Preference
-            android:key="imei_info"
-            android:order="32"
-            android:title="@string/status_imei"
-            android:summary="@string/summary_placeholder"
-            settings:keywords="@string/keywords_imei_info"
-            settings:enableCopying="true"
-            settings:isPreferenceVisible="@bool/config_show_sim_info"
-            settings:controller="com.android.settings.deviceinfo.imei.ImeiInfoPreferenceController"/>
-
         <!-- Android version -->
         <Preference
             android:key="firmware_version"
@@ -118,7 +86,7 @@
             android:fragment="com.android.settings.deviceinfo.firmwareversion.FirmwareVersionSettings"
             settings:controller="com.android.settings.deviceinfo.firmwareversion.FirmwareVersionPreferenceController"/>
 
-        <!-- Network addresses (IP, Wi-Fi MAC, Bluetooth) -->
+        <!-- SIM status and device identifiers -->
         <Preference
             android:key="network_addresses"
             android:order="44"

@@ -37,7 +37,6 @@ import com.android.settings.Utils;
 import com.android.settings.core.BasePreferenceController;
 import com.android.settings.deviceinfo.PhoneNumberUtil;
 import com.android.settings.deviceinfo.simstatus.SlotSimStatus;
-import com.android.settings.flags.Flags;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -102,12 +101,8 @@ public class ImeiInfoPreferenceController extends BasePreferenceController {
         PreferenceCategory category = screen.findPreference(KEY_PREFERENCE_CATEGORY);
 
         int imeiPreferenceOrder = preference.getOrder();
-        screen.removePreference(preference);
+        category.removePreference(preference);
         preference.setVisible(false);
-
-        if (Flags.catalystMyDeviceInfoPrefScreen()) {
-            return;
-        }
 
         // Add additional preferences for each imei slot in the device
         for (int simSlotNumber = 0; simSlotNumber < mSlotSimStatus.size(); simSlotNumber++) {
@@ -115,7 +110,7 @@ public class ImeiInfoPreferenceController extends BasePreferenceController {
             multiImeiPreference.setOrder(imeiPreferenceOrder + 1 + simSlotNumber);
             multiImeiPreference.setKey(DEFAULT_KEY + (1 + simSlotNumber));
             multiImeiPreference.setEnabled(true);
-            multiImeiPreference.setCopyingEnabled(true);
+            multiImeiPreference.setCopyingEnabled(false);
 
             category.addPreference(multiImeiPreference);
         }
@@ -198,6 +193,7 @@ public class ImeiInfoPreferenceController extends BasePreferenceController {
 
         ImeiInfoDialogFragment.show(mFragment, simSlot, preference.getTitle().toString());
         preference.setSummary(getSummary(simSlot));
+        preference.setCopyingEnabled(true);
         return true;
     }
 
@@ -224,7 +220,8 @@ public class ImeiInfoPreferenceController extends BasePreferenceController {
             return;
         }
         preference.setTitle(getTitle(simSlot));
-        preference.setSummary(getSummary(simSlot));
+        preference.setSummary(mContext.getString(R.string.device_info_protected_single_press));
+        preference.setCopyingEnabled(false);
     }
 
     private CharSequence getTitleForGsmPhone(int simSlot) {

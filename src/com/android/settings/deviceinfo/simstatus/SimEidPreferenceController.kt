@@ -91,7 +91,8 @@ class SimEidPreferenceController(context: Context, preferenceKey: String) :
             val title = withContext(Dispatchers.Default) { getTitle() }
             preference.title = title
             preference.dialogTitle = title
-            preference.summary = PhoneNumberUtil.expandByTts(eid)
+            preference.summary = mContext.getString(R.string.device_info_protected_single_press)
+            preference.isCopyingEnabled = false
             updateDialog()
         }
     }
@@ -123,6 +124,8 @@ class SimEidPreferenceController(context: Context, preferenceKey: String) :
 
     override fun handlePreferenceTreeClick(preference: Preference): Boolean {
         if (preference.key != preferenceKey) return false
+        this.preference.summary = PhoneNumberUtil.expandByTts(eid)
+        this.preference.isCopyingEnabled = true
         this.preference.setOnShowListener { coroutineScope?.launch { updateDialog() } }
         return true
     }

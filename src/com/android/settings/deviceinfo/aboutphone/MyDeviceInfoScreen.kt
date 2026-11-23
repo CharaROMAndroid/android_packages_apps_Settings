@@ -27,12 +27,8 @@ import com.android.settings.Settings.MyDeviceInfoActivity
 import com.android.settings.core.PreferenceScreenMixin
 import com.android.settings.deviceinfo.firmwareversion.FirmwareVersionScreen
 import com.android.settings.deviceinfo.hardwareinfo.HardwareInfoScreen
-import com.android.settings.deviceinfo.imei.ImeiPreference
-import com.android.settings.deviceinfo.imei.getImeiList
-import com.android.settings.deviceinfo.simstatus.SimEidPreference
 import com.android.settings.flags.Flags
 import com.android.settings.utils.makeLaunchIntent
-import com.android.settings.wifi.utils.activeModemCount
 import com.android.settingslib.metadata.PreferenceCategory
 import com.android.settingslib.metadata.PreferenceIconProvider
 import com.android.settingslib.metadata.PreferenceMetadata
@@ -42,7 +38,6 @@ import com.android.settingslib.metadata.UI_ONLY_PREFERENCE
 import com.android.settingslib.metadata.preferenceHierarchy
 import com.android.settingslib.widget.SettingsThemeHelper.isExpressiveTheme
 import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
 import com.android.settingslib.metadata.preferencesapi.PreferencesApiScreen.Companion.APP_FUNCTION_UNCATEGORIZED
 
 // LINT.IfChange
@@ -92,14 +87,6 @@ open class MyDeviceInfoScreen :
             ) +=
                 {
                     +HardwareInfoScreen.KEY order 30
-                    addAsync(coroutineScope, Dispatchers.Default) {
-                        +SimEidPreference(context) order 31
-                    }
-                    val activeModemCount = context.activeModemCount
-                    val imeiList = context.getImeiList
-                    for (i in 0 until activeModemCount) {
-                        +ImeiPreference(context, i, activeModemCount, imeiList) order (i + 33)
-                    }
                     +FirmwareVersionScreen.KEY order 42
                 }
         }

@@ -21,6 +21,7 @@ import static com.google.common.truth.Truth.assertThat;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.inOrder;
 import static org.mockito.Mockito.spy;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -276,6 +277,51 @@ public class SimStatusPreferenceControllerTest {
         when(mUserManager.isAdminUser()).thenReturn(false);
         assertThat(mController.getAvailabilityStatus()).isEqualTo(
                 BasePreferenceController.DISABLED_FOR_USER);
+    }
+
+    @Test
+    public void updateStateBySlot_emptySlot_hidden() {
+        SlotSimStatus status = mock(SlotSimStatus.class);
+        when(status.size()).thenReturn(2);
+        mController.init(mFragment, status);
+
+        mController.updateStateBySlot(mFirstSimPreference, 0);
+
+        verify(mFirstSimPreference).setVisible(false);
+        verify(mFirstSimPreference).setEnabled(false);
+    }
+
+    @Test
+    public void updateStateBySlot_presentSim_visible() {
+        SlotSimStatus status = mock(SlotSimStatus.class);
+        when(status.size()).thenReturn(2);
+        when(status.getSubscriptionInfo(1)).thenReturn(mSubscriptionInfo);
+        mController.init(mFragment, status);
+
+        mController.updateStateBySlot(mSecondSimPreference, 1);
+
+        verify(mSecondSimPreference).setVisible(true);
+        verify(mSecondSimPreference).setEnabled(true);
+    }
+
+    @Test
+    public void updateStateBySlot_subscriptionChanges_restoreAndHideRow() {
+        SlotSimStatus status = mock(SlotSimStatus.class);
+        when(status.size()).thenReturn(2);
+        when(status.getSubscriptionInfo(0)).thenReturn(null);
+        mController.init(mFragment, status);
+        mController.updateStateBySlot(mFirstSimPreference, 0);
+
+        when(status.getSubscriptionInfo(0)).thenReturn(mSubscriptionInfo);
+        mController.updateStateBySlot(mFirstSimPreference, 0);
+
+        when(status.getSubscriptionInfo(0)).thenReturn(null);
+        mController.updateStateBySlot(mFirstSimPreference, 0);
+
+        org.mockito.InOrder order = inOrder(mFirstSimPreference);
+        order.verify(mFirstSimPreference).setVisible(false);
+        order.verify(mFirstSimPreference).setVisible(true);
+        order.verify(mFirstSimPreference).setVisible(false);
     }
 
     private <T> void mockService(String serviceName, Class<T> serviceClass, T service) {
