@@ -38,8 +38,8 @@
         <Preference
             android:key="media_output"
             android:icon="@drawable/ic_media_output"
-            android:title="@string/media_output_title"
-            android:dialogTitle="@string/media_output_title"
+            android:title="@string/chararom_play_media_on"
+            android:dialogTitle="@string/chararom_play_media_on"
             android:order="-185"
             settings:searchable="false"
             settings:controller="com.android.settings.sound.MediaOutputPreferenceController"/>
