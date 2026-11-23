@@ -2653,7 +2653,7 @@
 
         <activity android:name="Settings$IccLockSettingsActivity"
                 android:exported="true"
-                android:label="@string/sim_lock_settings">
+                android:label="@string/automatic_sim_lock_settings_title">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.DEFAULT" />
