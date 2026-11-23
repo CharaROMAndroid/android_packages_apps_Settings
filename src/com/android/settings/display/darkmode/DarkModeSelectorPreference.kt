@@ -69,7 +69,9 @@ sealed class DarkModeSelectorPreference(private val dataStore: DarkThemeModeStor
 
     override fun isAvailable(context: Context) = Flags.catalystDarkUiMode()
 
-    override fun createWidget(context: Context) = SelectorWithWidgetPreference(context)
+    override fun createWidget(context: Context) = SelectorWithWidgetPreference(context).apply {
+        layoutResource = R.layout.navigation_mode_selector
+    }
 
     override fun bind(preference: Preference, metadata: PreferenceMetadata) {
         super.bind(preference, metadata)
