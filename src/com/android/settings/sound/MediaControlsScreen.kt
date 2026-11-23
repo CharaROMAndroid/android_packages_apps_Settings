@@ -77,6 +77,9 @@ open class MediaControlsScreen(context: Context) :
         mediaControlsStore.removeObserver(MediaControlsSwitchPreference.KEY, observer)
     }
 
+    // Keep the public ACTION_MEDIA_CONTROLS_SETTINGS destination, not duplicate search results.
+    override fun isIndexable(context: Context) = false
+
     override fun fragmentClass(): Class<out Fragment>? = MediaControlsSettings::class.java
 
     override fun getPreferenceHierarchy(context: Context, coroutineScope: CoroutineScope) =

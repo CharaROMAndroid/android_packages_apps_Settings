@@ -22,7 +22,9 @@ import com.android.settings.R
 import com.android.settings.Settings.SoundSettingsActivity
 import com.android.settings.core.PreferenceScreenMixin
 import com.android.settings.flags.Flags
-import com.android.settings.sound.MediaControlsScreen
+import com.android.settings.sound.MediaControlsSwitchPreference
+import com.android.settings.sound.MediaControlsSwitchPreference.Companion.mediaControlsDataStore
+import com.android.settings.sound.MediaControlsLockscreenSwitchPreference
 import com.android.settings.utils.makeLaunchIntent
 import com.android.settingslib.metadata.PreferenceCategory
 import com.android.settingslib.metadata.PreferenceIconProvider
@@ -88,7 +90,8 @@ open class SoundScreen : PreferenceScreenMixin, PreferenceIconProvider {
                 title = R.string.sound_audio_category_title,
             ) order -120 +=
                 {
-                    +MediaControlsScreen.KEY order -100
+                    +MediaControlsSwitchPreference(context.mediaControlsDataStore) order -100
+                    +MediaControlsLockscreenSwitchPreference() order -99
                 }
             // The legacy XML supplies the combined Sounds & vibrations group.
             // Do not inject a second category with inline system sounds here.
