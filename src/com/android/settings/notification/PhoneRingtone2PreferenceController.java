@@ -48,11 +48,13 @@ public class PhoneRingtone2PreferenceController extends RingtonePreferenceContro
             ((DefaultRingtonePreference) preference).setSlotId(SLOT_ID);
         }
         updateSimSlotPreference(preference, SLOT_ID);
+        preference.setVisible(isAvailable() && getActiveSubscriptions().size() >= 2);
     }
 
     @Override
     public void updateState(Preference preference) {
         updateSimSlotPreference(preference, SLOT_ID);
+        preference.setVisible(isAvailable() && getActiveSubscriptions().size() >= 2);
         super.updateState(preference);
     }
 
