@@ -45,7 +45,6 @@ import com.android.settingslib.spaprivileged.template.app.AppList
 import com.android.settingslib.spaprivileged.template.app.AppListInput
 import com.android.settingslib.spaprivileged.template.app.AppListItem
 import com.android.settingslib.spaprivileged.template.app.AppListItemModel
-import com.android.settingslib.spaprivileged.template.app.AppListPage
 import com.android.settingslib.spaprivileged.template.app.getStorageSize
 import kotlinx.coroutines.flow.Flow
 
@@ -74,7 +73,7 @@ fun AllAppListPage(
     appList: @Composable AppListInput<AppRecordWithSize>.() -> Unit = { AppList() },
 ) {
     val resetAppDialogPresenter = rememberResetAppDialogPresenter()
-    AppListPage(
+    AllAppsListPage(
         title = stringResource(R.string.all_apps),
         listModel = rememberContext(::AllAppListModel),
         showInstantApps = true,
@@ -91,7 +90,7 @@ data class AppRecordWithSize(
 class AllAppListModel(
     private val context: Context,
     private val getStorageSummary: @Composable ApplicationInfo.() -> State<String> = {
-        getStorageSize()
+        getStorageSize(rememberContext(::AllAppsStorageRepository))
     },
 ) : AppListModel<AppRecordWithSize> {
 

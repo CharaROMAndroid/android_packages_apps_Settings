@@ -198,7 +198,13 @@ public class ApplicationViewHolder extends RecyclerView.ViewHolder {
             Log.d(ManageApplications.TAG, "updateSizeText of "
                     + entry.label + " " + entry + ": " + entry.sizeStr);
         }
-        if (entry.sizeStr != null) {
+        final long size = whichSize == ManageApplications.SIZE_INTERNAL ? entry.internalSize
+                : whichSize == ManageApplications.SIZE_EXTERNAL ? entry.externalSize : entry.size;
+        if (entry.sizeStr != null && entry.size >= 0 && size == 0
+                && mSummary.getResources().getConfiguration().getLocales()
+                .get(0).getLanguage().equals("en")) {
+            setSummary(mSummary.getContext().getString(R.string.all_apps_zero_bytes));
+        } else if (entry.sizeStr != null) {
             switch (whichSize) {
                 case ManageApplications.SIZE_INTERNAL:
                     setSummary(entry.internalSizeStr);
@@ -212,6 +218,9 @@ public class ApplicationViewHolder extends RecyclerView.ViewHolder {
             }
         } else if (entry.size == ApplicationsState.SIZE_INVALID) {
             setSummary(invalidSizeStr);
+        } else {
+            // Clear a recycled row while stats are still unavailable.
+            setSummary(null);
         }
     }
 

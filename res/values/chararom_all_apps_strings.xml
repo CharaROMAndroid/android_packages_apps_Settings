@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="all_apps_hide_system">Hide system apps</string>
+    <string name="all_apps_include_system">Include system apps</string>
+    <string name="all_apps_zero_bytes">0 B</string>
+</resources>

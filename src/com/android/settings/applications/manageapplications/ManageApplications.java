@@ -504,7 +504,41 @@ public class ManageApplications extends InstrumentedFragment
         mFilterAdapter = new FilterSpinnerAdapter(this);
         mFilterSpinner.setAdapter(mFilterAdapter);
         mFilterSpinner.setOnItemSelectedListener(this);
-        pinnedHeader.addView(mSpinnerHeader, 0);
+        if (mListType == LIST_TYPE_MAIN) {
+            final android.widget.LinearLayout headers = new android.widget.LinearLayout(activity);
+            headers.setOrientation(android.widget.LinearLayout.VERTICAL);
+            final View systemHeader = activity.getLayoutInflater()
+                    .inflate(R.layout.manage_apps_filter_spinner, headers, false);
+            final Spinner systemSpinner = systemHeader.findViewById(R.id.filter_spinner);
+            // Keep view-state keys distinct from the existing app-state filter.
+            systemSpinner.setId(View.generateViewId());
+            final SettingsSpinnerAdapter<CharSequence> systemAdapter =
+                    new SettingsSpinnerAdapter<>(activity);
+            systemAdapter.add(activity.getText(R.string.all_apps_hide_system));
+            systemAdapter.add(activity.getText(R.string.all_apps_include_system));
+            systemSpinner.setAdapter(systemAdapter);
+            systemSpinner.setSelection(mShowSystem ? 1 : 0);
+            systemAdapter.setSelectedPosition(mShowSystem ? 1 : 0);
+            systemSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+                @Override
+                public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
+                    systemAdapter.setSelectedPosition(position);
+                    final boolean showSystem = position == 1;
+                    if (mShowSystem != showSystem) {
+                        mShowSystem = showSystem;
+                        mApplications.rebuild();
+                    }
+                }
+
+                @Override
+                public void onNothingSelected(AdapterView<?> parent) {}
+            });
+            headers.addView(systemHeader);
+            headers.addView(mSpinnerHeader);
+            pinnedHeader.addView(headers, 0);
+        } else {
+            pinnedHeader.addView(mSpinnerHeader, 0);
+        }
 
         final AppFilterRegistry appFilterRegistry = AppFilterRegistry.getInstance();
         final int filterType = appFilterRegistry.getDefaultFilterType(mListType);
@@ -888,10 +922,10 @@ public class ManageApplications extends InstrumentedFragment
 
         mOptionsMenu.findItem(R.id.show_system).setVisible(!mShowSystem
                 && mListType != LIST_TYPE_HIGH_POWER && mListType != LIST_TYPE_APPS_LOCALE
-                && mListType != LIST_TYPE_CLONED_APPS);
+                && mListType != LIST_TYPE_CLONED_APPS && mListType != LIST_TYPE_MAIN);
         mOptionsMenu.findItem(R.id.hide_system).setVisible(mShowSystem
                 && mListType != LIST_TYPE_HIGH_POWER && mListType != LIST_TYPE_APPS_LOCALE
-                && mListType != LIST_TYPE_CLONED_APPS);
+                && mListType != LIST_TYPE_CLONED_APPS && mListType != LIST_TYPE_MAIN);
 
         mOptionsMenu.findItem(R.id.reset_app_preferences).setVisible(mListType == LIST_TYPE_MAIN);
 
