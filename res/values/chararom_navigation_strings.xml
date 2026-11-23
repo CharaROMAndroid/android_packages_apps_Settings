@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chararom_legacy_navigation_summary">@string/legacy_navigation_summary</string>
+    <string name="chararom_gesture_navigation_title">@string/gesture_settings_activity_title</string>
+    <string name="chararom_back_sensitivity_title">@string/back_sensitivity_dialog_title</string>
+</resources>
