@@ -22,6 +22,8 @@ package com.android.settings.security;
 
 import android.app.AlertDialog;
 import android.os.Bundle;
+import android.os.SystemProperties;
+import android.provider.Settings;
 import android.util.Log;
 import android.view.KeyEvent;
 import android.view.inputmethod.EditorInfo;
@@ -50,6 +52,7 @@ public class DuressPasswordSetupActivity extends DuressPasswordActivity
     static final String TAG = DuressPasswordSetupActivity.class.getSimpleName();
     static final String EXTRA_USER_CREDENTIAL = "user_credential";
     static final String EXTRA_TITLE_TEXT = "title";
+    private static final String DURESS_WARNING_ACK = "duress_warning_ack";
     private boolean isUpdate;
 
     enum DuressCredentialType {
@@ -140,6 +143,28 @@ public class DuressPasswordSetupActivity extends DuressPasswordActivity
     }
 
     private void save() {
+        String issue = SystemProperties.get("ro.chararom.duress.issue");
+        if (!issue.isEmpty()
+                && SystemProperties.getInt("persist.duress.warnack", 0) == 0
+                && Settings.Secure.getInt(getContentResolver(), DURESS_WARNING_ACK, 0) == 0) {
+            var warning = new AlertDialog.Builder(this);
+            warning.setTitle(R.string.duress_pwd_device_warning_title);
+            warning.setMessage("recovery_panic".equals(issue)
+                    ? R.string.duress_pwd_device_warning_recovery_panic
+                    : R.string.duress_pwd_device_warning_generic);
+            warning.setNegativeButton(R.string.duress_pwd_cancel_button, null);
+            warning.setPositiveButton(R.string.duress_pwd_device_warning_proceed, (d, w) -> {
+                // persist.duress.* has no writable property context for system_app.
+                if (Settings.Secure.putInt(getContentResolver(), DURESS_WARNING_ACK, 1)) {
+                    save();
+                } else {
+                    Log.e(TAG, "Unable to acknowledge duress device warning");
+                }
+            });
+            warning.show();
+            return;
+        }
+
         boolean credentialCheckRes = true;
         for (DuressCredentialType ct : DuressCredentialType.values()) {
             credentialCheckRes &= checkCredentialInputErrors(ct);
