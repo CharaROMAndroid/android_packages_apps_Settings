@@ -300,6 +300,7 @@ public class SettingsGateway {
             PrivateVolumeForget.class.getName(),
             PublicVolumeSettings.class.getName(),
             DevelopmentSettingsDashboardFragment.class.getName(),
+            com.android.settings.development.DebuggingSettingsFragment.class.getName(),
             WifiDisplaySettings.class.getName(),
             PowerUsageSummary.class.getName(),
             PowerUsageAdvanced.class.getName(),

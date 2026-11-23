@@ -45,6 +45,10 @@ import android.widget.Toast;
 
 import androidx.annotation.Nullable;
 import androidx.annotation.VisibleForTesting;
+import androidx.preference.Preference;
+import androidx.preference.PreferenceCategory;
+import androidx.preference.PreferenceScreen;
+
 import androidx.localbroadcastmanager.content.LocalBroadcastManager;
 
 import com.android.settings.R;
@@ -52,6 +56,8 @@ import com.android.settings.SettingsActivity;
 import com.android.settings.Utils;
 import com.android.settings.biometrics.IdentityCheckBiometricErrorDialog;
 import com.android.settings.dashboard.RestrictedDashboardFragment;
+import com.android.settings.core.PreferenceControllerListHelper;
+import com.android.settingslib.core.lifecycle.LifecycleObserver;
 import com.android.settings.development.autofill.AutofillCategoryController;
 import com.android.settings.development.autofill.AutofillLoggingLevelPreferenceController;
 import com.android.settings.development.autofill.AutofillResetOptionsPreferenceController;
@@ -122,6 +128,19 @@ public class DevelopmentSettingsDashboardFragment extends RestrictedDashboardFra
         }
     };
 
+    private final ContentObserver mAdbSettingsObserver = new ContentObserver(
+            new Handler(Looper.getMainLooper())) {
+        @Override
+        public void onChange(boolean selfChange) {
+            final AdbPreferenceController controller =
+                    getDevelopmentOptionsController(AdbPreferenceController.class);
+            final Preference preference = findPreference("enable_adb");
+            if (controller != null && preference != null && controller.isAvailable()) {
+                controller.updateState(preference);
+            }
+        }
+    };
+
     private final Uri mDevelopEnabled = Settings.Global.getUriFor(DEVELOPMENT_SETTINGS_ENABLED);
     private final ContentObserver mDeveloperSettingsObserver = new ContentObserver(new Handler(
             Looper.getMainLooper())) {
@@ -159,6 +178,8 @@ public class DevelopmentSettingsDashboardFragment extends RestrictedDashboardFra
         final ContentResolver cr = getContext().getContentResolver();
         mIsBiometricsAuthenticated = false;
         cr.registerContentObserver(mDevelopEnabled, false, mDeveloperSettingsObserver);
+        cr.registerContentObserver(Settings.Global.getUriFor(Settings.Global.ADB_ENABLED),
+                false, mAdbSettingsObserver);
 
         // Restore UI state based on whether developer options is enabled
         if (DevelopmentSettingsEnabler.isDevelopmentSettingsEnabled(getContext())) {
@@ -173,6 +194,7 @@ public class DevelopmentSettingsDashboardFragment extends RestrictedDashboardFra
         super.onStop();
         final ContentResolver cr = getContext().getContentResolver();
         cr.unregisterContentObserver(mDeveloperSettingsObserver);
+        cr.unregisterContentObserver(mAdbSettingsObserver);
     }
 
     @Override
@@ -440,6 +462,43 @@ public class DevelopmentSettingsDashboardFragment extends RestrictedDashboardFra
         return mPreferenceControllers;
     }
 
+    /**
+     * Keep every controller bound on both pages, including the hidden page's preferences.
+     * Disabling developer options must still reset settings outside the current page.
+     */
+    @Override
+    protected void displayResourceTilesToScreen(PreferenceScreen screen) {
+        if (!Utils.isMonkeyRunning()) {
+            getPreferenceManager().inflateFromResource(screen.getContext(),
+                    R.xml.development_debugging_settings, screen);
+        }
+        super.displayResourceTilesToScreen(screen);
+        if (!Utils.isMonkeyRunning()) {
+            final boolean debuggingPage = this instanceof DebuggingSettingsFragment;
+            final Preference debuggingCategory = screen.findPreference("debug_debugging_category");
+            debuggingCategory.setVisible(debuggingPage);
+            if (debuggingPage) {
+                // A hidden ancestor prevents individual controllers from revealing rows that
+                // belong to the other page during subsequent state/availability refreshes.
+                final PreferenceCategory hidden = new PreferenceCategory(screen.getContext());
+                hidden.setKey("development_hidden_preferences");
+                hidden.setVisible(false);
+                final List<Preference> otherPreferences = new ArrayList<>();
+                for (int i = 0; i < screen.getPreferenceCount(); i++) {
+                    final Preference preference = screen.getPreference(i);
+                    if (preference != debuggingCategory) {
+                        otherPreferences.add(preference);
+                    }
+                }
+                screen.addPreference(hidden);
+                for (Preference preference : otherPreferences) {
+                    screen.removePreference(preference);
+                    hidden.addPreference(preference);
+                }
+            }
+        }
+    }
+
     private void registerReceivers() {
         LocalBroadcastManager.getInstance(getContext())
                 .registerReceiver(mEnableAdbReceiver, new IntentFilter(
@@ -625,6 +684,16 @@ public class DevelopmentSettingsDashboardFragment extends RestrictedDashboardFra
         controllers.add(new ShadeDisplayAwarenessPreferenceController(context));
         controllers.add(new TextCursorBlinkRatePreferenceController(context));
 
+        final List<com.android.settings.core.BasePreferenceController> xmlControllers =
+                PreferenceControllerListHelper.filterControllers(
+                        PreferenceControllerListHelper.getPreferenceControllersFromXml(
+                                context, R.xml.development_debugging_settings), controllers);
+        for (com.android.settings.core.BasePreferenceController controller : xmlControllers) {
+            if (lifecycle != null && controller instanceof LifecycleObserver) {
+                lifecycle.addObserver((LifecycleObserver) controller);
+            }
+            controllers.add(controller);
+        }
         return controllers;
     }
 
