@@ -15,7 +15,10 @@
  */
 package com.android.settings.development;
 
+import android.Manifest;
 import android.app.admin.EnforcingAdmin;
+import android.content.BroadcastReceiver;
+import android.content.IntentFilter;
 import android.content.ContentResolver;
 import android.content.Context;
 import android.content.Intent;
@@ -27,6 +30,12 @@ import android.provider.Settings;
 
 import androidx.annotation.VisibleForTesting;
 import androidx.preference.Preference;
+import androidx.preference.PreferenceScreen;
+
+import com.android.settingslib.core.lifecycle.Lifecycle;
+import com.android.settingslib.core.lifecycle.LifecycleObserver;
+import com.android.settingslib.core.lifecycle.events.OnResume;
+import com.android.settingslib.core.lifecycle.events.OnPause;
 
 import com.android.settings.core.PreferenceControllerMixin;
 import com.android.settingslib.RestrictedSwitchPreference;
@@ -39,7 +48,7 @@ import java.util.List;
  */
 public class VerifyAppsOverUsbPreferenceController extends DeveloperOptionsPreferenceController
         implements Preference.OnPreferenceChangeListener, AdbOnChangeListener,
-        PreferenceControllerMixin {
+        PreferenceControllerMixin, LifecycleObserver, OnResume, OnPause {
     private static final String VERIFY_APPS_OVER_USB_KEY = "verify_apps_over_usb";
     private static final String PACKAGE_MIME_TYPE = "application/vnd.android.package-archive";
 
@@ -51,16 +60,66 @@ public class VerifyAppsOverUsbPreferenceController extends DeveloperOptionsPrefe
     // This field is accessed using reflection in the test, please keep name in sync.
     private final PackageManager mPackageManager;
 
-    public VerifyAppsOverUsbPreferenceController(Context context) {
-        super(context);
+    private final BroadcastReceiver mPackageReceiver = new BroadcastReceiver() {
+        @Override
+        public void onReceive(Context context, Intent intent) {
+            refreshAvailability();
+        }
+    };
 
+    public VerifyAppsOverUsbPreferenceController(Context context) {
+        this(context, null);
+    }
+
+    public VerifyAppsOverUsbPreferenceController(Context context, Lifecycle lifecycle) {
+        super(context);
         mPackageManager = context.getPackageManager();
+        if (lifecycle != null) {
+            lifecycle.addObserver(this);
+        }
+    }
+
+    @Override
+    public void displayPreference(PreferenceScreen screen) {
+        super.displayPreference(screen);
+        // Keep the listener even when initially hidden, so a newly installed verifier works.
+        if (mPreference != null) {
+            mPreference.setOnPreferenceChangeListener(this);
+        }
+    }
+
+    @Override
+    public void onResume() {
+        final IntentFilter filter = new IntentFilter();
+        filter.addAction(Intent.ACTION_PACKAGE_ADDED);
+        filter.addAction(Intent.ACTION_PACKAGE_REMOVED);
+        filter.addAction(Intent.ACTION_PACKAGE_CHANGED);
+        filter.addAction(Intent.ACTION_PACKAGE_REPLACED);
+        filter.addDataScheme("package");
+        mContext.registerReceiver(mPackageReceiver, filter, Context.RECEIVER_EXPORTED);
+        refreshAvailability();
+    }
+
+    @Override
+    public void onPause() {
+        mContext.unregisterReceiver(mPackageReceiver);
+    }
+
+    private void refreshAvailability() {
+        if (mPreference != null) {
+            final boolean available = isAvailable();
+            mPreference.setVisible(available);
+            if (available) {
+                updateState(mPreference);
+            }
+        }
     }
 
     @Override
     public boolean isAvailable() {
         return Settings.Global.getInt(mContext.getContentResolver(),
-                Settings.Global.PACKAGE_VERIFIER_SETTING_VISIBLE, 1 /* default */) > 0;
+                Settings.Global.PACKAGE_VERIFIER_SETTING_VISIBLE, 1 /* default */) > 0
+                && hasPackageVerifier();
     }
 
     @Override
@@ -123,11 +182,23 @@ public class VerifyAppsOverUsbPreferenceController extends DeveloperOptionsPrefe
                 == AdbPreferenceController.ADB_SETTING_OFF) {
             return false;
         }
+        return hasPackageVerifier();
+    }
+
+    private boolean hasPackageVerifier() {
         final Intent verification = new Intent(Intent.ACTION_PACKAGE_NEEDS_VERIFICATION);
         verification.setType(PACKAGE_MIME_TYPE);
         verification.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
         final List<ResolveInfo> receivers = mPackageManager.queryBroadcastReceivers(
                 verification, 0 /* flags */);
-        return !receivers.isEmpty();
+        for (ResolveInfo receiver : receivers) {
+            if (receiver.activityInfo != null
+                    && mPackageManager.checkPermission(
+                            Manifest.permission.PACKAGE_VERIFICATION_AGENT,
+                            receiver.activityInfo.packageName) == PackageManager.PERMISSION_GRANTED) {
+                return true;
+            }
+        }
+        return false;
     }
 }
