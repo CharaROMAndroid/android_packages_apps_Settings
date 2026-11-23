@@ -17,6 +17,8 @@ package com.android.settings.connecteddevice;
 
 import static com.google.common.truth.Truth.assertThat;
 
+import com.android.settings.R;
+
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -57,5 +59,21 @@ public class BluetoothDashboardFragmentTest {
     @Test
     public void isAlwaysDiscoverable_actionIsFromSlice_returnsFalse() {
         assertThat(mFragment.isAlwaysDiscoverable(SYSTEMUI_PACKAGE_NAME, SLICE_ACTION)).isFalse();
+    }
+
+    @Test
+    public void compatibilityFragment_usesMainPage() {
+        assertThat(mFragment).isInstanceOf(ConnectedDeviceDashboardFragment.class);
+        assertThat(mFragment.getPreferenceScreenResId()).isEqualTo(R.xml.connected_devices);
+        assertThat(mFragment.getPreferenceScreenBindingKey(RuntimeEnvironment.application))
+                .isEqualTo(ConnectedDeviceDashboardScreen.KEY);
+    }
+
+    @Test
+    public void oldPage_isNotIndexed() {
+        assertThat(BluetoothDashboardFragment.SEARCH_INDEX_DATA_PROVIDER
+                .getXmlResourcesToIndex(RuntimeEnvironment.application, true)).isNull();
+        assertThat(BluetoothDashboardFragment.SEARCH_INDEX_DATA_PROVIDER
+                .getRawDataToIndex(RuntimeEnvironment.application, true)).isEmpty();
     }
 }

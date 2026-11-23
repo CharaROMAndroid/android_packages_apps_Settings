@@ -20,7 +20,7 @@ import android.app.settings.SettingsEnums
 import android.content.Context
 import androidx.fragment.app.Fragment
 import com.android.settings.R
-import com.android.settings.Settings.AdvancedConnectedDeviceActivity
+import com.android.settings.Settings.ConnectedDeviceDashboardActivity
 import com.android.settings.core.PreferenceScreenMixin
 import com.android.settings.utils.makeLaunchIntent
 import com.android.settingslib.metadata.PreferenceMetadata
@@ -58,7 +58,7 @@ open class AdvancedConnectedDeviceScreen : PreferenceScreenMixin, PreferenceSumm
     override fun hasCompleteHierarchy() = false
 
     override fun fragmentClass(): Class<out Fragment>? =
-        AdvancedConnectedDeviceDashboardFragment::class.java
+        ConnectedDeviceDashboardFragment::class.java
 
     override fun getPreferenceHierarchy(context: Context, coroutineScope: CoroutineScope) =
         preferenceHierarchy(context) {}
@@ -69,7 +69,11 @@ open class AdvancedConnectedDeviceScreen : PreferenceScreenMixin, PreferenceSumm
         )
 
     override fun getLaunchIntent(context: Context, metadata: PreferenceMetadata?) =
-        makeLaunchIntent(context, AdvancedConnectedDeviceActivity::class.java, metadata?.key)
+        makeLaunchIntent(
+            context,
+            ConnectedDeviceDashboardActivity::class.java,
+            metadata?.key?.takeUnless { it == KEY },
+        )
 
     companion object {
         const val KEY = "connection_preferences"

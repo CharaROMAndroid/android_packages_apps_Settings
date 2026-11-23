@@ -19,7 +19,9 @@ package com.android.settings.connecteddevice
 import android.content.Context
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import com.android.settings.Settings.AdvancedConnectedDeviceActivity
+import com.android.settings.Settings.ConnectedDeviceDashboardActivity
+import com.android.settings.SettingsActivity.EXTRA_FRAGMENT_ARG_KEY
+import com.android.settingslib.metadata.PreferenceMetadata
 import com.google.common.truth.Truth.assertThat
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -41,6 +43,29 @@ class AdvancedConnectedDeviceScreenTest {
         val underTest = preferenceScreenCreator.getLaunchIntent(appContext, null)
 
         assertThat(underTest.component?.className)
-            .isEqualTo(AdvancedConnectedDeviceActivity::class.java.getName())
+            .isEqualTo(ConnectedDeviceDashboardActivity::class.java.name)
+    }
+    @Test
+    fun fragmentClass_usesMainPage() {
+        assertThat(preferenceScreenCreator.fragmentClass())
+            .isEqualTo(ConnectedDeviceDashboardFragment::class.java)
+    }
+
+    @Test
+    fun getLaunchIntent_doesNotHighlightRemovedConnectionPreferencesRow() {
+        val intent = preferenceScreenCreator.getLaunchIntent(appContext, preferenceScreenCreator)
+
+        assertThat(intent.hasExtra(EXTRA_FRAGMENT_ARG_KEY)).isFalse()
+    }
+
+    @Test
+    fun getLaunchIntent_preservesRequestedPreferenceHighlight() {
+        val preference = object : PreferenceMetadata {
+            override val key = "nfc_and_payment_settings"
+            override val purpose = preferenceScreenCreator.purpose
+        }
+
+        assertThat(preferenceScreenCreator.getLaunchIntent(appContext, preference)
+            .getStringExtra(EXTRA_FRAGMENT_ARG_KEY)).isEqualTo(preference.key)
     }
 }

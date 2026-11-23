@@ -15,37 +15,54 @@
  */
 package com.android.settings.connecteddevice
 
-import android.content.Intent
-import android.provider.Settings.Global
-import androidx.preference.PreferenceFragmentCompat
-import androidx.test.core.app.ActivityScenario
-import com.android.settings.Settings.BluetoothDashboardActivity
-import com.android.settings.flags.Flags
-import com.android.settings.testutils2.SettingsCatalystTestCase
+import android.content.Context
+import androidx.test.core.app.ApplicationProvider
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.android.settings.Settings.ConnectedDeviceDashboardActivity
+import com.android.settings.SettingsActivity.EXTRA_FRAGMENT_ARG_KEY
+import com.android.settingslib.metadata.PreferenceMetadata
 import com.google.common.truth.Truth.assertThat
 import org.junit.Test
+import org.junit.runner.RunWith
 
-class BluetoothDashboardScreenTest : SettingsCatalystTestCase() {
-    override val preferenceScreenCreator = BluetoothDashboardScreen()
-
-    override val flagName: String
-        get() = Flags.FLAG_CATALYST_BLUETOOTH_SWITCHBAR_SCREEN
+@RunWith(AndroidJUnit4::class)
+class BluetoothDashboardScreenTest {
+    private val context: Context = ApplicationProvider.getApplicationContext()
+    private val screen = BluetoothDashboardScreen()
 
     @Test
-    override fun migration() {}
+    fun getLaunchIntent_opensConnectedDevicesAndHighlightsBluetooth() {
+        val intent = screen.getLaunchIntent(context, null)
 
-    override fun launchFragment(
-        fragmentClass: Class<PreferenceFragmentCompat>,
-        action: (PreferenceFragmentCompat) -> Unit,
-    ) {
-        Global.putInt(appContext.contentResolver, Global.DEVICE_PROVISIONED, 1)
-        val intent = Intent(appContext, BluetoothDashboardActivity::class.java)
-        ActivityScenario.launch<BluetoothDashboardActivity>(intent).use {
-            it.onActivity { activity ->
-                val fragment = activity.supportFragmentManager.fragments[0]
-                assertThat(fragment.javaClass).isEqualTo(fragmentClass)
-                action(fragment as PreferenceFragmentCompat)
-            }
+        assertThat(intent.component?.className)
+            .isEqualTo(ConnectedDeviceDashboardActivity::class.java.name)
+        assertThat(intent.getStringExtra(EXTRA_FRAGMENT_ARG_KEY)).isEqualTo("bluetooth_category")
+    }
+
+    @Test
+    fun getLaunchIntent_screenMetadataHighlightsBluetoothCategory() {
+        assertThat(screen.getLaunchIntent(context, screen).getStringExtra(EXTRA_FRAGMENT_ARG_KEY))
+            .isEqualTo("bluetooth_category")
+    }
+
+    @Test
+    fun fragmentClass_usesMainPage() {
+        assertThat(screen.fragmentClass()).isEqualTo(ConnectedDeviceDashboardFragment::class.java)
+    }
+
+    @Test
+    fun oldScreen_isNotIndexed() {
+        assertThat(screen.indexable).isFalse()
+    }
+
+    @Test
+    fun getLaunchIntent_preservesRequestedPreferenceHighlight() {
+        val preference = object : PreferenceMetadata {
+            override val key = "bluetooth_screen_bt_pair_rename_devices"
+            override val purpose = screen.purpose
         }
+
+        assertThat(screen.getLaunchIntent(context, preference)
+            .getStringExtra(EXTRA_FRAGMENT_ARG_KEY)).isEqualTo(preference.key)
     }
 }
