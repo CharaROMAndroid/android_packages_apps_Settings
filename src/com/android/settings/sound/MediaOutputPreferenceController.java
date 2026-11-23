@@ -199,7 +199,7 @@ public class MediaOutputPreferenceController extends AudioSwitchPreferenceContro
         }
 
         if (mMediaController == null) {
-            mPreference.setTitle(mContext.getString(R.string.media_output_title_without_playing));
+            mPreference.setTitle(mContext.getString(R.string.chararom_play_media_on));
         } else {
             mPreference.setTitle(mContext.getString(R.string.media_output_label_title,
                     com.android.settings.Utils.getApplicationLabel(mContext,

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Sound settings output switcher, including when no media is playing. -->
+    <string name="chararom_play_media_on">Play media on</string>
+</resources>
