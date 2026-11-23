@@ -217,7 +217,7 @@ open class NetworkCellularGroupProvider : SettingsPageProvider, SearchablePage {
 
 @Composable
 fun MobileDataSectionImpl(mobileDataSelectedId: Int, nonDds: Int) {
-    Category(title = stringResource(id = R.string.mobile_data_settings_title)) {
+    Category {
         MobileDataSwitchPreference(subId = mobileDataSelectedId)
 
         AutomaticDataSwitchingPreference(nonDds)

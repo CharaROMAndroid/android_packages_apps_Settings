@@ -42,6 +42,8 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.MenuItem;
 
+import androidx.preference.Preference;
+
 import androidx.fragment.app.FragmentActivity;
 import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentTransaction;
@@ -370,10 +372,10 @@ public class WifiP2pSettingsTest {
 
     @Test
     public void whenGetSearchRequest_shouldStartToDiscoverPeer() {
-        final MenuItem menuItem = mock(MenuItem.class);
-        doReturn(mFragment.MENU_ID_SEARCH).when(menuItem).getItemId();
+        final Preference search = new Preference(mContext);
+        search.setKey("p2p_search");
 
-        mFragment.onOptionsItemSelected(menuItem);
+        mFragment.onPreferenceTreeClick(search);
 
         verify(mWifiP2pManager, times(1)).discoverPeers(any(), any());
     }
