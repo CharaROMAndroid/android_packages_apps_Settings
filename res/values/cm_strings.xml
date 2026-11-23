@@ -35,7 +35,7 @@
     <!-- Black theme for dark mode -->
     <string name="berry_black_theme_title">Pure black</string>
     <string name="berry_black_theme_purpose" translatable="false">Whether the pure dark theme is enabled</string>
-    <string name="berry_black_theme_summary">Pure black background for dark theme. AMOLED Mode, in a sense.</string>
+    <string name="berry_black_theme_summary">Use pure black instead of dark gray. Saves more battery on OLED screens.</string>
 
     <!-- Device Info screen. LineageOS legal. -->
     <string name="lineagelicense_title">CharaROM legal</string>
