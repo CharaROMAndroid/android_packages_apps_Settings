@@ -145,6 +145,48 @@ public class BillingCycleSettingsTest {
     }
 
     @Test
+    public void updatePrefs_disabledThresholds_hideValueRows() {
+        final BillingCycleSettings fragment = spy(new BillingCycleSettings());
+        when(fragment.getContext()).thenReturn(mContext);
+        fragment.setUpForTest(mNetworkPolicyEditor, mBillingCycle,
+                mDataLimit, mDataWarning, mEnableDataLimit, mEnableDataWarning);
+        when(mNetworkPolicyEditor.getPolicyWarningBytes(any()))
+                .thenReturn(android.net.NetworkPolicy.WARNING_DISABLED);
+        when(mNetworkPolicyEditor.getPolicyLimitBytes(any()))
+                .thenReturn(android.net.NetworkPolicy.LIMIT_DISABLED);
+
+        fragment.updatePrefs();
+
+        verify(mDataWarning).setVisible(false);
+        verify(mDataLimit).setVisible(false);
+        verify(mEnableDataWarning).setChecked(false);
+        verify(mEnableDataLimit).setChecked(false);
+    }
+
+    @Test
+    public void updatePrefs_enabledThresholds_showValueRowsAndOrdinalCycle() {
+        final BillingCycleSettings fragment = spy(new BillingCycleSettings());
+        when(fragment.getContext()).thenReturn(mContext);
+        fragment.setUpForTest(mNetworkPolicyEditor, mBillingCycle,
+                mDataLimit, mDataWarning, mEnableDataLimit, mEnableDataWarning);
+        when(mNetworkPolicyEditor.getPolicyCycleDay(any())).thenReturn(30);
+        when(mNetworkPolicyEditor.getPolicyWarningBytes(any())).thenReturn(1000L);
+        when(mNetworkPolicyEditor.getPolicyLimitBytes(any())).thenReturn(2000L);
+
+        fragment.updatePrefs();
+
+        final android.icu.text.RuleBasedNumberFormat ordinalFormat =
+                new android.icu.text.RuleBasedNumberFormat(
+                        mContext.getResources().getConfiguration().getLocales().get(0),
+                        android.icu.text.RuleBasedNumberFormat.ORDINAL);
+        verify(mBillingCycle).setSummary(mContext.getString(
+                com.android.settings.R.string.data_usage_cycle_reset_day,
+                ordinalFormat.format(30)));
+        verify(mDataWarning).setVisible(true);
+        verify(mDataLimit).setVisible(true);
+    }
+
+    @Test
     @Config(shadows = ShadowFragment.class)
     @Ignore
     public void onCreate_emptyArguments_shouldSetDefaultNetworkTemplate() {

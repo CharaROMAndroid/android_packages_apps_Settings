@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- %1$s is the locale-formatted ordinal day of the month, e.g. 30th. -->
+    <string name="data_usage_cycle_reset_day">Resets on the %1$s of each month</string>
+</resources>
