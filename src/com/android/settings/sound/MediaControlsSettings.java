@@ -25,13 +25,13 @@ import androidx.annotation.Nullable;
 import com.android.settings.R;
 import com.android.settings.dashboard.DashboardFragment;
 import com.android.settings.search.BaseSearchIndexProvider;
-import com.android.settingslib.search.SearchIndexable;
 
 /**
  * Media control settings located in the sound menu
  */
+// The public media-controls intent still opens this compatibility page.
+// Search indexes its switches on SoundSettings instead.
 // LINT.IfChange
-@SearchIndexable
 public class MediaControlsSettings extends DashboardFragment {
 
     private static final String TAG = "MediaControlsSettings";

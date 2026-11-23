@@ -34,7 +34,7 @@ class MediaControlsSwitchPreference(private val mediaControlsStore: KeyValueStor
         KEY,
         purpose = R.string.qs_media_resumption_purpose,
         R.string.media_controls_resume_title,
-        R.string.media_controls_resume_description,
+        R.string.chararom_media_pin_summary,
     ),
     PreferenceActionMetricsProvider {
     override val sensitivityLevel

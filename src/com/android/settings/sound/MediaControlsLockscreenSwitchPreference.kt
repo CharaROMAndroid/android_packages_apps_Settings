@@ -35,7 +35,7 @@ class MediaControlsLockscreenSwitchPreference :
         KEY,
         R.string.media_controls_lock_screen_purpose,
         R.string.media_controls_lockscreen_title,
-        R.string.media_controls_lockscreen_description,
+        R.string.chararom_media_lockscreen_summary,
     ),
     PreferenceActionMetricsProvider {
 
