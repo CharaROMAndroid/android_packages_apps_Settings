@@ -156,6 +156,52 @@ public class PreventRingingParentPreferenceControllerTest {
     }
 
     @Test
+    public void handlePreferenceTreeClick_otherKey_doesNotHandle() {
+        mPreference.setKey("another_key");
+
+        assertThat(mController.handlePreferenceTreeClick(mPreference)).isFalse();
+    }
+
+    @Test
+    public void handlePreferenceTreeClick_keyChordDisabled_doesNotHandle() {
+        mPreference.setKey("test_key");
+        when(mResources.getInteger(
+                com.android.internal.R.integer.config_keyChordPowerVolumeUp)).thenReturn(2);
+
+        assertThat(mController.handlePreferenceTreeClick(mPreference)).isFalse();
+    }
+
+    @Test
+    public void setChecked_disablesShortcut() {
+        Settings.Secure.putInt(mContext.getContentResolver(), VOLUME_HUSH_GESTURE,
+                VOLUME_HUSH_MUTE);
+
+        assertThat(mController.setChecked(false)).isTrue();
+        assertThat(Settings.Secure.getInt(mContext.getContentResolver(), VOLUME_HUSH_GESTURE, -1))
+                .isEqualTo(VOLUME_HUSH_OFF);
+    }
+
+    @Test
+    public void setChecked_enablingOffUsesExistingVibrateDefault() {
+        Settings.Secure.putInt(mContext.getContentResolver(), VOLUME_HUSH_GESTURE,
+                VOLUME_HUSH_OFF);
+
+        assertThat(mController.setChecked(true)).isTrue();
+        assertThat(Settings.Secure.getInt(mContext.getContentResolver(), VOLUME_HUSH_GESTURE, -1))
+                .isEqualTo(VOLUME_HUSH_VIBRATE);
+    }
+
+    @Test
+    public void setChecked_alreadyEnabledPreservesMute() {
+        Settings.Secure.putInt(mContext.getContentResolver(), VOLUME_HUSH_GESTURE,
+                VOLUME_HUSH_MUTE);
+
+        assertThat(mController.setChecked(true)).isTrue();
+        assertThat(Settings.Secure.getInt(mContext.getContentResolver(), VOLUME_HUSH_GESTURE, -1))
+                .isEqualTo(VOLUME_HUSH_MUTE);
+    }
+
+    @Test
     public void isChecked_vibrate_shouldReturnTrue() {
         Settings.Secure.putInt(mContext.getContentResolver(), VOLUME_HUSH_GESTURE,
                 VOLUME_HUSH_VIBRATE);
