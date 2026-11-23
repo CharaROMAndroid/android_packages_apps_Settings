@@ -25,20 +25,23 @@ import android.os.LocaleList;
 import android.text.TextUtils;
 import android.util.Log;
 
+import androidx.preference.ListPreference;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceScreen;
 
 import com.android.internal.app.LocaleHelper;
 import com.android.internal.app.LocalePicker;
 import com.android.internal.app.LocaleStore;
+import com.android.settings.R;
 import com.android.settings.core.BasePreferenceController;
-import com.android.settings.core.SubSettingLauncher;
 import com.android.settings.dashboard.DashboardFragment;
 import com.android.settings.overlay.FeatureFactory;
 import com.android.settingslib.core.instrumentation.MetricsFeatureProvider;
 import com.android.settingslib.widget.SelectorWithWidgetPreference;
 
+import java.util.LinkedHashMap;
 import java.util.Locale;
+import java.util.Map;
 
 /** Uses to control the preference UI of numbering system page. */
 public class NumberingSystemItemController extends BasePreferenceController {
@@ -109,7 +112,8 @@ public class NumberingSystemItemController extends BasePreferenceController {
     @Override
     public boolean handlePreferenceTreeClick(Preference preference) {
         if (mOption.equals(ARG_VALUE_LANGUAGE_SELECT)) {
-            handleLanguageSelect(preference);
+            // ListPreference owns its dialog; do not navigate to the old radio page.
+            return false;
         } else if (mOption.equals(ARG_VALUE_NUMBERING_SYSTEM_SELECT)) {
             handleNumberSystemSelect(preference);
         }
@@ -125,12 +129,57 @@ public class NumberingSystemItemController extends BasePreferenceController {
             if (!localeInfo.hasNumberingSystems()) {
                 continue;
             }
-            Preference pref = new Preference(mContext);
+            ListPreference pref = new ListPreference(mContext);
+            pref.setPersistent(false);
             pref.setTitle(LocaleHelper.getDisplayName(locale.stripExtensions(), locale, true));
             pref.setKey(locale.toLanguageTag());
-            pref.setSummary(getNumberingSystem(locale));
+            pref.setDialogTitle(pref.getTitle());
+            configureNumberingDialog(pref, locale);
             screen.addPreference(pref);
         }
+    }
+
+    private void configureNumberingDialog(ListPreference preference, Locale targetLocale) {
+        Map<String, String> options = new LinkedHashMap<>();
+        Locale defaultLocale = new Locale.Builder().setLocale(targetLocale)
+                .setUnicodeLocaleKeyword(ExtensionTypes.NUMBERING_SYSTEM, null).build();
+        options.put(RegionalPreferencesDataUtils.DEFAULT_VALUE,
+                getNumberingSystemPreferenceLabel(mContext, defaultLocale));
+        // Keep the same per-language choices as the existing radio page, not all ICU systems.
+        for (String tag : LocalePicker.getSupportedLocales(mContext)) {
+            Locale supportedLocale = Locale.forLanguageTag(tag);
+            if (!isSameBaseLocale(targetLocale, supportedLocale)) {
+                continue;
+            }
+            String key = supportedLocale.getUnicodeLocaleType(ExtensionTypes.NUMBERING_SYSTEM);
+            if (key != null) {
+                options.put(key, getNumberingSystem(supportedLocale));
+            }
+        }
+        preference.setEntries(options.values().toArray(new CharSequence[0]));
+        preference.setEntryValues(options.keySet().toArray(new CharSequence[0]));
+        String selected = targetLocale.getUnicodeLocaleType(ExtensionTypes.NUMBERING_SYSTEM);
+        if (selected == null) {
+            selected = RegionalPreferencesDataUtils.DEFAULT_VALUE;
+        }
+        preference.setValue(selected);
+        preference.setSummary(options.containsKey(selected)
+                ? options.get(selected) : getNumberingSystem(targetLocale));
+        preference.setOnPreferenceClickListener(pref -> {
+            mMetricsFeatureProvider.action(mContext,
+                    SettingsEnums.ACTION_CHOOSE_LANGUAGE_FOR_NUMBERS_PREFERENCES);
+            return false;
+        });
+        preference.setOnPreferenceChangeListener((pref, value) -> {
+            if (!(value instanceof String) || !options.containsKey((String) value)) {
+                return false;
+            }
+            saveNumberingSystemToLocale(targetLocale, (String) value);
+            mMetricsFeatureProvider.action(mContext,
+                    SettingsEnums.ACTION_SET_NUMBERS_PREFERENCES);
+            pref.setSummary(options.get((String) value));
+            return true;
+        });
     }
 
     private void initNumberingSystemOptionsUi(PreferenceScreen screen, Locale targetLocale) {
@@ -148,23 +197,6 @@ public class NumberingSystemItemController extends BasePreferenceController {
                 screen.addPreference(pref);
             }
         }
-    }
-
-    private void handleLanguageSelect(Preference preference) {
-        String selectedLanguage = preference.getKey();
-        mMetricsFeatureProvider.action(mContext,
-                SettingsEnums.ACTION_CHOOSE_LANGUAGE_FOR_NUMBERS_PREFERENCES);
-        final Bundle extra = new Bundle();
-        extra.putString(ARG_KEY_REGIONAL_PREFERENCE, ARG_VALUE_NUMBERING_SYSTEM_SELECT);
-        extra.putString(KEY_SELECTED_LANGUAGE, selectedLanguage);
-
-        String destinationFragment = NumberingSystemFormatSelectionFragment.class.getName();
-        new SubSettingLauncher(preference.getContext())
-                .setDestination(destinationFragment)
-                .setSourceMetricsCategory(
-                    SettingsEnums.NUMBERING_SYSTEM_LANGUAGE_SELECTION_PREFERENCE)
-                .setArguments(extra)
-                .launch();
     }
 
     private void handleNumberSystemSelect(Preference preference) {
@@ -214,6 +246,15 @@ public class NumberingSystemItemController extends BasePreferenceController {
         }
         LocalePicker.updateLocales(new LocaleList(locales));
         return updatedLocale;
+    }
+
+    static String getNumberingSystemPreferenceLabel(Context context, Locale locale) {
+        if (locale.getUnicodeLocaleType(ExtensionTypes.NUMBERING_SYSTEM) == null) {
+            return context.getString(R.string.regional_preference_default_with_value,
+                    context.getString(R.string.default_string_of_regional_preference),
+                    getNumberingSystem(locale));
+        }
+        return getNumberingSystem(locale);
     }
 
     private static String getNumberingSystem(Locale locale) {

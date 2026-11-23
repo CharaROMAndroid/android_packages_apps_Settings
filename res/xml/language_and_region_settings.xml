@@ -81,38 +81,26 @@
         settings:fragment="com.android.settings.regionalpreferences.RegionPickerFragment">
     </Preference>
 
-    <Preference
+    <ListPreference
         android:key="temperature_preference"
         android:title="@string/temperature_preferences_title"
-        android:summary="@string/default_string_of_regional_preference"
-        settings:controller="com.android.settings.regionalpreferences.TemperatureUnitPreferenceController"
-        settings:fragment="com.android.settings.regionalpreferences.TemperatureUnitFragment">
-      <extra
-          android:name="arg_key_regional_preference"
-          android:value="mu"/>
-    </Preference>
+        android:dialogTitle="@string/temperature_preferences_title"
+        android:persistent="false"
+        settings:controller="com.android.settings.regionalpreferences.TemperatureUnitPreferenceController" />
 
-    <Preference
+    <ListPreference
         android:key="key_measurement_system"
         android:title="@string/measurement_system_preferences_title"
-        android:summary="@string/default_string_of_regional_preference"
-        settings:controller="com.android.settings.regionalpreferences.MeasurementSystemController"
-        settings:fragment="com.android.settings.regionalpreferences.MeasurementSystemItemFragment">
-      <extra
-          android:name="arg_key_regional_preference"
-          android:value="ms"/>
-    </Preference>
+        android:dialogTitle="@string/measurement_system_preferences_title"
+        android:persistent="false"
+        settings:controller="com.android.settings.regionalpreferences.MeasurementSystemController" />
 
-    <Preference
+    <ListPreference
         android:key="first_day_of_week_preference"
         android:title="@string/first_day_of_week_preferences_title"
-        android:summary="@string/default_string_of_regional_preference"
-        settings:controller="com.android.settings.regionalpreferences.FirstDayOfWeekPreferenceController"
-        settings:fragment="com.android.settings.regionalpreferences.FirstDayOfWeekItemFragment">
-      <extra
-          android:name="arg_key_regional_preference"
-          android:value="fw"/>
-    </Preference>
+        android:dialogTitle="@string/first_day_of_week_preferences_title"
+        android:persistent="false"
+        settings:controller="com.android.settings.regionalpreferences.FirstDayOfWeekPreferenceController" />
 
     <Preference
         android:key="numbering_system_preference"
