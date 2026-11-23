@@ -47,9 +47,6 @@ import android.text.TextUtils;
 import android.util.ArrayMap;
 import android.util.ArraySet;
 import android.util.Log;
-import android.view.Menu;
-import android.view.MenuInflater;
-import android.view.MenuItem;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -68,7 +65,6 @@ import com.android.settings.dashboard.RestrictedDashboardFragment;
 import com.android.settings.overlay.FeatureFactory;
 import com.android.settings.widget.GearPreference;
 import com.android.settings.widget.GearPreference.OnGearClickListener;
-import com.android.settingslib.RestrictedLockUtilsInternal;
 
 import com.google.android.collect.Lists;
 
@@ -142,7 +138,7 @@ public class VpnSettings extends RestrictedDashboardFragment implements
         mIsAdvancedVpnSupported = mFeatureProvider.isAdvancedVpnSupported(getContext());
 
         mUnavailable = isUiRestricted();
-        setHasOptionsMenu(!mUnavailable);
+        setHasOptionsMenu(false);
 
         mPreferenceScreen = getPreferenceScreen();
         final Preference addVpn = findPreference("vpn_add");
@@ -152,50 +148,6 @@ public class VpnSettings extends RestrictedDashboardFragment implements
             }
             return true;
         });
-    }
-
-    @Override
-    public void onCreateOptionsMenu(Menu menu, MenuInflater inflater) {
-        super.onCreateOptionsMenu(menu, inflater);
-
-        if (!getContext().getResources().getBoolean(R.bool.config_show_vpn_options)) {
-            return;
-        }
-
-        // Although FEATURE_IPSEC_TUNNELS should always be present in android S and beyond,
-        // keep this check here just to be safe.
-        if (!getContext().getPackageManager().hasSystemFeature(
-                PackageManager.FEATURE_IPSEC_TUNNELS)) {
-            Log.wtf(LOG_TAG, "FEATURE_IPSEC_TUNNELS missing from system, cannot create new VPNs");
-            return;
-        } else {
-            // By default, we should inflate this menu.
-            inflater.inflate(R.menu.vpn, menu);
-        }
-    }
-
-    @Override
-    public void onPrepareOptionsMenu(Menu menu) {
-        super.onPrepareOptionsMenu(menu);
-
-        // Disable all actions if VPN configuration has been disallowed
-        for (int i = 0; i < menu.size(); i++) {
-            if (isUiRestrictedByOnlyAdmin()) {
-                RestrictedLockUtilsInternal.setMenuItemAsDisabledByAdmin(getPrefContext(),
-                        menu.getItem(i), getRestrictionEnforcedAdmin());
-            } else {
-                menu.getItem(i).setEnabled(!mUnavailable);
-            }
-        }
-    }
-
-    @Override
-    public boolean onOptionsItemSelected(MenuItem item) {
-        if (item.getItemId() == R.id.vpn_create) {
-            createVpn();
-            return true;
-        }
-        return super.onOptionsItemSelected(item);
     }
 
     private void createVpn() {
@@ -216,7 +168,7 @@ public class VpnSettings extends RestrictedDashboardFragment implements
             emptyState.setVisible(empty);
         }
         if (addVpn != null) {
-            addVpn.setVisible(empty && getContext().getResources().getBoolean(
+            addVpn.setVisible(getContext().getResources().getBoolean(
                     R.bool.config_show_vpn_options)
                     && getContext().getPackageManager().hasSystemFeature(
                             PackageManager.FEATURE_IPSEC_TUNNELS));
