@@ -248,7 +248,12 @@ public class RegionAndNumberingSystemPickerFragment extends DashboardFragment im
                             value.getFullNameInUiLanguage(), locale);
                     final String nativeNameToCheck = LocaleHelper.normalizeForSearch(
                             value.getFullNameNative(), locale);
-                    if ((wordMatches(nativeNameToCheck, prefixString)
+                    final boolean countryMatches = !mIsNumberingMode
+                            && (RegionPickerDisplayUtils.matches(
+                                    value.getFullCountryNameNative(), prefix.toString())
+                            || RegionPickerDisplayUtils.matches(
+                                    value.getLocale().getDisplayCountry(locale), prefix.toString()));
+                    if ((countryMatches || wordMatches(nativeNameToCheck, prefixString)
                             || wordMatches(nameToCheck, prefixString)) && !newValues.contains(
                             value)) {
                         newValues.add(value);
