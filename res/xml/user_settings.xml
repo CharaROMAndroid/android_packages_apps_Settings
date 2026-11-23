@@ -115,7 +115,7 @@
             android:summary="@string/user_switch_on_lockscreen_summary"
             android:singleLineTitle="false"
             android:order="105"
-                settings:controller="com.android.settings.users.SwitchUserWhenLockedPreferenceController"/>
+            settings:controller="com.android.settings.users.SwitchUserWhenLockedPreferenceController"/>
 
         <com.android.settingslib.RestrictedSwitchPreference
             android:key="user_settings_add_users_when_locked"
