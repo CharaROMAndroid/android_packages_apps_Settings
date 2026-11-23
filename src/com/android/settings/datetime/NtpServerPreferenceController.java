@@ -36,8 +36,6 @@ import com.android.settings.core.BasePreferenceController;
 public class NtpServerPreferenceController extends BasePreferenceController
         implements Preference.OnPreferenceChangeListener, LifecycleObserver {
 
-    private static final String DEFAULT_NTP_SERVER = "pool.ntp.org";
-
     private EditTextPreference mPreference;
     private ContentObserver mAutoTimeObserver;
 
@@ -108,7 +106,10 @@ public class NtpServerPreferenceController extends BasePreferenceController
         String server = Settings.Global.getString(mContext.getContentResolver(),
                 Settings.Global.NTP_SERVER);
         if (TextUtils.isEmpty(server)) {
-            return DEFAULT_NTP_SERVER;
+            // Keep the displayed default aligned with the time service, including
+            // device/product overlays and configurations with multiple servers.
+            return TextUtils.join("|", mContext.getResources().getStringArray(
+                    com.android.internal.R.array.config_ntpServers));
         }
         return server;
     }
