@@ -100,7 +100,7 @@ public class VibrationPreferenceControllerTest {
         controller.updateState(mPreference);
 
         assertThat(mPreference.getSummary().toString()).isEqualTo(
-                mContext.getString(R.string.accessibility_vibration_settings_state_on));
+                mContext.getString(R.string.accessibility_feature_state_on));
     }
 
     @Test
@@ -110,7 +110,7 @@ public class VibrationPreferenceControllerTest {
         controller.updateState(mPreference);
 
         assertThat(mPreference.getSummary().toString()).isEqualTo(
-                mContext.getString(R.string.accessibility_vibration_settings_state_on));
+                mContext.getString(R.string.accessibility_feature_state_on));
     }
 
     @Test
@@ -120,7 +120,7 @@ public class VibrationPreferenceControllerTest {
         controller.updateState(mPreference);
 
         assertThat(mPreference.getSummary().toString()).isEqualTo(
-                mContext.getString(R.string.accessibility_vibration_settings_state_off));
+                mContext.getString(R.string.accessibility_feature_state_off));
     }
 
     @Test

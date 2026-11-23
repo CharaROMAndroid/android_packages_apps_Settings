@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chararom_sounds_vibrations_title">Sounds &amp; vibrations</string>
+    <string name="chararom_system_sounds_summary">Dial pad, screen lock, charging and touch sounds</string>
+</resources>

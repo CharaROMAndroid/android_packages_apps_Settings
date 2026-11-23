@@ -52,8 +52,8 @@ public class VibrationPreferenceController extends BasePreferenceController {
                 Settings.System.VIBRATE_ON, ON) == ON;
         return mContext.getText(
                 isVibrateOn
-                        ? R.string.accessibility_vibration_settings_state_on
-                        : R.string.accessibility_vibration_settings_state_off);
+                        ? R.string.accessibility_feature_state_on
+                        : R.string.accessibility_feature_state_off);
     }
 
     @VisibleForTesting
