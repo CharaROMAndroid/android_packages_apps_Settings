@@ -72,7 +72,6 @@ open class LegalSettingsScreen : PreferenceScreenMixin {
                 R.string.terms_title,
                 "android.settings.TERMS",
             )
-            +ModuleLicensesScreen.KEY // Use screen key in case it is overlaid.
             +LegalPreference(
                 "webview_license",
                 R.string.webview_license_purpose,

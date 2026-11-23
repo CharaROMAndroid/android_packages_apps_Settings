@@ -93,5 +93,4 @@ open class ModuleLicensesScreen :
         const val KEY = "module_license"
     }
 }
-// LINT.ThenChange(ModuleLicensesListPreferenceController.java,
-//                 ModuleLicensesDashboard.java)
+// LINT.ThenChange(ModuleLicensesDashboard.java)
