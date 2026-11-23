@@ -135,7 +135,11 @@ public class GraphicsDriverEnableAngleAsSystemDriverController
     public boolean isAvailable() {
         final boolean isVendorAPILevelQualify =
                 (mSystemProperties.getInt(PROPERTY_VENDOR_API_LEVEL, 0) < 202604);
-        return isVendorAPILevelQualify;
+        // Apply the same support/rollout gate previously used to grey out the row.
+        // Keep an already active ANGLE driver reachable so it can still be turned off.
+        final boolean isAngle = TextUtils.equals(ANGLE_DRIVER_SUFFIX,
+                mSystemProperties.get(PROPERTY_PERSISTENT_GRAPHICS_EGL, ""));
+        return isVendorAPILevelQualify && (isAngleDeveloperOptionEnabled() || isAngle);
     }
 
     @Override
