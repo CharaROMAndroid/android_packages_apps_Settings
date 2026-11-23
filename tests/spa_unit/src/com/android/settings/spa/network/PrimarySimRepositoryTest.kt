@@ -82,12 +82,12 @@ class PrimarySimRepositoryTest {
             ListPreferenceOption(
                 id = SUB_INFO_1.subscriptionId,
                 text = "${SUB_INFO_1.displayName}",
-                summary = NUMBER_1
+                summary = CARRIER_1
             ),
             ListPreferenceOption(
                 id = SUB_INFO_2.subscriptionId,
                 text = "${SUB_INFO_2.displayName}",
-                summary = NUMBER_2
+                summary = CARRIER_2
             ),
             ListPreferenceOption(
                 id = SubscriptionManager.INVALID_SUBSCRIPTION_ID,
@@ -121,12 +121,12 @@ class PrimarySimRepositoryTest {
             ListPreferenceOption(
                 id = SUB_INFO_1.subscriptionId,
                 text = "${SUB_INFO_1.displayName}",
-                summary = NUMBER_1
+                summary = CARRIER_1
             ),
             ListPreferenceOption(
                 id = SUB_INFO_2.subscriptionId,
                 text = "${SUB_INFO_2.displayName}",
-                summary = NUMBER_2
+                summary = CARRIER_2
             ),
             ListPreferenceOption(
                 id = SubscriptionManager.INVALID_SUBSCRIPTION_ID,
@@ -158,12 +158,12 @@ class PrimarySimRepositoryTest {
             ListPreferenceOption(
                 id = SUB_INFO_1.subscriptionId,
                 text = "${SUB_INFO_1.displayName}",
-                summary = NUMBER_1
+                summary = CARRIER_1
             ),
             ListPreferenceOption(
                 id = SUB_INFO_2.subscriptionId,
                 text = "${SUB_INFO_2.displayName}",
-                summary = NUMBER_2
+                summary = CARRIER_2
             ),
         )
 
@@ -183,12 +183,12 @@ class PrimarySimRepositoryTest {
             ListPreferenceOption(
                 id = SUB_INFO_1.subscriptionId,
                 text = "${SUB_INFO_1.displayName}",
-                summary = NUMBER_1
+                summary = CARRIER_1
             ),
             ListPreferenceOption(
                 id = SUB_INFO_2.subscriptionId,
                 text = "${SUB_INFO_2.displayName}",
-                summary = NUMBER_2
+                summary = CARRIER_2
             ),
         )
 
@@ -221,17 +221,21 @@ class PrimarySimRepositoryTest {
         const val DISPLAY_NAME_3 = "Opportunistic"
         const val NUMBER_1 = "000000001"
         const val NUMBER_2 = "000000002"
+        const val CARRIER_1 = "Carrier 1"
+        const val CARRIER_2 = "Carrier 2"
         const val MCC = "310"
 
         val SUB_INFO_1: SubscriptionInfo = SubscriptionInfo.Builder().apply {
             setId(SUB_ID_1)
             setDisplayName(DISPLAY_NAME_1)
+            setCarrierName(CARRIER_1)
             setMcc(MCC)
         }.build()
 
         val SUB_INFO_2: SubscriptionInfo = SubscriptionInfo.Builder().apply {
             setId(SUB_ID_2)
             setDisplayName(DISPLAY_NAME_2)
+            setCarrierName(CARRIER_2)
             setMcc(MCC)
         }.build()
 

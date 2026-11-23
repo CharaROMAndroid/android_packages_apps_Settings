@@ -234,20 +234,15 @@ public class SimListDialogFragment extends SimDialogFragment {
                 summary.setVisibility(View.GONE);
             } else {
                 title.setText(SubscriptionUtil.getUniqueSubscriptionDisplayName(sub, mContext));
-                String phoneNumber = isMdnProvisioned(sub.getNumber()) ? sub.getNumber() : "";
-                if (!TextUtils.isEmpty(phoneNumber)) {
+                CharSequence carrierName = sub.getCarrierName();
+                if (!TextUtils.isEmpty(carrierName)) {
                     summary.setVisibility(View.VISIBLE);
-                    summary.setText(phoneNumber);
+                    summary.setText(carrierName);
                 } else {
                     summary.setVisibility(View.GONE);
                 }
             }
             return convertView;
-        }
-
-        // An MDN is considered not provisioned if it's empty or all 0's
-        private boolean isMdnProvisioned(String mdn) {
-            return !(TextUtils.isEmpty(mdn) || mdn.matches("[\\D0]+"));
         }
     }
 }
