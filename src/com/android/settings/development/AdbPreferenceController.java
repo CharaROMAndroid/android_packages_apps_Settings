@@ -17,7 +17,16 @@
 package com.android.settings.development;
 
 
+import static com.android.settingslib.RestrictedLockUtilsInternal
+        .checkIfUsbDataSignalingIsDisabled;
+
 import android.content.Context;
+import android.os.UserHandle;
+
+import androidx.preference.PreferenceScreen;
+
+import com.android.settingslib.PrimarySwitchPreference;
+import com.android.settingslib.development.DevelopmentSettingsEnabler;
 
 import androidx.annotation.Nullable;
 import androidx.preference.Preference;
@@ -27,6 +36,8 @@ import com.android.settingslib.development.AbstractEnableAdbPreferenceController
 
 public class AdbPreferenceController extends AbstractEnableAdbPreferenceController implements
         PreferenceControllerMixin {
+
+    @Nullable private PrimarySwitchPreference mDebuggingPreference;
 
     @Nullable private final DevelopmentSettingsDashboardFragment mFragment;
 
@@ -38,6 +49,7 @@ public class AdbPreferenceController extends AbstractEnableAdbPreferenceControll
 
     public void onAdbDialogConfirmed() {
         writeAdbSetting(true);
+        updateState(mPreference);
     }
 
     public void onAdbDialogDismissed() {
@@ -61,9 +73,61 @@ public class AdbPreferenceController extends AbstractEnableAdbPreferenceControll
     }
 
     @Override
+    public void displayPreference(PreferenceScreen screen) {
+        super.displayPreference(screen);
+        mDebuggingPreference = screen.findPreference("development_debugging");
+        if (mDebuggingPreference != null) {
+            mDebuggingPreference.setVisible(isAvailable());
+            mDebuggingPreference.setOnPreferenceChangeListener((preference, value) -> {
+                // Reuse the USB preference's confirmation and monkey checks. The row's
+                // primary target remains free to navigate, rather than toggling ADB.
+                if (mPreference.isEnabled() && !mPreference.isDisabledByAdmin()
+                        && DevelopmentSettingsEnabler.isDevelopmentSettingsEnabled(mContext)) {
+                    super.handlePreferenceTreeClick(mPreference);
+                }
+                updateState(mPreference);
+                return false; // Never optimistically enable ADB before confirmation.
+            });
+        }
+    }
+
+    @Override
+    public void updateState(Preference preference) {
+        super.updateState(preference);
+        updateDebuggingPreference();
+    }
+
+    private void updateDebuggingPreference() {
+        if (mDebuggingPreference == null || !isAvailable()) {
+            return;
+        }
+        mDebuggingPreference.setChecked(haveDebugSettings());
+        mDebuggingPreference.setEnabled(
+                DevelopmentSettingsEnabler.isDevelopmentSettingsEnabled(mContext));
+        mDebuggingPreference.setDisabledByAdmin(
+                checkIfUsbDataSignalingIsDisabled(mContext, UserHandle.myUserId()));
+        mDebuggingPreference.setSwitchEnabled(mPreference.isEnabled()
+                && !mPreference.isDisabledByAdmin()
+                && DevelopmentSettingsEnabler.isDevelopmentSettingsEnabled(mContext));
+    }
+
+    @Override
+    public void enablePreference(boolean enabled) {
+        super.enablePreference(enabled);
+        updateDebuggingPreference();
+    }
+
+    @Override
+    protected void onDeveloperOptionsSwitchEnabled() {
+        super.onDeveloperOptionsSwitchEnabled();
+        updateDebuggingPreference();
+    }
+
+    @Override
     protected void onDeveloperOptionsSwitchDisabled() {
         super.onDeveloperOptionsSwitchDisabled();
         writeAdbSetting(false);
         mPreference.setChecked(false);
+        updateDebuggingPreference();
     }
 }
