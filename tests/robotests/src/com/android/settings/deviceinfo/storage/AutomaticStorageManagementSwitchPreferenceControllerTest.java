@@ -28,9 +28,13 @@ import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
+import android.Manifest;
 import android.app.admin.DevicePolicyManager;
 import android.content.ContentResolver;
 import android.content.Context;
+import android.content.pm.PackageManager;
+import android.content.pm.ResolveInfo;
+import android.content.pm.ServiceInfo;
 import android.content.res.Resources;
 import android.os.SystemProperties;
 import android.provider.Settings;
@@ -70,6 +74,9 @@ public class AutomaticStorageManagementSwitchPreferenceControllerTest {
     @Mock(answer = Answers.RETURNS_DEEP_STUBS)
     private FragmentManager mFragmentManager;
 
+    @Mock
+    private PackageManager mPackageManager;
+
     private Context mContext;
     private Resources mResources;
     private AutomaticStorageManagementSwitchPreferenceController mController;
@@ -84,6 +91,13 @@ public class AutomaticStorageManagementSwitchPreferenceControllerTest {
                 .getSystemService(Context.DEVICE_POLICY_SERVICE);
         mResources = spy(mContext.getResources());
         when(mContext.getResources()).thenReturn(mResources);
+
+        doReturn(mPackageManager).when(mContext).getPackageManager();
+        final ResolveInfo handler = new ResolveInfo();
+        handler.serviceInfo = new ServiceInfo();
+        handler.serviceInfo.permission = Manifest.permission.BIND_JOB_SERVICE;
+        when(mPackageManager.resolveService(any(android.content.Intent.class), eq(0)))
+                .thenReturn(handler);
 
         mController = new AutomaticStorageManagementSwitchPreferenceController(mContext, "testkey");
         mController.setFragmentManager(mFragmentManager);
@@ -106,6 +120,43 @@ public class AutomaticStorageManagementSwitchPreferenceControllerTest {
         assertThat(mController.isAvailable()).isTrue();
         assertThat(mController.getAvailabilityStatus()).isEqualTo(
                 BasePreferenceController.AVAILABLE);
+        final java.util.List<String> nonIndexableKeys = new java.util.ArrayList<>();
+        mController.updateNonIndexableKeys(nonIndexableKeys);
+        assertThat(nonIndexableKeys).doesNotContain("testkey");
+    }
+
+    @Test
+    public void getAvailabilityStatus_noAutomaticProvider_shouldUnsupportedOnDevice() {
+        when(mResources.getBoolean(R.bool.config_show_smart_storage_toggle)).thenReturn(true);
+        when(mPackageManager.resolveService(any(android.content.Intent.class), eq(0)))
+                .thenReturn(null);
+
+        assertThat(mController.getAvailabilityStatus()).isEqualTo(
+                BasePreferenceController.UNSUPPORTED_ON_DEVICE);
+        final java.util.List<String> nonIndexableKeys = new java.util.ArrayList<>();
+        mController.updateNonIndexableKeys(nonIndexableKeys);
+        assertThat(nonIndexableKeys).contains("testkey");
+    }
+
+    @Test
+    public void getAvailabilityStatus_emptyProviderConfig_shouldUnsupportedOnDevice() {
+        when(mResources.getBoolean(R.bool.config_show_smart_storage_toggle)).thenReturn(true);
+        when(mResources.getString(R.string.config_automatic_storage_manager_service)).thenReturn("");
+
+        assertThat(mController.getAvailabilityStatus()).isEqualTo(
+                BasePreferenceController.UNSUPPORTED_ON_DEVICE);
+    }
+
+    @Test
+    public void getAvailabilityStatus_notAJobService_shouldUnsupportedOnDevice() {
+        when(mResources.getBoolean(R.bool.config_show_smart_storage_toggle)).thenReturn(true);
+        final ResolveInfo handler = new ResolveInfo();
+        handler.serviceInfo = new ServiceInfo();
+        when(mPackageManager.resolveService(any(android.content.Intent.class), eq(0)))
+                .thenReturn(handler);
+
+        assertThat(mController.getAvailabilityStatus()).isEqualTo(
+                BasePreferenceController.UNSUPPORTED_ON_DEVICE);
     }
 
     @Test
