@@ -16,56 +16,43 @@
 
 package com.android.settings.regionalpreferences;
 
+import android.app.settings.SettingsEnums;
 import android.content.Context;
-import android.provider.Settings;
 
-import androidx.annotation.NonNull;
 import androidx.core.text.util.LocalePreferences;
 
 import com.android.settings.R;
-import com.android.settings.core.BasePreferenceController;
 
 import java.util.Locale;
 
-/** A controller for the entry of First Day of Week's page */
-public class FirstDayOfWeekPreferenceController extends BasePreferenceController {
-
-    public FirstDayOfWeekPreferenceController(
-            @NonNull Context context, @NonNull String preferenceKey) {
+/** Controls the regional preference list dialog without changing its stored values. */
+public class FirstDayOfWeekPreferenceController extends RegionalUnitDialogController {
+    public FirstDayOfWeekPreferenceController(Context context, String preferenceKey) {
         super(context, preferenceKey);
     }
 
-    /**
-     * @return {@link AvailabilityStatus} for the Setting. This status is used to determine if the
-     * Setting should be shown or disabled in Settings. Further, it can be used to produce
-     * appropriate error / warning Slice in the case of unavailability.
-     * </p>
-     * The status is used for the convenience methods: {@link #isAvailable()}, {@link
-     * #isSupported()}
-     * </p>
-     * The inherited class doesn't need to check work profile if android:forWork="true" is set in
-     * preference xml.
-     */
     @Override
-    public int getAvailabilityStatus() {
-        return AVAILABLE;
+    protected int getValuesResource() {
+        return R.array.first_day_of_week;
     }
 
     @Override
-    @NonNull
-    public CharSequence getSummary() {
-        String record = Settings.System.getString(
-                mContext.getContentResolver(), Settings.System.LOCALE_PREFERENCES);
-        String result = "";
-        if (record != null) {
-            result = LocalePreferences.getFirstDayOfWeek(Locale.forLanguageTag(record), false);
-        }
+    protected String getExtensionType() {
+        return ExtensionTypes.FIRST_DAY_OF_WEEK;
+    }
 
-        if (result.isEmpty()) {
-            result = LocalePreferences.getFirstDayOfWeek(false);
-        }
-        return result.isEmpty()
-            ? mContext.getString(R.string.default_string_of_regional_preference)
-            : RegionalPreferencesDataUtils.dayConverter(mContext, result);
+    @Override
+    protected int getMetricsAction() {
+        return SettingsEnums.ACTION_SET_FIRST_DAY_OF_WEEK;
+    }
+
+    @Override
+    protected String getDefaultUnit(Locale locale) {
+        return LocalePreferences.getFirstDayOfWeek(locale, true);
+    }
+
+    @Override
+    protected String getValueLabel(String value) {
+        return RegionalPreferencesDataUtils.dayConverter(mContext, value);
     }
 }

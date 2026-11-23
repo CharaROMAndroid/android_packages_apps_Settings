@@ -1,4 +1,4 @@
-/**
+/*
  * Copyright (C) 2024 The Android Open Source Project
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -16,49 +16,65 @@
 
 package com.android.settings.regionalpreferences;
 
+import android.app.settings.SettingsEnums;
 import android.content.Context;
-import android.os.LocaleList;
-
-import androidx.annotation.NonNull;
+import android.icu.util.LocaleData;
+import android.icu.util.ULocale;
 
 import com.android.settings.R;
-import com.android.settings.core.BasePreferenceController;
 
 import java.util.Locale;
 
-/** A controller for the entry of measurement system page */
-public class MeasurementSystemController extends BasePreferenceController {
-    private static final String TAG = "MeasurementSystemController";
-    public MeasurementSystemController(@NonNull Context context, @NonNull String preferenceKey) {
+/** Controls the regional preference list dialog without changing its stored values. */
+public class MeasurementSystemController extends RegionalUnitDialogController {
+    public MeasurementSystemController(Context context, String preferenceKey) {
         super(context, preferenceKey);
     }
 
     @Override
-    public int getAvailabilityStatus() {
-        return AVAILABLE;
+    protected int getValuesResource() {
+        return R.array.measurement_system;
     }
 
     @Override
-    @NonNull
-    public CharSequence getSummary() {
-        LocaleList localeList = LocaleList.getDefault();
-        Locale locale = localeList.get(0);
-        return getMeasurementSystem(locale);
+    protected String getExtensionType() {
+        return ExtensionTypes.MEASUREMENT_SYSTEM;
     }
 
-    private String getMeasurementSystem(Locale locale) {
-        String type = locale.getUnicodeLocaleType(
-                RegionalPreferencesDataUtils.EXTENSION_TYPE_MEASUREMENT_SYSTEM);
-        if (type != null) {
-            if (type.equals(RegionalPreferencesDataUtils.MEASUREMENT_SYSTEM_METRIC)) {
-                return mContext.getString(R.string.metric_measurement_system);
-            }
-            if (type.equals(RegionalPreferencesDataUtils.MEASUREMENT_SYSTEM_UK)) {
-                return mContext.getString(R.string.uk_measurement_system);
-            }
-            return mContext.getString(R.string.us_measurement_system);
-        } else {
-            return mContext.getString(R.string.default_string_of_regional_preference);
+    @Override
+    protected int getMetricsAction() {
+        return SettingsEnums.ACTION_SET_MEASUREMENT_SYSTEM;
+    }
+
+    @Override
+    protected String getDefaultUnit(Locale locale) {
+        return getRegionMeasurementSystem(locale);
+    }
+
+    @Override
+    protected String getValueLabel(String value) {
+        return getMeasurementLabel(value);
+    }
+
+    private static String getRegionMeasurementSystem(Locale locale) {
+        LocaleData.MeasurementSystem system =
+                LocaleData.getMeasurementSystem(ULocale.forLocale(locale));
+        if (system == LocaleData.MeasurementSystem.US) {
+            return RegionalPreferencesDataUtils.MEASUREMENT_SYSTEM_US;
         }
+        if (system == LocaleData.MeasurementSystem.UK) {
+            return RegionalPreferencesDataUtils.MEASUREMENT_SYSTEM_UK;
+        }
+        return RegionalPreferencesDataUtils.MEASUREMENT_SYSTEM_METRIC;
+    }
+
+    private String getMeasurementLabel(String value) {
+        if (RegionalPreferencesDataUtils.MEASUREMENT_SYSTEM_US.equals(value)) {
+            return mContext.getString(R.string.regional_measurement_us_customary);
+        }
+        if (RegionalPreferencesDataUtils.MEASUREMENT_SYSTEM_UK.equals(value)) {
+            return mContext.getString(R.string.regional_measurement_uk_imperial);
+        }
+        return RegionalPreferencesDataUtils.measurementSystemConverter(mContext, value);
     }
 }

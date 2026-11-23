@@ -18,13 +18,16 @@ package com.android.settings.regionalpreferences;
 
 import android.content.Context;
 import android.os.LocaleList;
+import android.text.TextUtils;
 
 import androidx.annotation.NonNull;
 
+import com.android.internal.app.LocaleHelper;
 import com.android.internal.app.LocaleStore;
 import com.android.settings.core.BasePreferenceController;
-import com.android.settings.localepicker.LocaleFeatureProviderImpl;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Locale;
 import java.util.Set;
 
@@ -67,6 +70,16 @@ public class NumberingSystemController extends BasePreferenceController {
     @Override
     @NonNull
     public CharSequence getSummary() {
-        return new LocaleFeatureProviderImpl().getLocaleNames(getNumberingSystemLocales());
+        LocaleList locales = getNumberingSystemLocales();
+        List<String> summaries = new ArrayList<>();
+        for (int i = 0; i < locales.size(); i++) {
+            Locale locale = locales.get(i);
+            String label = NumberingSystemItemController.getNumberingSystemPreferenceLabel(
+                    mContext, locale);
+            summaries.add(locales.size() == 1 ? label
+                    : LocaleHelper.getDisplayName(locale.stripExtensions(),
+                            Locale.getDefault(), true) + " (" + label + ")");
+        }
+        return TextUtils.join(", ", summaries);
     }
 }
