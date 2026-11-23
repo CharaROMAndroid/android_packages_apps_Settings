@@ -356,4 +356,5 @@ Duress PIN works the same way duress password does."</string>
     <string name="state_hiding_apps_count">%1$d apps selected</string>
     <string name="state_hiding_no_apps">No matching apps</string>
     <string name="state_hiding_no_apps_summary">Try another name or package, or show system apps.</string>
+    <string name="connected_devices_other_settings">Other settings</string>
 </resources>

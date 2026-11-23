@@ -19,6 +19,17 @@ import android.app.settings.SettingsEnums;
 import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
+import android.os.Bundle;
+import androidx.preference.Preference;
+import com.android.settings.bluetooth.BluetoothEnabler;
+import com.android.settings.bluetooth.RestrictionUtils;
+import com.android.settings.bluetooth.BluetoothDeviceRenamePreferenceController;
+import com.android.settings.widget.GenericSwitchController;
+import com.android.settingslib.RestrictedSwitchPreference;
+import com.android.settings.print.PrintSettingPreferenceController;
+import com.android.settingslib.core.AbstractPreferenceController;
+import java.util.List;
+import java.util.ArrayList;
 import android.text.TextUtils;
 import android.util.Log;
 
@@ -43,6 +54,8 @@ import com.android.settingslib.search.SearchIndexable;
 // LINT.IfChange
 @SearchIndexable(forTarget = SearchIndexable.ALL & ~SearchIndexable.ARC)
 public class ConnectedDeviceDashboardFragment extends DashboardFragment {
+
+    private BluetoothEnabler mBluetoothEnabler;
 
     private static final String TAG = "ConnectedDeviceFrag";
     private static final String SETTINGS_SEARCH_ACTION =
@@ -94,6 +107,14 @@ public class ConnectedDeviceDashboardFragment extends DashboardFragment {
         if (BluetoothUtils.isAudioSharingUIAvailable(context)) {
             use(AudioSharingDevicePreferenceController.class).init(this);
         }
+        use(BluetoothDeviceRenamePreferenceController.class).setFragment(this);
+        use(com.android.settings.connecteddevice.virtual.VirtualDeviceListController.class)
+                .setFragment(this);
+        com.android.settings.uwb.UwbPreferenceController uwb =
+                use(com.android.settings.uwb.UwbPreferenceController.class);
+        if (uwb != null && uwb.isUwbSupportedOnDevice() && getSettingsLifecycle() != null) {
+            getSettingsLifecycle().addObserver(uwb);
+        }
         use(AvailableMediaDeviceGroupController.class).init(this);
         use(ConnectedDeviceGroupController.class).init(this);
         use(PreviouslyConnectedDevicePreferenceController.class).init(this);
@@ -103,6 +124,57 @@ public class ConnectedDeviceDashboardFragment extends DashboardFragment {
                 .setAlwaysDiscoverable(isAlwaysDiscoverable(callingAppPackageName, action));
 
         logPageEntrypoint(context, callingAppPackageName, intent);
+    }
+
+    @Override
+    public void onCreate(Bundle state) {
+        if (android.provider.Settings.ACTION_BLUETOOTH_SETTINGS.equals(
+                getIntent() == null ? null : getIntent().getAction())) {
+            Bundle args = getArguments();
+            if (args == null) {
+                args = new Bundle();
+                setArguments(args);
+            }
+            if (!args.containsKey(SettingsActivity.EXTRA_FRAGMENT_ARG_KEY)) {
+                args.putString(SettingsActivity.EXTRA_FRAGMENT_ARG_KEY, "bluetooth_category");
+            }
+        }
+        super.onCreate(state);
+        RestrictedSwitchPreference toggle = findPreference("use_bluetooth");
+        if (toggle != null) {
+            mBluetoothEnabler = new BluetoothEnabler(getContext(),
+                    new GenericSwitchController(toggle), mMetricsFeatureProvider,
+                    SettingsEnums.ACTION_SETTINGS_MASTER_SWITCH_BLUETOOTH_TOGGLE,
+                    new RestrictionUtils());
+            mBluetoothEnabler.setupSwitchController();
+        }
+    }
+
+    @Override
+    public void onStart() {
+        super.onStart();
+        if (mBluetoothEnabler != null) mBluetoothEnabler.resume(getContext());
+    }
+
+    @Override
+    public void onStop() {
+        if (mBluetoothEnabler != null) mBluetoothEnabler.pause();
+        super.onStop();
+    }
+
+    @Override
+    public void onDestroy() {
+        if (mBluetoothEnabler != null) mBluetoothEnabler.teardownSwitchController();
+        super.onDestroy();
+    }
+
+    @Override
+    protected List<AbstractPreferenceController> createPreferenceControllers(Context context) {
+        List<AbstractPreferenceController> controllers = new ArrayList<>();
+        PrintSettingPreferenceController printing = new PrintSettingPreferenceController(context);
+        if (getSettingsLifecycle() != null) getSettingsLifecycle().addObserver(printing);
+        controllers.add(printing);
+        return controllers;
     }
 
     @Override

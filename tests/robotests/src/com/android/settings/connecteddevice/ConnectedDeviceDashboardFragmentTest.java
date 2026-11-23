@@ -87,6 +87,26 @@ public class ConnectedDeviceDashboardFragmentTest {
     private ConnectedDeviceDashboardFragment mFragment;
     private FakeFeatureFactory mFeatureFactory;
 
+    @Test
+    public void savedDeviceRefresh_preservesBluetoothControls() {
+        androidx.preference.PreferenceCategory category =
+                new androidx.preference.PreferenceCategory(mContext);
+        androidx.preference.Preference toggle = new androidx.preference.Preference(mContext);
+        toggle.setKey("use_bluetooth");
+        androidx.preference.Preference seeAll = new androidx.preference.Preference(mContext);
+        seeAll.setKey(KEY_SAVED_DEVICE_SEE_ALL);
+        category.addPreference(toggle);
+        category.addPreference(seeAll);
+        PreviouslyConnectedDevicePreferenceController controller =
+                new PreviouslyConnectedDevicePreferenceController(mContext, "bluetooth_category");
+        controller.setPreferenceGroup(category);
+        controller.mSeeAllPreference = seeAll;
+        controller.updatePreferenceGroup();
+        org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle();
+        assertThat(category.<androidx.preference.Preference>findPreference("use_bluetooth"))
+                .isSameInstanceAs(toggle);
+    }
+
     @Before
     public void setUp() {
         MockitoAnnotations.initMocks(this);
