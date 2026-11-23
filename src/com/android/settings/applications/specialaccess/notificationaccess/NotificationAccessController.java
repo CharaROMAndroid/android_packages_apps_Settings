@@ -20,7 +20,9 @@ import android.app.NotificationManager;
 import android.content.ComponentName;
 import android.content.Context;
 
+import com.android.settings.R;
 import com.android.settings.core.BasePreferenceController;
+import com.android.settingslib.utils.StringUtil;
 
 public class NotificationAccessController extends BasePreferenceController {
 
@@ -31,6 +33,15 @@ public class NotificationAccessController extends BasePreferenceController {
     @Override
     public int getAvailabilityStatus() {
         return AVAILABLE;
+    }
+
+    @Override
+    public CharSequence getSummary() {
+        // The notification manager already tracks the enabled package set, no app scan needed.
+        final int count = mContext.getSystemService(NotificationManager.class)
+                .getEnabledNotificationListenerPackages().size();
+        return StringUtil.getIcuPluralsString(mContext, count,
+                R.string.chararom_special_access_allowed_count);
     }
 
     public static boolean hasAccess(Context context, ComponentName cn) {
