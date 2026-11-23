@@ -223,6 +223,10 @@ public abstract class LocalePickerBaseListPreferenceController extends
                 localeName = mIsCountryMode ? locale.getFullCountryNameNative()
                                 : locale.getFullNameNative();
             }
+            if (mIsCountryMode && !isNumberingMode()) {
+                localeName = RegionPickerDisplayUtils.withFlag(
+                        locale.getLocale().getCountry(), localeName);
+            }
             pref.setTitle(localeName);
             pref.setKey(locale.toString());
             pref.setOnPreferenceClickListener(clickedPref -> {

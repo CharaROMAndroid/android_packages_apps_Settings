@@ -33,6 +33,7 @@ import com.android.internal.app.LocaleHelper;
 import com.android.internal.app.LocaleStore;
 import com.android.internal.app.LocaleStore.LocaleInfo;
 import com.android.settings.core.BasePreferenceController;
+import com.android.settings.localepicker.RegionPickerDisplayUtils;
 import com.android.settingslib.widget.SelectorWithWidgetPreference;
 
 import java.util.ArrayList;
@@ -52,6 +53,13 @@ public abstract class RegionPickerBaseListPreferenceController extends BasePrefe
     private ArrayList<LocaleInfo> mLocaleOptions;
     private Fragment mParent;
     private FragmentManager mFragmentManager;
+    private String mSearchQuery = "";
+
+    /** Rebuild only the visible rows; keep the locale and click targets unchanged. */
+    public void setSearchQuery(String query) {
+        mSearchQuery = query;
+        updatePreferences();
+    }
 
     public RegionPickerBaseListPreferenceController(@NonNull Context context,
             @NonNull String preferenceKey) {
@@ -96,6 +104,11 @@ public abstract class RegionPickerBaseListPreferenceController extends BasePrefe
             result.add(localeInfo);
         }
         result = getSortedLocaleList(result);
+        result.removeIf(locale -> !RegionPickerDisplayUtils.matches(
+                locale.getFullCountryNameNative(), mSearchQuery)
+                && !RegionPickerDisplayUtils.matches(
+                        locale.getLocale().getDisplayCountry(Locale.getDefault()), mSearchQuery));
+        mPreferenceCategory.removeAll();
         setupPreference(result);
     }
 
@@ -103,7 +116,8 @@ public abstract class RegionPickerBaseListPreferenceController extends BasePrefe
         localeInfoList.stream().forEach(locale -> {
             SelectorWithWidgetPreference pref = new SelectorWithWidgetPreference(mContext);
             mPreferenceCategory.addPreference(pref);
-            pref.setTitle(locale.getFullCountryNameNative());
+            pref.setTitle(RegionPickerDisplayUtils.withFlag(
+                    locale.getLocale().getCountry(), locale.getFullCountryNameNative()));
             pref.setKey(locale.toString());
             if (locale.getLocale().equals(Locale.getDefault())) {
                 pref.setChecked(true);
