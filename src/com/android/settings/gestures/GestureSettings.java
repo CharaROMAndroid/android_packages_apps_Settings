@@ -22,6 +22,8 @@ import android.hardware.display.AmbientDisplayConfiguration;
 
 import com.android.settings.R;
 import com.android.settings.dashboard.DashboardFragment;
+import com.android.settings.display.CameraGesturePreferenceController;
+import com.android.settingslib.core.AbstractPreferenceController;
 import com.android.settings.search.BaseSearchIndexProvider;
 import com.android.settingslib.search.SearchIndexable;
 
@@ -58,6 +60,11 @@ public class GestureSettings extends DashboardFragment {
         use(DoubleTapScreenPreferenceController.class).setConfig(getConfig(context));
     }
 
+    @Override
+    protected List<AbstractPreferenceController> createPreferenceControllers(Context context) {
+        return List.of(new CameraGesturePreferenceController(context));
+    }
+
     private AmbientDisplayConfiguration getConfig(Context context) {
         if (mAmbientDisplayConfig == null) {
             mAmbientDisplayConfig = new AmbientDisplayConfiguration(context);
@@ -67,6 +74,12 @@ public class GestureSettings extends DashboardFragment {
 
     public static final BaseSearchIndexProvider SEARCH_INDEX_DATA_PROVIDER =
             new BaseSearchIndexProvider(R.xml.gestures) {
+                @Override
+                public List<AbstractPreferenceController> createPreferenceControllers(
+                        Context context) {
+                    return List.of(new CameraGesturePreferenceController(context));
+                }
+
                 @Override
                 public List<String> getNonIndexableKeys(Context context) {
                     final List<String> keys = super.getNonIndexableKeys(context);

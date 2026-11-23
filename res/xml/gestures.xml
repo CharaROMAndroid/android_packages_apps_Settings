@@ -29,6 +29,12 @@
         settings:searchable="false"
         settings:controller="com.android.settings.gestures.DoubleTapPowerPreferenceController" />
 
+    <SwitchPreferenceCompat
+        android:key="camera_gesture"
+        android:order="15"
+        android:title="@string/camera_gesture_title"
+        android:summary="@string/camera_gesture_desc"/>
+
     <Preference
         android:key="gesture_power_menu_summary"
         android:order="20"
