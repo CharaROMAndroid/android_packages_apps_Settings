@@ -10741,26 +10741,9 @@
     <!-- [CHAR LIMIT=none] Screen pinning introduction -->
     <string name="app_pinning_intro">App pinning allows you to keep the current app in view until you unpin it. This feature can be used, for example, to let a trusted friend play a specific game.</string>
     <!-- [CHAR LIMIT=none] Screen pinning description -->
-    <string name="screen_pinning_description">
-
-        When an app is pinned, the pinned app may open other apps and personal data may be accessible.
-        \n\nTo use app pinning:
-        \t\n{0,number,integer}. Turn on app pinning
-        \t\n{1,number,integer}. Open Overview
-        \t\n{2,number,integer}. Tap the app icon at the top of the screen, then tap Pin
-
-    </string>
+    <string name="screen_pinning_description">Pinned apps may open other apps and expose personal data.\n\nTo pin an app\n{0,number,integer}. Turn on app pinning\n{1,number,integer}. Open Overview\n{2,number,integer}. Tap the app icon, then tap Pin</string>
     <!-- [CHAR LIMIT=none] Screen pinning description -->
-    <string name="screen_pinning_guest_user_description">
-
-        When an app is pinned, the pinned app may open other apps and personal data may be accessible.
-        \n\nIf you want to securely share your device with someone, try using a guest user instead.
-        \n\nTo use app pinning:
-        \t\n{0,number,integer}. Turn on app pinning
-        \t\n{1,number,integer}. Open Overview
-        \t\n{2,number,integer}. Tap the app icon at the top of the screen, then tap Pin
-
-    </string>
+    <string name="screen_pinning_guest_user_description">Pinned apps may open other apps and expose personal data.\n\nTo share your device more securely, use a guest user instead.\n\nTo pin an app\n{0,number,integer}. Turn on app pinning\n{1,number,integer}. Open Overview\n{2,number,integer}. Tap the app icon, then tap Pin</string>
     <!-- [CHAR LIMIT=300] Screen pinning title -->
     <string name="screen_pinning_dialog_message">
         When app is pinned:
@@ -15719,4 +15702,9 @@
     <string name="reset_esim_options_summary">Removes downloaded eSIM profiles. Your mobile plan isn\'t cancelled</string>
     <string name="reset_private_space_options_summary">Permanently removes your private space and the apps inside it</string>
     <string name="factory_reset_options_summary">Wipes everything on this device and starts fresh</string>
+
+    <string name="credentials_install_summary">Install certificates from storage</string>
+    <string name="sim_pin_status_on">SIM PIN on</string>
+    <string name="sim_pin_status_off">Off</string>
+    <string name="sim_pin_status_some">SIM PIN on for some SIMs</string>
 </resources>

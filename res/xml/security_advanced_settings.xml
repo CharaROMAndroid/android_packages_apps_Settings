@@ -77,7 +77,7 @@
     <Preference
         android:order="250"
         android:key="sim_lock_settings"
-        android:title="@string/sim_lock_settings_category"
+        android:title="@string/automatic_sim_lock_settings_title"
         settings:isPreferenceVisible="@bool/config_show_sim_info"
         settings:controller="com.android.settings.security.SimLockPreferenceController">
 

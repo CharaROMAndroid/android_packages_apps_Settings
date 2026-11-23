@@ -28,6 +28,7 @@ import androidx.preference.Preference;
 import androidx.preference.PreferenceScreen;
 
 import com.android.settings.Utils;
+import com.android.settings.R;
 import com.android.settings.core.BasePreferenceController;
 
 import java.util.List;
@@ -91,6 +92,26 @@ public class SimLockPreferenceController extends BasePreferenceController {
         }
         // Disable SIM lock if there is no ready SIM card.
         preference.setEnabled(isSimReady());
+    }
+
+    @Override
+    public CharSequence getSummary() {
+        final List<SubscriptionInfo> subscriptions =
+                mSubscriptionManager.getActiveSubscriptionInfoList();
+        int protectedCount = 0;
+        int count = 0;
+        if (subscriptions != null) {
+            for (SubscriptionInfo info : subscriptions) {
+                count++;
+                if (mTelephonyManager.createForSubscriptionId(
+                        info.getSubscriptionId()).isIccLockEnabled()) {
+                    protectedCount++;
+                }
+            }
+        }
+        return mContext.getString(protectedCount == 0 ? R.string.sim_pin_status_off
+                : protectedCount == count ? R.string.sim_pin_status_on
+                : R.string.sim_pin_status_some);
     }
 
     /* Return true if a SIM is ready for locking.

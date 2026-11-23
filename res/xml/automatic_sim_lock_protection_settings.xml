@@ -16,7 +16,7 @@
 
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:settings="http://schemas.android.com/apk/res-auto"
-    android:title="@string/automatic_sim_lock_protection">
+    android:title="@string/automatic_sim_lock_settings_title">
 
     <lineageos.preference.LineageSystemSettingSwitchPreference
         android:key="sim_scramble_pin_layout"
@@ -28,7 +28,7 @@
         android:title="@string/first_sim_card_slot_title"
         android:key="category_first_sim_card_slot">
 
-        <com.android.settingslib.widget.IntroPreference
+        <Preference
             android:key="first_active_slot_intro"
             android:selectable="false" />
 
@@ -53,7 +53,7 @@
         android:key="category_second_sim_card_slot"
         android:title="@string/second_sim_card_slot_title">
 
-        <com.android.settingslib.widget.IntroPreference
+        <Preference
             android:key="second_active_slot_intro"
             android:selectable="false" />
 
