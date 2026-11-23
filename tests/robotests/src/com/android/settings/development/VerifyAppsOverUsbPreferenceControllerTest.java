@@ -21,11 +21,12 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.eq;
-import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
+import android.Manifest;
 import android.content.Context;
+import android.content.pm.ActivityInfo;
 import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
 import android.os.UserManager;
@@ -78,13 +79,19 @@ public class VerifyAppsOverUsbPreferenceControllerTest {
         when(mScreen.findPreference(anyString())).thenReturn(mPreference);
         mController = new VerifyAppsOverUsbPreferenceController(mContext);
         ReflectionHelpers.setField(mController, "mPackageManager", mPackageManager);
+        setupVerifyBroadcastReceivers(true);
         mController.displayPreference(mScreen);
     }
 
     private void setupVerifyBroadcastReceivers(boolean nonEmpty) {
+        final ResolveInfo verifier = new ResolveInfo();
+        verifier.activityInfo = new ActivityInfo();
+        verifier.activityInfo.packageName = "com.example.packageguard";
         final List<ResolveInfo> resolveInfos = nonEmpty
-                ? Collections.singletonList(mock(ResolveInfo.class))
-                : Collections.emptyList();
+                ? Collections.singletonList(verifier) : Collections.emptyList();
+        when(mPackageManager.checkPermission(
+                Manifest.permission.PACKAGE_VERIFICATION_AGENT, "com.example.packageguard"))
+                .thenReturn(PackageManager.PERMISSION_GRANTED);
         when(mPackageManager.queryBroadcastReceivers(any(), anyInt()))
                 .thenReturn(resolveInfos);
     }
@@ -170,4 +177,58 @@ public class VerifyAppsOverUsbPreferenceControllerTest {
 
         assertThat(mode).isEqualTo(VerifyAppsOverUsbPreferenceController.SETTING_VALUE_OFF);
     }
+    @Test
+    public void isAvailable_noVerifier_shouldReturnFalse() {
+        setupVerifyBroadcastReceivers(false);
+        mGlobals.set(Global.PACKAGE_VERIFIER_SETTING_VISIBLE, 1);
+        assertThat(mController.isAvailable()).isFalse();
+    }
+
+    @Test
+    public void isAvailable_receiverWithoutVerificationAgentPermission_shouldReturnFalse() {
+        setupVerifyBroadcastReceivers(true);
+        mGlobals.set(Global.PACKAGE_VERIFIER_SETTING_VISIBLE, 1);
+        when(mPackageManager.checkPermission(
+                Manifest.permission.PACKAGE_VERIFICATION_AGENT, "com.example.packageguard"))
+                .thenReturn(PackageManager.PERMISSION_DENIED);
+        assertThat(mController.isAvailable()).isFalse();
+    }
+
+    @Test
+    public void isAvailable_adbDisabledWithVerifier_shouldRemainVisible() {
+        setupVerifyBroadcastReceivers(true);
+        mGlobals.set(Global.PACKAGE_VERIFIER_SETTING_VISIBLE, 1).set(Global.ADB_ENABLED, 0);
+        assertThat(mController.isAvailable()).isTrue();
+    }
+
+    @Test
+    public void isAvailable_verifierInstalledLater_shouldBecomeAvailable() {
+        mGlobals.set(Global.PACKAGE_VERIFIER_SETTING_VISIBLE, 1);
+        setupVerifyBroadcastReceivers(false);
+        assertThat(mController.isAvailable()).isFalse();
+        setupVerifyBroadcastReceivers(true);
+        assertThat(mController.isAvailable()).isTrue();
+    }
+
+    @Test
+    public void onResume_noVerifier_shouldHidePreference() {
+        setupVerifyBroadcastReceivers(false);
+        mController.onResume();
+        verify(mPreference).setVisible(false);
+        mController.onPause();
+    }
+
+    @Test
+    public void onResume_newVerifier_shouldRevealPreference() {
+        setupVerifyBroadcastReceivers(false);
+        mController.displayPreference(mScreen);
+        setupVerifyBroadcastReceivers(true);
+        mGlobals.set(Global.PACKAGE_VERIFIER_SETTING_VISIBLE, 1);
+        mController.onResume();
+        verify(mPreference, org.mockito.Mockito.atLeastOnce()).setVisible(true);
+        verify(mPreference, org.mockito.Mockito.atLeastOnce()).setOnPreferenceChangeListener(
+                mController);
+        mController.onPause();
+    }
+
 }
