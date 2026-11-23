@@ -78,15 +78,14 @@ public class PhoneRingtonePreferenceControllerTest {
     }
 
     @Test
-    public void displayPreference_shouldUpdateTitle_for_MultiSimDevice() {
+    public void displayPreference_withoutActiveSubscriptions_shouldUsePlainTitle() {
         when(mTelephonyManager.isMultiSimEnabled()).thenReturn(true);
         when(mTelephonyManager.hasIccCard(0)).thenReturn(true);
         when(mPreferenceScreen.findPreference(mController.getPreferenceKey()))
                 .thenReturn(mPreference);
         mController.displayPreference(mPreferenceScreen);
 
-        verify(mPreference).setTitle(mMockContext.getString(R.string.ringtone_title) + " - " +
-            String.format(mMockContext.getString(R.string.sim_card_number_title), 1));
+        verify(mPreference).setTitle(R.string.ringtone_title);
     }
 
     @Test
