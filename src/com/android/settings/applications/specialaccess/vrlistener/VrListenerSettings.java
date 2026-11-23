@@ -17,6 +17,7 @@ package com.android.settings.applications.specialaccess.vrlistener;
 
 import android.app.settings.SettingsEnums;
 import android.content.ComponentName;
+import android.content.Context;
 import android.provider.Settings;
 import android.service.vr.VrListenerService;
 
@@ -80,6 +81,11 @@ public class VrListenerSettings extends ManagedServiceSettings {
     }
 
     public static final BaseSearchIndexProvider SEARCH_INDEX_DATA_PROVIDER =
-            new BaseSearchIndexProvider(R.xml.vr_listeners_settings);
+            new BaseSearchIndexProvider(R.xml.vr_listeners_settings) {
+                @Override
+                protected boolean isPageSearchEnabled(Context context) {
+                    return EnabledVrListenersController.isVrListenerAvailable(context);
+                }
+            };
 
 }
