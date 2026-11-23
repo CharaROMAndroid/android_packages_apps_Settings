@@ -43,7 +43,7 @@ class KernelVersionPreference :
     override fun storage(context: Context): KeyValueStore = createSummaryStorage(context, key)
 
     override fun getSummary(context: Context): CharSequence? =
-        DeviceInfoUtils.getFormattedKernelVersion(context)
+        DeviceInfoUtils.getFormattedKernelVersion(context).substringBefore("\n")
 
     override fun bind(preference: Preference, metadata: PreferenceMetadata) {
         super.bind(preference, metadata)
@@ -54,7 +54,7 @@ class KernelVersionPreference :
 
     override fun onPreferenceClick(preference: Preference): Boolean {
         if (fullKernelVersion) {
-            preference.summary = DeviceInfoUtils.getFormattedKernelVersion(preference.context)
+            preference.summary = getSummary(preference.context)
             fullKernelVersion = false
         } else {
             preference.summary = getFullKernelVersion()

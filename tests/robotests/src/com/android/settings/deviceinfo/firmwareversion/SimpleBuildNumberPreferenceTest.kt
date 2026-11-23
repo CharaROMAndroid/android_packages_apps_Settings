@@ -18,6 +18,8 @@ package com.android.settings.deviceinfo.firmwareversion
 
 import android.content.Context
 import android.os.Build
+import androidx.preference.Preference
+import com.android.settings.R
 import android.text.BidiFormatter
 import androidx.test.core.app.ApplicationProvider
 import com.google.common.truth.Truth.assertThat
@@ -39,17 +41,32 @@ class SimpleBuildNumberPreferenceTest {
     }
 
     @Test
+    fun getSummary_collapsedAndToggle() {
+        val preference = Preference(context)
+        assertThat(simpleBuildNumberPreference.getSummary(context))
+            .isEqualTo(context.getString(R.string.device_info_protected_single_press))
+        simpleBuildNumberPreference.onPreferenceClick(preference)
+        assertThat(preference.isCopyingEnabled).isTrue()
+        simpleBuildNumberPreference.onPreferenceClick(preference)
+        assertThat(preference.isCopyingEnabled).isFalse()
+        assertThat(preference.summary)
+            .isEqualTo(context.getString(R.string.device_info_protected_single_press))
+    }
+
+    @Test
     fun getSummary_ltr() {
         context.resources.configuration.setLayoutDirection(Locale.ENGLISH)
+        simpleBuildNumberPreference.onPreferenceClick(Preference(context))
         assertThat(simpleBuildNumberPreference.getSummary(context))
-            .isEqualTo(BidiFormatter.getInstance(false).unicodeWrap(Build.DISPLAY))
+            .isEqualTo(BidiFormatter.getInstance(false).unicodeWrap(Build.FINGERPRINT))
     }
 
     @Test
     fun getSummary_rtl() {
         context.resources.configuration.setLayoutDirection(Locale("ar"))
+        simpleBuildNumberPreference.onPreferenceClick(Preference(context))
         assertThat(simpleBuildNumberPreference.getSummary(context))
-            .isEqualTo(BidiFormatter.getInstance(true).unicodeWrap(Build.DISPLAY))
+            .isEqualTo(BidiFormatter.getInstance(true).unicodeWrap(Build.FINGERPRINT))
     }
 }
 // LINT.ThenChange(SimpleBuildNumberPreferenceControllerTest.java)
