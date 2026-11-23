@@ -24,7 +24,8 @@
         android:icon="@*android:drawable/ic_settings_bluetooth"
         android:key="bluetooth_switchbar_screen"
         android:order="-11"
-        android:title="@string/bluetooth_settings_title" />
+        android:title="@string/bluetooth_settings_title"
+        settings:controller="com.android.settings.connecteddevice.BluetoothEntryPreferenceController" />
 
     <Preference
         android:fragment="com.android.settings.connecteddevice.audiosharing.AudioSharingDashboardFragment"
