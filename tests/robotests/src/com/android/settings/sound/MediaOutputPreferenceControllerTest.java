@@ -375,7 +375,7 @@ public class MediaOutputPreferenceControllerTest {
         mController.updateState(mPreference);
 
         assertThat(mPreference.getTitle().toString()).isEqualTo(
-                mContext.getString(R.string.media_output_title_without_playing,
+                mContext.getString(R.string.chararom_play_media_on,
                         TEST_APPLICATION_LABEL));
     }
 
@@ -388,7 +388,7 @@ public class MediaOutputPreferenceControllerTest {
         mController.updateState(mPreference);
 
         assertThat(mPreference.getTitle().toString()).isEqualTo(
-                mContext.getString(R.string.media_output_title_without_playing,
+                mContext.getString(R.string.chararom_play_media_on,
                         TEST_APPLICATION_LABEL));
     }
 
