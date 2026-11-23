@@ -266,8 +266,16 @@ public class SoundSettings extends DashboardFragment implements OnActivityResult
         // Volumes are added via xml
 
         // === Phone & notification ringtone ===
-        controllers.add(new PhoneRingtonePreferenceController(context));
-        controllers.add(new PhoneRingtone2PreferenceController(context));
+        final PhoneRingtonePreferenceController ringtone =
+                new PhoneRingtonePreferenceController(context);
+        final PhoneRingtone2PreferenceController ringtone2 =
+                new PhoneRingtone2PreferenceController(context);
+        controllers.add(ringtone);
+        controllers.add(ringtone2);
+        if (lifecycle != null) {
+            lifecycle.addObserver(ringtone);
+            lifecycle.addObserver(ringtone2);
+        }
         controllers.add(new AlarmRingtonePreferenceController(context));
         controllers.add(new NotificationRingtonePreferenceController(context));
         controllers.add(new VibrationPatternPreferenceController(context));
