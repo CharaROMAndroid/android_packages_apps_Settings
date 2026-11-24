@@ -21,6 +21,7 @@ import androidx.preference.PreferenceScreen;
 
 import com.android.settings.core.SubSettingLauncher;
 import com.android.settingslib.widget.SectionButtonPreference;
+import com.android.settingslib.applications.RecentAppOpsAccess;
 import com.android.settingslib.widget.SettingsThemeHelper;
 
 import kotlin.Unit;
@@ -60,8 +61,15 @@ public class RecentLocationAccessSeeAllExpressiveButtonPreferenceController exte
     }
 
     @Override
+    public void updateState(Preference preference) {
+        mLocationEnabler.refreshLocationMode();
+    }
+
+    @Override
     public void onLocationModeChanged(int mode, boolean restricted) {
-        boolean enabled = mLocationEnabler.isEnabled(mode);
+        // Include system apps, even when the preview currently hides them.
+        boolean enabled = mLocationEnabler.isEnabled(mode)
+                && !RecentAppOpsAccess.createForLocation(mContext).getAppListSorted(true).isEmpty();
         if (mPreference != null) {
             mPreference.setVisible(enabled && SettingsThemeHelper.isExpressiveTheme(mContext));
         }
