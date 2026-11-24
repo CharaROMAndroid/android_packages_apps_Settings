@@ -165,6 +165,13 @@
             settings:controller="com.android.settings.accessibility.FlashNotificationsPreferenceController" />
 
         <Preference
+            android:key="incoming_call_flash"
+            android:icon="@drawable/ic_flashlight"
+            android:title="@string/flashlight_on_call_title"
+            android:fragment="com.android.settings.accessibility.IncomingCallFlashSettings"
+            settings:controller="com.android.settings.accessibility.IncomingCallFlashPreferenceController" />
+
+        <Preference
             android:key="hearing_aid_preference"
             android:icon="@drawable/ic_hearing_aid"
             android:persistent="false"
