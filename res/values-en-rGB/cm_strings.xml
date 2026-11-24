@@ -75,7 +75,7 @@
     <string name="wake_when_plugged_or_unplugged_summary">Turn the screen on when connecting or disconnecting a power source</string>
     <string name="storage_warning_internal">Warning: This option may not work properly or lead to data loss and is therefore not recommended!</string>
     <string name="assisted_gps">Use assisted GPS</string>
-    <string name="assisted_gps_summary">Download satellite assistance data from the Internet which can greatly improve the GPS startup performance. For emergency calls, assisted GPS is always allowed.</string>
+    <string name="assisted_gps_summary">Faster GPS lock using satellite data from the internet. Always allowed for emergency calls.</string>
     <string name="battery_technology">Technology</string>
     <string name="battery_health">Health</string>
     <string name="battery_health_good">Good</string>

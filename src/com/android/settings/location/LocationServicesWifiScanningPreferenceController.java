@@ -22,13 +22,13 @@ import android.os.UserManager;
 import androidx.preference.Preference;
 
 import com.android.settings.R;
-import com.android.settings.core.BasePreferenceController;
-import com.android.settingslib.RestrictedPreference;
+import com.android.settings.core.TogglePreferenceController;
+import com.android.settingslib.RestrictedSwitchPreference;
 
 /**
  * Preference controller for Wi-Fi scanning in Location Services.
  */
-public class LocationServicesWifiScanningPreferenceController extends BasePreferenceController {
+public class LocationServicesWifiScanningPreferenceController extends TogglePreferenceController {
 
     private final WifiManager mWifiManager;
 
@@ -39,17 +39,28 @@ public class LocationServicesWifiScanningPreferenceController extends BasePrefer
 
     @Override
     public void updateState(Preference preference) {
-        ((RestrictedPreference) preference).checkRestrictionAndSetDisabled(
+        ((RestrictedSwitchPreference) preference).checkRestrictionAndSetDisabled(
                 UserManager.DISALLOW_CONFIG_LOCATION);
-        refreshSummary(preference);
+        super.updateState(preference);
     }
 
     @Override
-    public CharSequence getSummary() {
-        final boolean wifiScanOn = mWifiManager.isScanAlwaysAvailable();
-        int resId =
-                wifiScanOn ? R.string.scanning_status_text_on : R.string.scanning_status_text_off;
-        return mContext.getString(resId);
+    public boolean isChecked() {
+        return mWifiManager.isScanAlwaysAvailable();
+    }
+
+    @Override
+    public boolean setChecked(boolean checked) {
+        if (UserManager.get(mContext).hasUserRestriction(UserManager.DISALLOW_CONFIG_LOCATION)) {
+            return false;
+        }
+        mWifiManager.setScanAlwaysAvailable(checked);
+        return true;
+    }
+
+    @Override
+    public int getSliceHighlightMenuRes() {
+        return R.string.menu_key_location;
     }
 
     @AvailabilityStatus

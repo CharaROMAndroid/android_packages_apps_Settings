@@ -20,6 +20,7 @@ import android.content.Context;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceScreen;
 
+import com.android.settingslib.applications.RecentAppOpsAccess;
 import com.android.settingslib.widget.SettingsThemeHelper;
 
 /**
@@ -45,8 +46,15 @@ public class RecentLocationAccessSeeAllButtonPreferenceController extends
     }
 
     @Override
+    public void updateState(Preference preference) {
+        mLocationEnabler.refreshLocationMode();
+    }
+
+    @Override
     public void onLocationModeChanged(int mode, boolean restricted) {
-        boolean enabled = mLocationEnabler.isEnabled(mode);
+        // Include system apps, even when the preview currently hides them.
+        boolean enabled = mLocationEnabler.isEnabled(mode)
+                && !RecentAppOpsAccess.createForLocation(mContext).getAppListSorted(true).isEmpty();
         mPreference.setVisible(enabled && !SettingsThemeHelper.isExpressiveTheme(mContext));
     }
 }

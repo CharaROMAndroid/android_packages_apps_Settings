@@ -19,7 +19,8 @@
     xmlns:settings="http://schemas.android.com/apk/res-auto"
     android:key="location_settings"
     android:title="@string/location_settings_title"
-    settings:keywords="@string/keywords_location">
+    settings:keywords="@string/keywords_location"
+    settings:controller="com.android.settings.location.LocationInjectedServicesPreferenceController">
 
     <PreferenceCategory
         android:key="recent_location_access"
@@ -77,11 +78,17 @@
             android:title="@string/location_app_level_permissions"
             settings:controller="com.android.settings.location.AppLocationPermissionPreferenceController"/>
 
-        <Preference
-            android:fragment="com.android.settings.location.LocationServices"
-            android:key="location_services"
-            android:title="@string/location_services_preference_title"
-            settings:controller="com.android.settings.location.LocationServicesPreferenceController"/>
+        <com.android.settingslib.RestrictedSwitchPreference
+            android:key="location_services_wifi_scanning"
+            android:title="@string/location_scanning_wifi_always_scanning_title"
+            android:summary="@string/location_scanning_wifi_always_scanning_description"
+            settings:controller="com.android.settings.location.LocationServicesWifiScanningPreferenceController"/>
+
+        <com.android.settingslib.RestrictedSwitchPreference
+            android:key="location_services_bluetooth_scanning"
+            android:title="@string/location_scanning_bluetooth_always_scanning_title"
+            android:summary="@string/location_scanning_bluetooth_always_scanning_description"
+            settings:controller="com.android.settings.location.LocationServicesBluetoothScanningPreferenceController"/>
 
     </com.android.settingslib.widget.UntitledPreferenceCategory>
 

@@ -22,14 +22,14 @@ import android.provider.Settings;
 import androidx.preference.Preference;
 
 import com.android.settings.R;
-import com.android.settings.core.BasePreferenceController;
-import com.android.settingslib.RestrictedPreference;
+import com.android.settings.core.TogglePreferenceController;
+import com.android.settingslib.RestrictedSwitchPreference;
 
 /**
  * Preference controller for Bluetooth scanning in Location Services.
  */
 public class LocationServicesBluetoothScanningPreferenceController extends
-        BasePreferenceController {
+        TogglePreferenceController {
 
     public LocationServicesBluetoothScanningPreferenceController(Context context, String key) {
         super(context, key);
@@ -37,18 +37,29 @@ public class LocationServicesBluetoothScanningPreferenceController extends
 
     @Override
     public void updateState(Preference preference) {
-        ((RestrictedPreference) preference).checkRestrictionAndSetDisabled(
+        ((RestrictedSwitchPreference) preference).checkRestrictionAndSetDisabled(
                 UserManager.DISALLOW_CONFIG_LOCATION);
-        refreshSummary(preference);
+        super.updateState(preference);
     }
 
     @Override
-    public CharSequence getSummary() {
-        final boolean bleScanOn = Settings.Global.getInt(mContext.getContentResolver(),
+    public boolean isChecked() {
+        return Settings.Global.getInt(mContext.getContentResolver(),
                 Settings.Global.BLE_SCAN_ALWAYS_AVAILABLE, 0) == 1;
-        int resId =
-                bleScanOn ? R.string.scanning_status_text_on : R.string.scanning_status_text_off;
-        return mContext.getString(resId);
+    }
+
+    @Override
+    public boolean setChecked(boolean checked) {
+        if (UserManager.get(mContext).hasUserRestriction(UserManager.DISALLOW_CONFIG_LOCATION)) {
+            return false;
+        }
+        return Settings.Global.putInt(mContext.getContentResolver(),
+                Settings.Global.BLE_SCAN_ALWAYS_AVAILABLE, checked ? 1 : 0);
+    }
+
+    @Override
+    public int getSliceHighlightMenuRes() {
+        return R.string.menu_key_location;
     }
 
     @AvailabilityStatus
