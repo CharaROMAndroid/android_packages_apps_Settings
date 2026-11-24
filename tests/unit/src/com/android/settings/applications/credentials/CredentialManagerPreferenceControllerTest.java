@@ -177,6 +177,56 @@ public class CredentialManagerPreferenceControllerTest {
     }
 
     @Test
+    public void intro_noProviders_omitsAdditionalServices() {
+        Preference intro = new Preference(mContext);
+        intro.setKey("credman_intro");
+        mScreen.addPreference(intro);
+        CredentialManagerPreferenceController controller =
+                createControllerWithServices(Collections.emptyList());
+
+        controller.displayPreference(mScreen);
+
+        assertThat(intro.getTitle()).isEqualTo(mContext.getText(
+                com.android.settings.R.string.credman_main_settings_intro_text_primary_only));
+    }
+
+    @Test
+    public void intro_additionalProviders_thenRemoved_updatesText() {
+        Preference intro = new Preference(mContext);
+        intro.setKey("credman_intro");
+        mScreen.addPreference(intro);
+        CredentialManagerPreferenceController controller =
+                createControllerWithServices(Lists.newArrayList(createCredentialProviderInfo()));
+        controller.setSimulateConnectedForTests(true);
+        controller.setSimulateHiddenForTests(Optional.of(false));
+
+        controller.displayPreference(mScreen);
+        assertThat(intro.getTitle()).isEqualTo(mContext.getText(
+                com.android.settings.R.string.credman_main_settings_intro_text));
+
+        controller.setAvailableServices(Collections.emptyList(), null);
+        controller.displayPreference(mScreen);
+        assertThat(intro.getTitle()).isEqualTo(mContext.getText(
+                com.android.settings.R.string.credman_main_settings_intro_text_primary_only));
+    }
+
+    @Test
+    public void intro_noPreferredProvider_omitsUnavailableAdditionalServices() {
+        Preference intro = new Preference(mContext);
+        intro.setKey("credman_intro");
+        mScreen.addPreference(intro);
+        CredentialManagerPreferenceController controller =
+                createControllerWithServices(Lists.newArrayList(createCredentialProviderInfo()));
+        controller.setSimulateConnectedForTests(true);
+        controller.setSimulateHiddenForTests(Optional.of(true));
+
+        controller.displayPreference(mScreen);
+
+        assertThat(intro.getTitle()).isEqualTo(mContext.getText(
+                com.android.settings.R.string.credman_main_settings_intro_text_primary_only));
+    }
+
+    @Test
     public void buildPreference() {
         CredentialProviderInfo providerInfo1 =
                 createCredentialProviderInfoWithSubtitle(

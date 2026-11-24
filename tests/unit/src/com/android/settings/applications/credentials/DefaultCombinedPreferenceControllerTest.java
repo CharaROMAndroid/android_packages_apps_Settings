@@ -25,7 +25,6 @@ import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.spy;
 import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.when;
 
 import android.content.ActivityNotFoundException;
 import android.content.Context;
@@ -34,16 +33,12 @@ import android.graphics.drawable.Drawable;
 import android.os.Looper;
 import android.os.UserHandle;
 import android.util.AttributeSet;
-import android.view.LayoutInflater;
-import android.view.View;
 
-import androidx.preference.PreferenceViewHolder;
 import androidx.test.core.app.ApplicationProvider;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 
 import com.android.settings.R;
 import com.android.settings.metrics.CredmanMetricsLogger;
-import com.android.settings.testutils.ResourcesUtils;
 
 import org.junit.Before;
 import org.junit.Rule;
@@ -108,10 +103,6 @@ public class DefaultCombinedPreferenceControllerTest {
 
     @Test
     public void ensureUpdatePreferenceForProviderPopulatesInfo() {
-        if (PrimaryProviderPreference.shouldUseNewSettingsUi()) {
-            return;
-        }
-
         PrimaryProviderPreference ppp = createTestPreference();
         Drawable appIcon = mContext.getResources().getDrawable(R.drawable.ic_settings_delete);
 
@@ -124,7 +115,7 @@ public class DefaultCombinedPreferenceControllerTest {
 
         // Set the preference back to none and make sure the view was updated.
         mController.updatePreferenceForProvider(ppp, null, null, null, null, null);
-        assertThat(ppp.getTitle().toString()).isEqualTo("None selected");
+        assertThat(ppp.getTitle().toString()).isEqualTo("Choose a service");
         assertThat(ppp.getSummary()).isNull();
         assertThat(ppp.getIcon()).isNull();
     }
@@ -175,21 +166,22 @@ public class DefaultCombinedPreferenceControllerTest {
         verify(mCredmanMetricsLogger).logEditPreferredServiceEvent(PACKAGE_NAME);
     }
 
-    private PrimaryProviderPreference createTestPreference() {
-        int layoutId =
-                ResourcesUtils.getResourcesId(
-                        mContext, "layout", "preference_credential_manager_with_buttons");
-        PreferenceViewHolder holder =
-                PreferenceViewHolder.createInstanceForTests(
-                        LayoutInflater.from(mContext).inflate(layoutId, null));
-        PreferenceViewHolder holderForTest = spy(holder);
-        View gearView = new View(mContext, null);
-        int gearId = ResourcesUtils.getResourcesId(mContext, "id", "settings_button");
-        when(holderForTest.findViewById(gearId)).thenReturn(gearView);
+    @Test
+    public void rowClick_withoutProvider_launchesPicker() {
+        PrimaryProviderPreference preference = createTestPreference();
+        mController.updatePreferenceForProvider(preference, null, null, null, null, null);
 
+        preference.performClick();
+
+        ArgumentCaptor<Intent> intent = ArgumentCaptor.forClass(Intent.class);
+        verify(mContext).startActivity(intent.capture());
+        assertThat(intent.getValue().getComponent().getClassName())
+                .isEqualTo(CredentialsPickerActivity.class.getName());
+    }
+
+    private PrimaryProviderPreference createTestPreference() {
         PrimaryProviderPreference ppp = new PrimaryProviderPreference(mContext, mAttributes);
         ppp.setDelegate(mDelegate);
-        ppp.onBindViewHolder(holderForTest);
         return ppp;
     }
 }
