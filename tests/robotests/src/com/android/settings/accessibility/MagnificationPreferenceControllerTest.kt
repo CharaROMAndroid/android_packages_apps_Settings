@@ -29,7 +29,6 @@ import com.android.settings.R
 import com.android.settings.core.BasePreferenceController
 import com.android.settings.testutils.shadow.ShadowAccessibilityManager
 import com.android.settings.testutils.shadow.ShadowInputDevice
-import com.android.settingslib.R as SettingsLibR
 import com.google.common.truth.Truth.assertThat
 import org.junit.Before
 import org.junit.Rule
@@ -61,7 +60,7 @@ class MagnificationPreferenceControllerTest {
     }
 
     @Test
-    fun getSummary_magnificationEnabled_returnShortcutOnWithSummary() {
+    fun getSummary_magnificationEnabled_returnShortcutOnOnly() {
         shadowAccessibilityManager.setAccessibilityShortcutTargets(
             UserShortcutType.TRIPLETAP,
             listOf(MAGNIFICATION_CONTROLLER_NAME),
@@ -69,16 +68,12 @@ class MagnificationPreferenceControllerTest {
 
         assertThat(controller.summary.toString())
             .isEqualTo(
-                context.getString(
-                    SettingsLibR.string.preference_summary_default_combination,
-                    context.getText(R.string.accessibility_summary_shortcut_enabled),
-                    context.getText(R.string.magnification_feature_summary),
-                )
+                context.getString(R.string.accessibility_feature_state_on)
             )
     }
 
     @Test
-    fun getSummary_magnificationDisabled_returnShortcutOffWithSummary() {
+    fun getSummary_magnificationDisabled_returnShortcutOffOnly() {
         shadowAccessibilityManager.setAccessibilityShortcutTargets(
             UserShortcutType.TRIPLETAP,
             listOf(),
@@ -86,16 +81,12 @@ class MagnificationPreferenceControllerTest {
 
         assertThat(controller.summary.toString())
             .isEqualTo(
-                context.getString(
-                    SettingsLibR.string.preference_summary_default_combination,
-                    context.getText(R.string.generic_accessibility_feature_shortcut_off),
-                    context.getText(R.string.magnification_feature_summary),
-                )
+                context.getString(R.string.accessibility_feature_state_off)
             )
     }
 
     @Test
-    fun getSummary_defaultShortcut_returnShortcutOffWithSummary() {
+    fun getSummary_defaultShortcut_returnShortcutOffOnly() {
         shadowAccessibilityManager.setAccessibilityShortcutTargets(
             DEFAULT,
             listOf(MAGNIFICATION_CONTROLLER_NAME),
@@ -103,17 +94,13 @@ class MagnificationPreferenceControllerTest {
 
         assertThat(controller.summary.toString())
             .isEqualTo(
-                context.getString(
-                    SettingsLibR.string.preference_summary_default_combination,
-                    context.getText(R.string.generic_accessibility_feature_shortcut_off),
-                    context.getText(R.string.magnification_feature_summary),
-                )
+                context.getString(R.string.accessibility_feature_state_off)
             )
     }
 
     @DisableFlags(com.android.server.accessibility.Flags.FLAG_ENABLE_KEY_GESTURE_SHORTCUT_SETTINGS)
     @Test
-    fun getSummary_keyGestureShortcut_returnShortcutOffWithSummary() {
+    fun getSummary_keyGestureShortcut_returnShortcutOffOnly() {
         shadowAccessibilityManager.setAccessibilityShortcutTargets(
             KEY_GESTURE,
             listOf(MAGNIFICATION_CONTROLLER_NAME),
@@ -121,17 +108,13 @@ class MagnificationPreferenceControllerTest {
 
         assertThat(controller.summary.toString())
             .isEqualTo(
-                context.getString(
-                    SettingsLibR.string.preference_summary_default_combination,
-                    context.getText(R.string.generic_accessibility_feature_shortcut_off),
-                    context.getText(R.string.magnification_feature_summary),
-                )
+                context.getString(R.string.accessibility_feature_state_off)
             )
     }
 
     @EnableFlags(com.android.server.accessibility.Flags.FLAG_ENABLE_KEY_GESTURE_SHORTCUT_SETTINGS)
     @Test
-    fun getSummary_keyGestureShortcut_noKeyboard_returnShortcutOffWithSummary() {
+    fun getSummary_keyGestureShortcut_noKeyboard_returnShortcutOffOnly() {
         setHardwareKeyboard(false)
         shadowAccessibilityManager.setAccessibilityShortcutTargets(
             KEY_GESTURE,
@@ -140,17 +123,13 @@ class MagnificationPreferenceControllerTest {
 
         assertThat(controller.summary.toString())
             .isEqualTo(
-                context.getString(
-                    SettingsLibR.string.preference_summary_default_combination,
-                    context.getText(R.string.generic_accessibility_feature_shortcut_off),
-                    context.getText(R.string.magnification_feature_summary),
-                )
+                context.getString(R.string.accessibility_feature_state_off)
             )
     }
 
     @EnableFlags(com.android.server.accessibility.Flags.FLAG_ENABLE_KEY_GESTURE_SHORTCUT_SETTINGS)
     @Test
-    fun getSummary_keyGestureShortcut_hasKeyboard_returnShortcutOnWithSummary() {
+    fun getSummary_keyGestureShortcut_hasKeyboard_returnShortcutOnOnly() {
         setHardwareKeyboard(true)
         shadowAccessibilityManager.setAccessibilityShortcutTargets(
             KEY_GESTURE,
@@ -159,11 +138,7 @@ class MagnificationPreferenceControllerTest {
 
         assertThat(controller.summary.toString())
             .isEqualTo(
-                context.getString(
-                    SettingsLibR.string.preference_summary_default_combination,
-                    context.getText(R.string.accessibility_summary_shortcut_enabled),
-                    context.getText(R.string.magnification_feature_summary),
-                )
+                context.getString(R.string.accessibility_feature_state_on)
             )
     }
 

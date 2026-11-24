@@ -66,7 +66,6 @@ public class AccessibilitySettings extends DashboardFragment implements
 
     // Preference categories
     private static final String CATEGORY_SCREEN_READER = "screen_reader_category";
-    private static final String CATEGORY_CAPTIONS = "captions_category";
     private static final String CATEGORY_AUDIO = "audio_category";
     private static final String CATEGORY_SPEECH = "speech_category";
     private static final String CATEGORY_DISPLAY = "display_category";
@@ -76,7 +75,7 @@ public class AccessibilitySettings extends DashboardFragment implements
     static final String CATEGORY_INTERACTION_CONTROL = "interaction_control_category";
 
     private static final String[] CATEGORIES = new String[]{
-            CATEGORY_SCREEN_READER, CATEGORY_CAPTIONS, CATEGORY_AUDIO, CATEGORY_DISPLAY,
+            CATEGORY_SCREEN_READER, CATEGORY_AUDIO, CATEGORY_DISPLAY,
             CATEGORY_SPEECH, CATEGORY_INTERACTION_CONTROL, CATEGORY_DOWNLOADED_SERVICES
     };
 
@@ -275,20 +274,15 @@ public class AccessibilitySettings extends DashboardFragment implements
             final boolean shortcutEnabled = AccessibilityUtil.getUserShortcutTypesFromSettings(
                     context, componentName) != DEFAULT;
             serviceState = shortcutEnabled
-                    ? context.getText(R.string.accessibility_summary_shortcut_enabled)
-                    : context.getText(R.string.generic_accessibility_feature_shortcut_off);
+                    ? context.getText(R.string.accessibility_feature_state_on)
+                    : context.getText(R.string.accessibility_feature_state_off);
         } else {
             serviceState = serviceEnabled
                     ? context.getText(R.string.generic_accessibility_service_on)
                     : context.getText(R.string.generic_accessibility_service_off);
         }
 
-        final CharSequence serviceSummary = info.loadSummary(context.getPackageManager());
-        final String stateSummaryCombo = context.getString(
-                com.android.settingslib.R.string.preference_summary_default_combination,
-                serviceState, serviceSummary);
-
-        return TextUtils.isEmpty(serviceSummary) ? serviceState : stateSummaryCombo;
+        return serviceState;
     }
 
     /**
@@ -374,7 +368,7 @@ public class AccessibilitySettings extends DashboardFragment implements
 
         initializePreBundledServicesMapFromArray(CATEGORY_SCREEN_READER,
                 R.array.config_preinstalled_screen_reader_services);
-        initializePreBundledServicesMapFromArray(CATEGORY_CAPTIONS,
+        initializePreBundledServicesMapFromArray(CATEGORY_AUDIO,
                 R.array.config_preinstalled_captions_services);
         initializePreBundledServicesMapFromArray(CATEGORY_AUDIO,
                 R.array.config_preinstalled_audio_services);
@@ -414,6 +408,13 @@ public class AccessibilitySettings extends DashboardFragment implements
             if (mPreBundledServiceComponentToCategoryMap.containsKey(componentName)) {
                 prefCategory = mPreBundledServiceComponentToCategoryMap.get(componentName);
             }
+            // Service labels belong to their packages. Override only the built-in menu's
+            // English row label; leave translated labels and third-party services alone.
+            if (AccessibilityUtils.ACCESSIBILITY_MENU_IN_SYSTEM.equals(componentName)
+                    && "en".equals(getResources().getConfiguration().getLocales().get(0)
+                            .getLanguage())) {
+                preference.setTitle(R.string.chararom_accessibility_menu_title);
+            }
             prefCategory.addPreference(preference);
             mServicePreferences.add(preference);
         }
@@ -421,10 +422,8 @@ public class AccessibilitySettings extends DashboardFragment implements
         // Update the order of all the category according to the order defined in xml file.
         updateCategoryOrderFromArray(CATEGORY_SCREEN_READER,
                 R.array.config_order_screen_reader_services);
-        updateCategoryOrderFromArray(CATEGORY_CAPTIONS,
-                R.array.config_order_captions_services);
         updateCategoryOrderFromArray(CATEGORY_AUDIO,
-                R.array.config_order_audio_services);
+                R.array.config_order_captions_services, R.array.config_order_audio_services);
         updateCategoryOrderFromArray(CATEGORY_INTERACTION_CONTROL,
                 R.array.config_order_interaction_control_services);
         updateCategoryOrderFromArray(CATEGORY_DISPLAY,
@@ -501,10 +500,18 @@ public class AccessibilitySettings extends DashboardFragment implements
      * key with the string array of preference order which is defined in the xml.
      *
      * @param categoryKey The key of the category need to update the order
-     * @param key         The key of the string array which defines the order of category
+     * @param keys        String arrays defining the order, concatenated without duplicate keys
      */
-    private void updateCategoryOrderFromArray(String categoryKey, int key) {
-        String[] services = getResources().getStringArray(key);
+    private void updateCategoryOrderFromArray(String categoryKey, int... keys) {
+        List<String> orderedServices = new ArrayList<>();
+        for (int key : keys) {
+            for (String service : getResources().getStringArray(key)) {
+                if (!orderedServices.contains(service)) {
+                    orderedServices.add(service);
+                }
+            }
+        }
+        String[] services = orderedServices.toArray(new String[0]);
         PreferenceCategory category = mCategoryToPrefCategoryMap.get(categoryKey);
         int preferenceCount = category.getPreferenceCount();
         int serviceLength = services.length;
