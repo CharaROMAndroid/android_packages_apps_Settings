@@ -31,6 +31,18 @@
 
     <PreferenceCategory
         android:key="accounts_and_backup_backup_category"
-        android:title="@string/accounts_and_backup_backup_category_title" />
+        android:title="@string/accounts_and_backup_backup_category_title">
+        <Preference
+            android:key="accounts_and_backup_backup"
+            android:title="@string/privacy_settings_title"
+            android:summary="@string/summary_placeholder"
+            android:icon="@drawable/ic_settings_backup"
+            settings:controller="com.android.settings.backup.AccountsAndBackupPreferenceController">
+            <intent
+                android:action="android.intent.action.MAIN"
+                android:targetPackage="com.android.settings"
+                android:targetClass="com.android.settings.backup.UserBackupSettingsActivity" />
+        </Preference>
+    </PreferenceCategory>
 
 </PreferenceScreen>

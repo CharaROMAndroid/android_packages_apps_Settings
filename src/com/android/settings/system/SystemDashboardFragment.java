@@ -28,6 +28,9 @@ import androidx.preference.PreferenceGroup;
 import androidx.preference.PreferenceScreen;
 
 import com.android.settings.R;
+import com.android.settings.backup.UserBackupSettingsActivity;
+import com.android.settings.flags.Flags;
+import com.android.settingslib.drawer.Tile;
 import com.android.settings.dashboard.DashboardFragment;
 import com.android.settings.search.BaseSearchIndexProvider;
 import com.android.settings.utils.DesktopSettingsUtils;
@@ -76,6 +79,19 @@ public class SystemDashboardFragment extends DashboardFragment {
                 }
             }
         }
+    }
+
+    @Override
+    protected boolean displayTile(Tile tile) {
+        // Backup now lives in Accounts and backup. Keep its exported activity and
+        // search result intact, and retain the old tile when the new screen is disabled.
+        if (Flags.enableAccountsAndBackupScreen() && tile != null
+                && tile.getIntent().getComponent() != null
+                && UserBackupSettingsActivity.class.getName().equals(
+                        tile.getIntent().getComponent().getClassName())) {
+            return false;
+        }
+        return super.displayTile(tile);
     }
 
     private void movePreference(Preference preference, PreferenceCategory targetCategory) {
