@@ -27,7 +27,6 @@ import android.os.UserHandle;
 import android.provider.Settings;
 import android.service.autofill.AutofillService;
 import android.service.autofill.AutofillServiceInfo;
-import android.text.TextUtils;
 import android.util.Log;
 import android.view.autofill.AutofillManager;
 
@@ -128,7 +127,7 @@ public class DefaultCombinedPreferenceController extends DefaultAppPreferenceCon
             @Nullable String packageName,
             @Nullable CharSequence settingsActivity) {
         if (appName == null) {
-            preference.setTitle(R.string.credman_app_list_preference_none);
+            preference.setTitle(R.string.credman_choose_service);
         } else {
             preference.setTitle(appName);
         }
@@ -159,10 +158,6 @@ public class DefaultCombinedPreferenceController extends DefaultAppPreferenceCon
                             startActivity(createIntentToOpenPicker());
                         }
                     });
-
-            // Hide the open button if there is no defined settings activity.
-            primaryPref.setOpenButtonVisible(!TextUtils.isEmpty(settingsActivity));
-            primaryPref.setButtonsCompactMode(appName != null);
         }
     }
 

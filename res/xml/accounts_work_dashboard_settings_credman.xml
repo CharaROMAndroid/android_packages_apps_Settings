@@ -23,6 +23,7 @@
     settings:keywords="@string/keywords_accounts">
 
     <com.android.settingslib.widget.TopIntroPreference
+      android:key="credman_intro"
       android:title="@string/credman_main_settings_intro_text" />
 
     <PreferenceCategory
