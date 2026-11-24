@@ -42,12 +42,6 @@
         android:fragment="com.android.settings.gestures.PowerMenuSettings"
         settings:controller="com.android.settings.gestures.PowerMenuPreferenceController" />
 
-    <com.android.settingslib.PrimarySwitchPreference
-        android:key="gesture_prevent_ringing_summary"
-        android:order="30"
-        android:title="@string/gesture_prevent_ringing_screen_title"
-        settings:controller="com.android.settings.gestures.PreventRingingParentPreferenceController" />
-
     <Preference
         android:key="gesture_double_tap_screen_input_summary"
         android:order="40"
