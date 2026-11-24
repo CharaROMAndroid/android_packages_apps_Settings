@@ -12833,7 +12833,7 @@
     <string name="dashboard_title_passwords_passkeys">Passwords &amp; passkeys</string>
 
     <!-- Title for setting tile leading to accounts & backup settings [CHAR LIMIT=40]-->
-    <string name="accounts_and_backup_title">Accounts and backup</string>
+    <string name="accounts_and_backup_title">Accounts &amp; backup</string>
     <!-- Summary for setting tile leading to accounts & backup settings [CHAR LIMIT=100]-->
     <string name="accounts_and_backup_backup_summary">Back up apps and data</string>
     <string name="accounts_and_backup_summary">Back up data, copy data from another device</string>
