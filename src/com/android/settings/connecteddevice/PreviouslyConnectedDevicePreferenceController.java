@@ -204,7 +204,9 @@ public class PreviouslyConnectedDevicePreferenceController extends BasePreferenc
                     order += 1;
                 }
             }
-            mPreferenceGroup.addPreference(mSeeAllPreference);
+            if (mSeeAllPreference.getParent() == null) {
+                mPreferenceGroup.addPreference(mSeeAllPreference);
+            }
             updatePreferenceVisibility();
         });
     }

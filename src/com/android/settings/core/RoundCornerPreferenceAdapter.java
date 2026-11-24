@@ -119,7 +119,45 @@ public class RoundCornerPreferenceAdapter extends PreferenceGroupAdapter {
         mappingPreferenceGroup(mRoundCornerMappingList, mPreferenceGroup);
     }
 
+    private void mappingInlineCard(List<Integer> visibleList, PreferenceGroup group,
+            List<Integer> rowIndices) {
+        for (int i = 0; i < group.getPreferenceCount(); i++) {
+            Preference preference = group.getPreference(i);
+            if (!preference.isVisible()) continue;
+            int index = visibleList.size();
+            visibleList.add(0);
+            if (preference instanceof
+                    com.android.settings.connecteddevice.InlineDevicePreferenceGroup) {
+                mappingInlineCard(visibleList, (PreferenceGroup) preference, rowIndices);
+            } else {
+                visibleList.set(index, ROUND_CORNER_CENTER);
+                rowIndices.add(index);
+            }
+        }
+    }
+
     private void mappingPreferenceGroup(List<Integer> visibleList, PreferenceGroup group) {
+        if (group instanceof PreferenceCategory) {
+            boolean hasInlineGroup = false;
+            for (int i = 0; i < group.getPreferenceCount(); i++) {
+                if (group.getPreference(i) instanceof
+                        com.android.settings.connecteddevice.InlineDevicePreferenceGroup) {
+                    hasInlineGroup = true;
+                    break;
+                }
+            }
+            if (hasInlineGroup) {
+                List<Integer> rows = new ArrayList<>();
+                mappingInlineCard(visibleList, group, rows);
+                if (!rows.isEmpty()) {
+                    int first = rows.get(0);
+                    int last = rows.get(rows.size() - 1);
+                    visibleList.set(first, visibleList.get(first) | ROUND_CORNER_TOP);
+                    visibleList.set(last, visibleList.get(last) | ROUND_CORNER_BOTTOM);
+                }
+                return;
+            }
+        }
         int groupSize = group.getPreferenceCount();
         int firstVisible = 0;
         int lastVisible = 0;

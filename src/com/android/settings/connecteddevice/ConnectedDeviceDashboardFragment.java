@@ -16,6 +16,9 @@
 package com.android.settings.connecteddevice;
 
 import android.app.settings.SettingsEnums;
+import android.bluetooth.BluetoothAdapter;
+import android.content.BroadcastReceiver;
+import android.content.IntentFilter;
 import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
@@ -56,6 +59,32 @@ import com.android.settingslib.search.SearchIndexable;
 public class ConnectedDeviceDashboardFragment extends DashboardFragment {
 
     private BluetoothEnabler mBluetoothEnabler;
+    private final BroadcastReceiver mBluetoothCardReceiver = new BroadcastReceiver() {
+        @Override
+        public void onReceive(Context context, Intent intent) {
+            if (BluetoothAdapter.ACTION_STATE_CHANGED.equals(intent.getAction())) {
+                updateBluetoothCard(intent.getIntExtra(
+                        BluetoothAdapter.EXTRA_STATE, BluetoothAdapter.ERROR));
+            }
+        }
+    };
+
+    @VisibleForTesting
+    void updateBluetoothCard(int state) {
+        // Gate containers so child controllers cannot bring rows back while off.
+        boolean enabled = state == BluetoothAdapter.STATE_ON;
+        Preference activeRows = findPreference("bluetooth_active_rows");
+        Preference seeAll = findPreference("bluetooth_active_see_all");
+        Preference saved = findPreference("bluetooth_saved_devices_off");
+        if (activeRows != null) activeRows.setVisible(enabled);
+        if (seeAll != null) seeAll.setVisible(enabled);
+        if (saved != null) saved.setVisible(!enabled);
+    }
+
+    private void refreshBluetoothCard() {
+        BluetoothAdapter adapter = BluetoothAdapter.getDefaultAdapter();
+        updateBluetoothCard(adapter == null ? BluetoothAdapter.STATE_OFF : adapter.getState());
+    }
 
     private static final String TAG = "ConnectedDeviceFrag";
     private static final String SETTINGS_SEARCH_ACTION =
@@ -140,6 +169,7 @@ public class ConnectedDeviceDashboardFragment extends DashboardFragment {
             }
         }
         super.onCreate(state);
+        refreshBluetoothCard();
         RestrictedSwitchPreference toggle = findPreference("use_bluetooth");
         if (toggle != null) {
             mBluetoothEnabler = new BluetoothEnabler(getContext(),
@@ -153,11 +183,16 @@ public class ConnectedDeviceDashboardFragment extends DashboardFragment {
     @Override
     public void onStart() {
         super.onStart();
+        getContext().registerReceiver(mBluetoothCardReceiver,
+                new IntentFilter(BluetoothAdapter.ACTION_STATE_CHANGED),
+                Context.RECEIVER_EXPORTED);
+        refreshBluetoothCard();
         if (mBluetoothEnabler != null) mBluetoothEnabler.resume(getContext());
     }
 
     @Override
     public void onStop() {
+        getContext().unregisterReceiver(mBluetoothCardReceiver);
         if (mBluetoothEnabler != null) mBluetoothEnabler.pause();
         super.onStop();
     }
