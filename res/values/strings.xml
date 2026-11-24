@@ -12882,6 +12882,10 @@
     <string name="credman_limit_error_msg">Turn off at least 1 service to add another</string>
 
     <!-- Message that tells the user what the credential provider setting screen is used for. [CHAR_LIMIT=NONE] -->
+    <!-- Preferred provider row when no credential or autofill provider is selected. -->
+    <string name="credman_choose_service">Choose a service</string>
+    <!-- Intro when there are no additional credential providers to turn on. -->
+    <string name="credman_main_settings_intro_text_primary_only">Choose your preferred service to save data for sign-in and autofill suggestions.</string>
     <string name="credman_main_settings_intro_text">Choose your preferred service to save data for sign-in and autofill suggestions. Turn on additional services if you\'d like them to provide suggestions too.</string>
 
     <!-- Message of the warning dialog for enabling the credential provider. [CHAR_LIMIT=NONE] -->

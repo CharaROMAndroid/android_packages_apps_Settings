@@ -443,6 +443,16 @@ public class CredentialManagerPreferenceController extends BasePreferenceControl
 
         maybeUpdateListOfPrefs(providerPair);
         maybeUpdatePreferenceVisibility(providerPair);
+
+        final Preference intro = screen.findPreference("credman_intro");
+        if (intro != null) {
+            final boolean hasAdditionalProviders =
+                    mPreferenceGroup != null && mPreferenceGroup.isVisible()
+                            && !mPrefs.isEmpty();
+            intro.setTitle(hasAdditionalProviders
+                    ? R.string.credman_main_settings_intro_text
+                    : R.string.credman_main_settings_intro_text_primary_only);
+        }
     }
 
     private void maybeUpdateListOfPrefs(
