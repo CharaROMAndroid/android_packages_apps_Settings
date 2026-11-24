@@ -31,6 +31,7 @@ import androidx.preference.Preference;
 
 import com.android.settings.Utils;
 import com.android.settings.biometrics.activeunlock.ActiveUnlockStatusUtils;
+import com.android.settings.flags.Flags;
 
 public class FaceSettingsAppsPreferenceController extends
         FaceSettingsPreferenceController {
@@ -98,6 +99,10 @@ public class FaceSettingsAppsPreferenceController extends
 
     @Override
     public int getAvailabilityStatus() {
+        // Match the setting selected by BiometricService, including search availability.
+        if (!Flags.biometricsOnboardingEducation()) {
+            return UNSUPPORTED_ON_DEVICE;
+        }
         final ActiveUnlockStatusUtils activeUnlockStatusUtils =
                 new ActiveUnlockStatusUtils(mContext);
         if ((!Utils.hasFaceHardware(mContext)

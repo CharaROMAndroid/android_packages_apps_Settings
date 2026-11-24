@@ -25,6 +25,7 @@ import android.provider.Settings;
 import androidx.preference.Preference;
 
 import com.android.settings.Utils;
+import com.android.settings.flags.Flags;
 import com.android.settingslib.RestrictedSwitchPreference;
 
 /**
@@ -69,6 +70,10 @@ public class FaceSettingsKeyguardPreferenceController extends FaceSettingsPrefer
 
     @Override
     public int getAvailabilityStatus() {
+        // Match the setting selected by BiometricService, including search availability.
+        if (Flags.biometricsOnboardingEducation()) {
+            return UNSUPPORTED_ON_DEVICE;
+        }
         // When the device supports multiple biometrics auth, this preference will be unavailable.
         return Utils.isMultipleBiometricsSupported(mContext) ? UNSUPPORTED_ON_DEVICE : AVAILABLE;
     }
