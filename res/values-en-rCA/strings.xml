@@ -5828,8 +5828,8 @@
     <string name="accessibility_fingerprint_label" msgid="5017431423168191733">"Fingerprint sensor"</string>
     <string name="flash_notifications_title" msgid="4490438861180492311">"Flash notifications"</string>
     <string name="flash_notifications_about_title" msgid="9004351252928121214">"About flash notifications"</string>
-    <string name="flash_notifications_summary_off" msgid="5425509923465184385">"Off / Get alerted with a camera or screen flash for notifications and alarms"</string>
-    <string name="flash_notifications_summary_on" msgid="7750683903778104666">"On / Get alerted with a camera or screen flash for notifications and alarms"</string>
+    <string name="flash_notifications_summary_off" msgid="5425509923465184385">Off</string>
+    <string name="flash_notifications_summary_on" msgid="7750683903778104666">On</string>
     <string name="flash_notifications_intro" msgid="8409873413480928249">"Flash the camera light or the screen when you receive notifications or when alarms sound"</string>
     <string name="flash_notifications_intro_without_camera_flash" msgid="6297337174487793891">"Flash the screen when you receive notifications or when alarms sound"</string>
     <string name="flash_notifications_note" msgid="2426125248448055075">"Use flash notifications with caution if you\'re light sensitive"</string>
@@ -5867,8 +5867,8 @@
     <string name="color_inversion_feature_summary" msgid="1199876648549627647">"Turns light screens dark and dark screens light"</string>
     <string name="magnification_feature_summary" msgid="4403387702011660253">"Zoom in to make content larger on your screen"</string>
     <string name="autoclick_disabled" msgid="3213396804955002120">"Off"</string>
-    <string name="show_captions_disabled" msgid="924366862253349790">"Off / Customize caption size and style"</string>
-    <string name="show_captions_enabled" msgid="3495595825041704052">"On / Customize caption size and style"</string>
+    <string name="show_captions_disabled" msgid="924366862253349790">Off</string>
+    <string name="show_captions_enabled" msgid="3495595825041704052">On</string>
     <string name="live_caption_disabled" msgid="3562035026547887366">"Off"</string>
     <string name="live_caption_enabled" msgid="5269360946200718949">"On"</string>
     <string name="audio_seek_bar_state_left_first" msgid="1641359989891833888">"Audio <xliff:g id="PERCENT_LEFT">%1$s</xliff:g> left, <xliff:g id="PERCENT_RIGHT">%2$s</xliff:g> right"</string>
