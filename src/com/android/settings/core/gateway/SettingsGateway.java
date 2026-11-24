@@ -237,6 +237,11 @@ public class SettingsGateway {
      * security exception if the fragment it needs to display is not in this list.
      */
     public static final String[] ENTRY_FRAGMENTS = {
+            // Canonical destinations for consolidated preferences and stale search links.
+            "com.android.settings.accessibility.IncomingCallFlashSettings",
+            "com.android.settings.display.AmbientPreferenceFragment",
+            "com.crdroid.settings.fragments.StatusBar",
+            "com.crdroid.settings.fragments.lockscreen.CustomClockPreview",
             AdvancedConnectedDeviceDashboardFragment.class.getName(),
             CreateShortcut.class.getName(),
             BluetoothPairingDetail.class.getName(),

@@ -48,11 +48,6 @@
             android:fragment="com.android.settings.communal.WidgetsOnLockscreenFragment"
             settings:controller="com.android.settings.display.WidgetsOnLockscreenPreferenceController"/>
 
-        <com.android.settingslib.RestrictedSwitchPreference
-            android:key="security_lockscreen_add_users_when_locked"
-            android:title="@string/user_add_on_lockscreen_menu"
-            settings:controller="com.android.settings.users.AddUserWhenLockedPreferenceController" />
-
         <com.android.settingslib.RestrictedPreference
             android:key="owner_info_settings"
             android:title="@string/owner_info_settings_title"
@@ -89,11 +84,6 @@
             android:summary="@string/summary_placeholder"
             settings:controller="com.android.settings.display.CustomizableLockScreenQuickAffordancesPreferenceController" />
 
-        <SwitchPreferenceCompat
-            android:key="lockscreen_double_line_clock_switch"
-            android:title="@string/lockscreen_double_line_clock_setting_toggle"
-            android:summary="@string/lockscreen_double_line_clock_summary"
-            settings:controller="com.android.settings.display.LockscreenClockPreferenceController" />
     </PreferenceCategory>
 
     <PreferenceCategory
