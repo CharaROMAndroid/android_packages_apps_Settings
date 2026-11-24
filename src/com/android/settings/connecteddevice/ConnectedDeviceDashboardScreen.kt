@@ -57,6 +57,8 @@ open class ConnectedDeviceDashboardScreen :
     override val highlightMenuKey
         get() = R.string.menu_key_connected_devices
 
+    // Bluetooth card visibility and adapter-state lifecycle are shared with the
+    // legacy fragment via the supplemental XML, including transient adapter states.
     override fun hasCompleteHierarchy() = false
 
     override fun fragmentClass(): Class<out Fragment>? =

@@ -107,6 +107,36 @@ public class ConnectedDeviceDashboardFragmentTest {
                 .isSameInstanceAs(toggle);
     }
 
+
+    @Test
+    public void bluetoothCard_onlyOnShowsActiveRows_savedRemainsReachable() {
+        ConnectedDeviceDashboardFragment fragment = spy(mFragment);
+        androidx.preference.Preference active = new androidx.preference.Preference(mContext);
+        androidx.preference.Preference seeAll = new androidx.preference.Preference(mContext);
+        androidx.preference.Preference saved = new androidx.preference.Preference(mContext);
+        doReturn(active).when(fragment).findPreference("bluetooth_active_rows");
+        doReturn(seeAll).when(fragment).findPreference("bluetooth_active_see_all");
+        doReturn(saved).when(fragment).findPreference("bluetooth_saved_devices_off");
+        for (int state : new int[] {
+                android.bluetooth.BluetoothAdapter.STATE_OFF,
+                android.bluetooth.BluetoothAdapter.STATE_TURNING_ON,
+                android.bluetooth.BluetoothAdapter.STATE_ON,
+                android.bluetooth.BluetoothAdapter.STATE_TURNING_OFF,
+                android.bluetooth.BluetoothAdapter.STATE_ON,
+                android.bluetooth.BluetoothAdapter.ERROR}) {
+            fragment.updateBluetoothCard(state);
+            boolean on = state == android.bluetooth.BluetoothAdapter.STATE_ON;
+            assertThat(active.isVisible()).isEqualTo(on);
+            assertThat(seeAll.isVisible()).isEqualTo(on);
+            assertThat(saved.isVisible()).isEqualTo(!on);
+        }
+    }
+
+    @Test
+    public void bluetoothCard_missingPreferencesDoesNotCrash() {
+        spy(mFragment).updateBluetoothCard(android.bluetooth.BluetoothAdapter.STATE_OFF);
+    }
+
     @Before
     public void setUp() {
         MockitoAnnotations.initMocks(this);

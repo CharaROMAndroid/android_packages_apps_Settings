@@ -30,6 +30,10 @@
             android:title="@string/bluetooth_main_switch_title"
             settings:userRestriction="no_config_bluetooth"
             settings:useAdminDisabledSummary="true" />
+        <com.android.settings.connecteddevice.InlineDevicePreferenceGroup
+            android:key="bluetooth_active_rows"
+            android:order="1"
+            settings:isPreferenceVisible="false">
         <Preference
             android:key="bluetooth_screen_bt_pair_rename_devices"
             android:order="1"
@@ -55,13 +59,6 @@
         android:entryValues="@array/custom_timeout_values"
         settings:controller="com.android.settings.bluetooth.BluetoothTimeoutPreferenceController"/>
 
-        <Preference
-            android:fragment="com.android.settings.connecteddevice.PreviouslyConnectedDeviceDashboardFragment"
-            android:icon="@drawable/ic_chevron_right_24dp"
-            android:key="previously_connected_devices_see_all"
-            android:order="1000"
-            android:title="@string/previous_connected_see_all"
-            settings:searchable="false" />
     <com.android.settings.connecteddevice.InlineDevicePreferenceGroup android:order="20">
       <com.android.settings.slices.SlicePreference
           android:key="bt_nearby_slice" android:order="20"
@@ -111,6 +108,25 @@
             settings:searchable="false" />
     </com.android.settings.connecteddevice.InlineDevicePreferenceGroup>
 
+        </com.android.settings.connecteddevice.InlineDevicePreferenceGroup>
+        <com.android.settings.connecteddevice.InlineDevicePreferenceGroup
+            android:key="bluetooth_active_see_all"
+            android:order="1000"
+            settings:isPreferenceVisible="false">
+        <Preference
+            android:fragment="com.android.settings.connecteddevice.PreviouslyConnectedDeviceDashboardFragment"
+            android:icon="@drawable/ic_chevron_right_24dp"
+            android:key="previously_connected_devices_see_all"
+            android:order="1000"
+            android:title="@string/previous_connected_see_all"
+            settings:searchable="false" />
+        </com.android.settings.connecteddevice.InlineDevicePreferenceGroup>
+        <Preference
+            android:key="bluetooth_saved_devices_off"
+            android:order="1001"
+            android:title="@string/connected_device_saved_title"
+            android:fragment="com.android.settings.connecteddevice.PreviouslyConnectedDeviceDashboardFragment"
+            settings:searchable="false" />
     </PreferenceCategory>
 
     <com.android.settingslib.widget.UntitledPreferenceCategory android:key="connection_services">
