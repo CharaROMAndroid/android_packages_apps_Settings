@@ -46,6 +46,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.content.ContextCompat;
 import androidx.preference.Preference;
+import androidx.preference.PreferenceScreen;
 
 import com.android.internal.content.PackageMonitor;
 import com.android.settings.R;
@@ -212,6 +213,38 @@ public class DefaultCombinedPicker extends DefaultAppPickerFragment {
         updateCandidates();
         addAddServicePreference();
         addTopIntroPreference();
+    }
+
+    @Override
+    public void updateCandidates() {
+        super.updateCandidates();
+
+        // This shared hierarchy is used by both legacy and Catalyst screens,
+        // including work and private profiles.
+        final PreferenceScreen screen = getPreferenceScreen();
+        boolean hasProvider = false;
+        for (int i = 0; i < screen.getPreferenceCount(); i++) {
+            final Preference preference = screen.getPreference(i);
+            if (preference instanceof SelectorWithWidgetPreference) {
+                if (TextUtils.isEmpty(preference.getKey())) {
+                    preference.setIcon(R.drawable.ic_block);
+                } else {
+                    hasProvider = true;
+                }
+            }
+        }
+
+        // updateCandidates clears the screen, so package changes also remove
+        // this message as soon as a provider becomes available.
+        if (!hasProvider) {
+            final Preference emptyPreference = new Preference(getPrefContext());
+            emptyPreference.setKey("credman_picker_empty");
+            emptyPreference.setSummary(R.string.credman_picker_no_password_managers);
+            emptyPreference.setSelectable(false);
+            emptyPreference.setPersistent(false);
+            emptyPreference.setOrder(Integer.MAX_VALUE - 2);
+            screen.addPreference(emptyPreference);
+        }
     }
 
     @Override
