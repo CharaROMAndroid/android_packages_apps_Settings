@@ -144,6 +144,7 @@ android_library {
         "org.lineageos.platform.internal",
         "LineagePreferenceLib",
         "SystemUISharedLib",
+        "SystemUICustomizationLib",
 
         "commonutils",
     ],
