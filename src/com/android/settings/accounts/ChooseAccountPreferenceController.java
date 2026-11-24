@@ -38,6 +38,7 @@ import androidx.annotation.VisibleForTesting;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceScreen;
 
+import com.android.settings.R;
 import com.android.settings.core.BasePreferenceController;
 import com.android.settingslib.RestrictedLockUtils;
 import com.android.settingslib.RestrictedLockUtilsInternal;
@@ -206,6 +207,14 @@ public class ChooseAccountPreferenceController extends BasePreferenceController 
                 mScreen.addPreference(p);
             }
         } else {
+            final Preference emptyState = new Preference(context);
+            emptyState.setKey("add_account_empty");
+            emptyState.setSummary(R.string.add_account_empty);
+            emptyState.setSelectable(false);
+            emptyState.setPersistent(false);
+            emptyState.setIconSpaceReserved(false);
+            mScreen.addPreference(emptyState);
+
             if (mAuthorities != null && Log.isLoggable(TAG, Log.VERBOSE)) {
                 final StringBuilder auths = new StringBuilder();
                 for (String a : mAuthorities) {

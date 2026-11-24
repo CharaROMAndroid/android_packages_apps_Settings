@@ -161,7 +161,7 @@ public class ChooseAccountPreferenceControllerTest {
     }
 
     @Test
-    public void updateAuthDescriptions_noProvider_shouldNotAddPreference() {
+    public void updateAuthDescriptions_noMatchingProvider_shouldShowEmptyState() {
         final AuthenticatorDescription authDesc = new AuthenticatorDescription("com.acct1",
                 "com.android.settings",
                 R.string.header_add_an_account, 0, 0, 0, false);
@@ -179,7 +179,27 @@ public class ChooseAccountPreferenceControllerTest {
         mController.displayPreference(mPreferenceScreen);
 
         assertThat(mActivity.isFinishing()).isFalse();
-        assertThat(mPreferenceScreen.getPreferenceCount()).isEqualTo(0);
+        assertThat(mPreferenceScreen.getPreferenceCount()).isEqualTo(1);
+        final Preference emptyState = mPreferenceScreen.findPreference("add_account_empty");
+        assertThat(emptyState).isNotNull();
+        assertThat(emptyState.getSummary()).isEqualTo(
+                mContext.getString(R.string.add_account_empty));
+        assertThat(emptyState.isSelectable()).isFalse();
+    }
+
+    @Test
+    public void updateAuthDescriptions_noAuthenticators_shouldShowEmptyState() {
+        mController.initialize(null, null, new UserHandle(3), mActivity);
+        mController.displayPreference(mPreferenceScreen);
+
+        assertThat(mActivity.isFinishing()).isFalse();
+        assertThat(mPreferenceScreen.getPreferenceCount()).isEqualTo(1);
+        final Preference emptyState = mPreferenceScreen.findPreference("add_account_empty");
+        assertThat(emptyState).isNotNull();
+        assertThat(emptyState.getSummary()).isEqualTo(
+                mContext.getString(R.string.add_account_empty));
+        assertThat(emptyState.isSelectable()).isFalse();
+        assertThat(mController.handlePreferenceTreeClick(emptyState)).isFalse();
     }
 
     @Test
@@ -210,5 +230,6 @@ public class ChooseAccountPreferenceControllerTest {
         mController.displayPreference(mPreferenceScreen);
 
         assertThat(mPreferenceScreen.getPreferenceCount()).isEqualTo(2);
+        assertThat((Preference) mPreferenceScreen.findPreference("add_account_empty")).isNull();
     }
 }
