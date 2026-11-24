@@ -25,6 +25,7 @@ import android.provider.Settings;
 import androidx.preference.Preference;
 
 import com.android.settings.Utils;
+import com.android.settings.flags.Flags;
 
 /**
  * Preference controller for Face settings page controlling the ability to use
@@ -78,6 +79,10 @@ public class FaceSettingsAppPreferenceController extends FaceSettingsPreferenceC
 
     @Override
     public int getAvailabilityStatus() {
+        // Match the setting selected by BiometricService, including search availability.
+        if (Flags.biometricsOnboardingEducation()) {
+            return UNSUPPORTED_ON_DEVICE;
+        }
         // When the device supports multiple biometrics auth, this preference will be hidden.
         if (Utils.isMultipleBiometricsSupported(mContext)) {
             return UNSUPPORTED_ON_DEVICE;
