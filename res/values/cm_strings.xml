@@ -357,4 +357,5 @@ Duress PIN works the same way duress password does."</string>
     <string name="state_hiding_no_apps">No matching apps</string>
     <string name="state_hiding_no_apps_summary">Try another name or package, or show system apps.</string>
     <string name="connected_devices_other_settings">Other settings</string>
+    <string name="credman_picker_no_password_managers">No password managers installed</string>
 </resources>
