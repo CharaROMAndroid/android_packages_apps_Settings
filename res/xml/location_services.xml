@@ -20,18 +20,18 @@
                   android:title="@string/location_services_preference_title"
                   settings:controller="com.android.settings.location.LocationInjectedServicesPreferenceController">
 
-        <com.android.settingslib.RestrictedPreference
-            android:fragment="com.android.settings.location.WifiScanningFragment"
+        <com.android.settingslib.RestrictedSwitchPreference
             android:order="1000"
             android:key="location_services_wifi_scanning"
             android:title="@string/location_scanning_wifi_always_scanning_title"
+            android:summary="@string/location_scanning_wifi_always_scanning_description"
             settings:controller="com.android.settings.location.LocationServicesWifiScanningPreferenceController"/>
 
-        <com.android.settingslib.RestrictedPreference
-            android:fragment="com.android.settings.location.BluetoothScanningFragment"
+        <com.android.settingslib.RestrictedSwitchPreference
             android:order="1001"
             android:key="location_services_bluetooth_scanning"
             android:title="@string/location_scanning_bluetooth_always_scanning_title"
+            android:summary="@string/location_scanning_bluetooth_always_scanning_description"
             settings:controller="com.android.settings.location.LocationServicesBluetoothScanningPreferenceController"/>
 
 </PreferenceScreen>

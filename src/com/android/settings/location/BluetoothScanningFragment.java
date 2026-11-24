@@ -74,6 +74,11 @@ public class BluetoothScanningFragment extends DashboardFragment {
             new BaseSearchIndexProvider(R.xml.location_services_bluetooth_scanning) {
 
                 @Override
+                protected boolean isPageSearchEnabled(Context context) {
+                    return false;
+                }
+
+                @Override
                 public List<AbstractPreferenceController> createPreferenceControllers(Context
                         context) {
                     return buildPreferenceControllers(context);
