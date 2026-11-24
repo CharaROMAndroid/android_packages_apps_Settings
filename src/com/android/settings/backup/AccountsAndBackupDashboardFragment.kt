@@ -23,6 +23,7 @@ import android.os.UserHandle
 import android.os.UserHandle.myUserId
 import android.os.UserManager
 import androidx.preference.Preference
+import androidx.preference.PreferenceCategory
 import com.android.settings.CatalystFragment
 import com.android.settings.R
 import com.android.settings.accounts.ManageAccountsScreen
@@ -78,6 +79,27 @@ class AccountsAndBackupDashboardFragment : CatalystFragment() {
         // Ensure injected entries launch as the correct user.
         tile?.intent?.putExtra(EXTRA_USER, user)
         return super.displayTile(tile)
+    }
+
+    override fun refreshDashboardTiles(tag: String) {
+        super.refreshDashboardTiles(tag)
+        updateBackupCategoryVisibility()
+    }
+
+    override fun updatePreferenceStates() {
+        super.updatePreferenceStates()
+        updateBackupCategoryVisibility()
+    }
+
+    private fun updateBackupCategoryVisibility() {
+        findPreference<Preference>("accounts_and_backup_backup")?.isVisible =
+            BackupSettingsHelper(requireContext()).isBackupServiceActive()
+        // Recheck after injected tiles are added/removed, including configurations
+        // without an active backup service or an external data-transfer provider.
+        val category =
+            findPreference<PreferenceCategory>(AccountsAndBackupScreen.KEY_BACKUP) ?: return
+        category.isVisible =
+            (0 until category.preferenceCount).any { category.getPreference(it).isVisible }
     }
 
     companion object {

@@ -70,6 +70,7 @@ open class AccountsAndBackupScreen : PreferenceScreenMixin, PreferenceIconProvid
 
     override fun getMetricsCategory() = SettingsEnums.ACCOUNTS_AND_BACKUP
 
+    // The XML supplement supplies the transport-backed Backup row in both UI modes.
     override fun hasCompleteHierarchy() = false
 
     override fun getPreferenceHierarchy(context: Context, coroutineScope: CoroutineScope) =
