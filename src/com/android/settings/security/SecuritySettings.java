@@ -55,6 +55,20 @@ public class SecuritySettings extends DashboardFragment {
     @VisibleForTesting
     static final String KEY_FACE_SETTINGS = "face_settings";
 
+    private final DuressMigrationBanner mDuressMigrationBanner = new DuressMigrationBanner();
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        mDuressMigrationBanner.start(getPreferenceScreen());
+    }
+
+    @Override
+    public void onPause() {
+        mDuressMigrationBanner.stop();
+        super.onPause();
+    }
+
     @Override
     public int getMetricsCategory() {
         return SettingsEnums.SECURITY;
