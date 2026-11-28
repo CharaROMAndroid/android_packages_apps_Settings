@@ -15712,4 +15712,10 @@
     <string name="sim_pin_status_on">SIM PIN on</string>
     <string name="sim_pin_status_off">Off</string>
     <string name="sim_pin_status_some">SIM PIN on for some SIMs</string>
+    <!-- Title of the Security banner shown when a user needs to set up duress credentials again. [CHAR LIMIT=NONE] -->
+    <string name="duress_migration_banner_title">Reset your Duress credentials</string>
+    <!-- Summary of the Security banner shown when previous duress credentials could not be upgraded. [CHAR LIMIT=NONE] -->
+    <string name="duress_migration_banner_summary">Automatic migration failed after changes to the Duress credential architecture. Please reset the Duress credentials to ensure proper safety of the system.</string>
+    <!-- Button that opens the duress credential settings. [CHAR LIMIT=NONE] -->
+    <string name="duress_migration_banner_action">Open Duress settings</string>
 </resources>

@@ -30,6 +30,7 @@ import com.android.settings.safetycenter.ui.SafetyCenterSessionUtils.getOrGenera
 import com.android.settings.safetycenter.ui.model.LiveSafetyCenterViewModel
 import com.android.settings.safetycenter.ui.model.LiveSafetyCenterViewModelFactory
 import com.android.settings.search.BaseSearchIndexProvider
+import com.android.settings.security.DuressMigrationBanner
 import com.android.settingslib.core.AbstractPreferenceController
 import com.android.settingslib.search.SearchIndexable
 import com.android.settingslib.search.SearchIndexableRaw
@@ -45,6 +46,8 @@ import com.android.settingslib.search.SearchIndexableRaw
 @SuppressLint("MissingPermission")
 @SearchIndexable
 class SafetyCenterFragment : DashboardFragment() {
+    private val duressMigrationBanner = DuressMigrationBanner()
+
     private val viewModel: LiveSafetyCenterViewModel by viewModels {
         LiveSafetyCenterViewModelFactory(requireActivity().application)
     }
@@ -101,8 +104,16 @@ class SafetyCenterFragment : DashboardFragment() {
 
     override fun onResume() {
         super.onResume()
+        if (!isQuickSettings) {
+            duressMigrationBanner.start(preferenceScreen)
+        }
         viewModel.pageOpen()
         logSafetyCenterViewedEvent()
+    }
+
+    override fun onPause() {
+        duressMigrationBanner.stop()
+        super.onPause()
     }
 
     private fun configureInteractionLogger() {
