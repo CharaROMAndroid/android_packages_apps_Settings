@@ -18,13 +18,16 @@
     xmlns:settings="http://schemas.android.com/apk/res-auto"
     android:title="@string/safety_center_title">
     <com.android.settingslib.widget.StatusBannerPreference
+        android:order="-10"
         android:key="safety_center_status_banner"
         settings:controller="com.android.settings.safetycenter.ui.StatusBannerPreferenceController" />
 
     <com.android.settingslib.widget.BannerMessagePreferenceGroup
+        android:order="-5"
         android:key="issues_banner_group" />
 
     <PreferenceCategory
+        android:order="10"
         android:key="security_category"
         android:title="@string/security_header">
         <Preference
@@ -56,6 +59,7 @@
             settings:controller="com.android.settings.safetycenter.ui.SubpagePreferenceController"/>
     </PreferenceCategory>
     <PreferenceCategory
+        android:order="20"
         android:key="privacy_category"
         android:title="@string/privacy_dashboard_title">
         <Preference
@@ -77,6 +81,7 @@
             settings:profile="personal_profile" />
     </PreferenceCategory>
     <PreferenceCategory
+        android:order="30"
         android:key="more_security_privacy_category"
         android:title="@string/more_security_privacy_category_title">
         <com.android.settingslib.safetycenter.SafetySourcePreference
