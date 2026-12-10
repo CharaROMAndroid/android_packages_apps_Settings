@@ -77,7 +77,7 @@ class BuildMaintainerPreference :
         if (localMaintainer != null) {
             resolvedMaintainer = localMaintainer
             resolvedDonateUrl = sanitizeUrlOrNull(overlayDonateUrl)
-            applyState(preference)
+            applyOfficialState(preference)
             return
         }
 
@@ -320,5 +320,12 @@ class BuildMaintainerPreference :
         private const val OTA_JSON_URL =
             "https://raw.githubusercontent.com/chararomandroid/" +
                 "android_vendor_CharaOTA/refs/heads/hershey/%s.json"
+
+        // SHA-256 of the CharaROM platform certificate (vendor/lineage-priv/keys/platform).
+        private val OFFICIAL_PLATFORM_CERT_SHA256: Set<String> = setOf(
+            "b5990476c1e7755dee3013d413b1f97268af1e18fd5f30ca9c2e7b63746a43e0",
+        )
+
+        @Volatile private var officialSigned: Boolean? = null
     }
 }

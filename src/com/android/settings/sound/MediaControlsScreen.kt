@@ -78,7 +78,8 @@ open class MediaControlsScreen(context: Context) :
     }
 
     // Keep the public ACTION_MEDIA_CONTROLS_SETTINGS destination, not duplicate search results.
-    override fun isIndexable(context: Context) = false
+    override val indexable: Boolean
+        get() = false
 
     override fun fragmentClass(): Class<out Fragment>? = MediaControlsSettings::class.java
 
