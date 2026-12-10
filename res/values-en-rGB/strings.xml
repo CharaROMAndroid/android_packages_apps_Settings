@@ -6269,5 +6269,4 @@
     <string name="lock_screen_title" msgid="4701994278040604018">"Screen lock"</string>
     <string name="device_unlock_subpage_default_summary" msgid="7321899509231836294"/>
 
-    <string name="credentials_install_summary">Install certificates from storage</string>
 </resources>

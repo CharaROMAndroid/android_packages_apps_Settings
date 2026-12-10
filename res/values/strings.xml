@@ -15708,7 +15708,6 @@
     <string name="reset_private_space_options_summary">Permanently removes your private space and the apps inside it</string>
     <string name="factory_reset_options_summary">Wipes everything on this device and starts fresh</string>
 
-    <string name="credentials_install_summary">Install certificates from storage</string>
     <string name="sim_pin_status_on">SIM PIN on</string>
     <string name="sim_pin_status_off">Off</string>
     <string name="sim_pin_status_some">SIM PIN on for some SIMs</string>
