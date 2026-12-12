@@ -23,7 +23,7 @@ import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.res.Resources;
-import android.icu.text.RuleBasedNumberFormat;
+import android.icu.text.MessageFormat;
 import android.net.NetworkPolicy;
 import android.net.NetworkTemplate;
 import android.os.Bundle;
@@ -160,11 +160,10 @@ public class BillingCycleSettings extends DataUsageBaseFragment implements
     void updatePrefs() {
         final int cycleDay = services.mPolicyEditor.getPolicyCycleDay(mNetworkTemplate);
         if (cycleDay >= 1 && cycleDay <= 31) {
-            final RuleBasedNumberFormat ordinalFormat = new RuleBasedNumberFormat(
-                    requireContext().getResources().getConfiguration().getLocales().get(0),
-                    RuleBasedNumberFormat.ORDINAL);
+            final MessageFormat ordinalFormat = new MessageFormat("{0,ordinal}",
+                    requireContext().getResources().getConfiguration().getLocales().get(0));
             mBillingCycle.setSummary(requireContext().getString(R.string.data_usage_cycle_reset_day,
-                    ordinalFormat.format(cycleDay)));
+                    ordinalFormat.format(new Object[] {cycleDay})));
         } else {
             mBillingCycle.setSummary(null);
         }
