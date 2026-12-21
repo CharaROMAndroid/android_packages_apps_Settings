@@ -48,15 +48,6 @@
         settings:controller="com.android.settings.deviceinfo.hardwareinfo.TotalRAMPreferenceController"
         settings:enableCopying="true"/>
 
-    <!-- SerialNumber -->
-    <Preference
-        android:key="hardware_info_device_serial"
-        android:title="@string/status_serial_number"
-        android:summary="@string/summary_placeholder"
-        android:selectable="false"
-        settings:controller="com.android.settings.deviceinfo.hardwareinfo.SerialNumberPreferenceController"
-        settings:enableCopying="true"/>
-
     <!-- Hardware revision -->
     <Preference
         android:key="hardware_info_device_revision"
@@ -74,15 +65,5 @@
         android:selectable="false"
         settings:controller="com.android.settings.deviceinfo.hardwareinfo.ManufacturedYearPreferenceController"
         settings:enableCopying="true"/>
-
-    <!-- Radio info (moved from About phone) -->
-    <Preference
-        android:key="radio_info_settings"
-        android:title="@string/radio_info_title"
-        settings:isPreferenceVisible="@bool/config_show_sim_info">
-        <intent android:action="android.intent.action.MAIN"
-                android:targetPackage="com.android.phone"
-                android:targetClass="com.android.phone.settings.RadioInfo" />
-    </Preference>
 
 </PreferenceScreen>
