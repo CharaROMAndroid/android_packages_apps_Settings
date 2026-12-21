@@ -18,9 +18,9 @@ package com.android.settings.deviceinfo.firmwareversion
 
 import android.content.Context
 import android.os.Build
-import androidx.preference.Preference
-import com.android.settings.R
 import android.text.BidiFormatter
+import android.view.View.LAYOUT_DIRECTION_RTL
+import androidx.preference.Preference
 import androidx.test.core.app.ApplicationProvider
 import com.google.common.truth.Truth.assertThat
 import java.util.Locale
@@ -41,22 +41,25 @@ class SimpleBuildNumberPreferenceTest {
     }
 
     @Test
-    fun getSummary_collapsedAndToggle() {
+    fun bind_enablesCopyingWithoutClick() {
         val preference = Preference(context)
-        assertThat(simpleBuildNumberPreference.getSummary(context))
-            .isEqualTo(context.getString(R.string.device_info_protected_single_press))
-        simpleBuildNumberPreference.onPreferenceClick(preference)
+
+        simpleBuildNumberPreference.bind(preference, simpleBuildNumberPreference)
+
         assertThat(preference.isCopyingEnabled).isTrue()
-        simpleBuildNumberPreference.onPreferenceClick(preference)
-        assertThat(preference.isCopyingEnabled).isFalse()
-        assertThat(preference.summary)
-            .isEqualTo(context.getString(R.string.device_info_protected_single_press))
+        assertThat(preference.isSelectable).isFalse()
+        assertThat(preference.onPreferenceClickListener).isNull()
+        assertThat(simpleBuildNumberPreference.getSummary(context))
+            .isEqualTo(
+                BidiFormatter.getInstance(
+                    context.resources.configuration.layoutDirection == LAYOUT_DIRECTION_RTL
+                ).unicodeWrap(Build.FINGERPRINT)
+            )
     }
 
     @Test
     fun getSummary_ltr() {
         context.resources.configuration.setLayoutDirection(Locale.ENGLISH)
-        simpleBuildNumberPreference.onPreferenceClick(Preference(context))
         assertThat(simpleBuildNumberPreference.getSummary(context))
             .isEqualTo(BidiFormatter.getInstance(false).unicodeWrap(Build.FINGERPRINT))
     }
@@ -64,7 +67,6 @@ class SimpleBuildNumberPreferenceTest {
     @Test
     fun getSummary_rtl() {
         context.resources.configuration.setLayoutDirection(Locale("ar"))
-        simpleBuildNumberPreference.onPreferenceClick(Preference(context))
         assertThat(simpleBuildNumberPreference.getSummary(context))
             .isEqualTo(BidiFormatter.getInstance(true).unicodeWrap(Build.FINGERPRINT))
     }

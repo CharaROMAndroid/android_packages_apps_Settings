@@ -21,6 +21,10 @@ import static com.android.settings.core.BasePreferenceController.AVAILABLE_UNSEA
 import static com.google.common.truth.Truth.assertThat;
 
 import android.content.Context;
+import android.os.Build;
+import android.text.BidiFormatter;
+
+import androidx.preference.Preference;
 
 import org.junit.Before;
 import org.junit.Test;
@@ -48,5 +52,25 @@ public class SimpleBuildNumberPreferenceControllerTest {
     public void getAvailabilityStatus_unsearchable() {
         assertThat(mController.getAvailabilityStatus()).isEqualTo(AVAILABLE_UNSEARCHABLE);
     }
+    @Test
+    public void getSummary_alwaysShowsFingerprint() {
+        assertThat(mController.getSummary())
+                .isEqualTo(BidiFormatter.getInstance().unicodeWrap(Build.FINGERPRINT));
+    }
+
+    @Test
+    public void updateState_enablesCopyingWithoutClick() {
+        Preference preference = new Preference(mContext);
+        preference.setKey(mController.getPreferenceKey());
+
+        mController.updateState(preference);
+
+        assertThat(preference.getSummary()).isEqualTo(mController.getSummary());
+        assertThat(preference.isCopyingEnabled()).isTrue();
+        assertThat(mController.handlePreferenceTreeClick(preference)).isFalse();
+        assertThat(preference.getSummary()).isEqualTo(mController.getSummary());
+        assertThat(preference.isCopyingEnabled()).isTrue();
+    }
+
 }
 // LINT.ThenChange(SimpleBuildNumberPreferenceTest.kt)
