@@ -100,5 +100,41 @@
             android:title="@string/enable_webapp_minter_title"
             android:summary="@string/enable_webapp_minter_summary" />
 
+        <!-- autofill keeps its own key: AutofillCategoryController drives dependents -->
+        <PreferenceCategory
+            android:key="debug_autofill_category"
+            android:title="@string/debug_autofill_category"
+            settings:searchable="false">
+
+            <ListPreference
+                android:key="autofill_logging_level"
+                android:title="@string/autofill_logging_level_title"
+                android:entries="@array/autofill_logging_level_entries"
+                android:entryValues="@array/autofill_logging_level_values" />
+
+            <com.android.settings.development.autofill.AutofillMaxPartitionsPreference
+                android:key="autofill_max_partitions"
+                android:title="@string/autofill_max_partitions" />
+
+            <com.android.settings.development.autofill.AutofillVisibleDatasetsPreference
+                android:key="autofill_visible_datasets"
+                android:title="@string/autofill_max_visible_datasets" />
+
+            <Preference
+                android:key="autofill_reset_developer_options"
+                android:title="@string/autofill_reset_developer_options" />
+
+        </PreferenceCategory>
+
+        <!-- merged from former storage page -->
+
+        <Preference
+            android:key="shared_data"
+            android:title="@string/shared_data_title"
+            android:summary="@string/shared_data_summary">
+            <intent
+                android:targetPackage="com.android.settings"
+                android:targetClass="com.android.settings.development.storage.BlobInfoListView" />
+        </Preference>
     </PreferenceCategory>
 </PreferenceScreen>

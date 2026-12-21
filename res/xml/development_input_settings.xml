@@ -44,5 +44,12 @@
             android:title="@string/touchpad_visualizer"
             android:summary="@string/touchpad_visualizer_summary" />
 
+        <!-- merged from former input_method page -->
+
+        <SwitchPreferenceCompat
+            android:key="stylus_handwriting"
+            android:title="@string/stylus_handwriting"
+            android:defaultValue="true"
+            android:summary="@string/stylus_handwriting_summary" />
     </PreferenceCategory>
 </PreferenceScreen>

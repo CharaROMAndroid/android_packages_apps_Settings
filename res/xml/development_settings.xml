@@ -74,13 +74,6 @@
         android:order="800" />
 
     <Preference
-        android:key="development_monitoring"
-        android:title="@string/debug_monitoring_category"
-        android:summary="@string/development_monitoring_summary"
-        android:fragment="com.android.settings.development.MonitoringSettingsFragment"
-        android:order="900" />
-
-    <Preference
         android:key="development_apps"
         android:title="@string/debug_applications_category"
         android:summary="@string/development_apps_summary"
@@ -93,32 +86,4 @@
         android:summary="@string/development_windows_summary"
         android:fragment="com.android.settings.development.WindowManagementSettingsFragment"
         android:order="1100" />
-
-    <Preference
-        android:key="development_autofill"
-        android:title="@string/debug_autofill_category"
-        android:summary="@string/development_autofill_summary"
-        android:fragment="com.android.settings.development.AutofillSettingsFragment"
-        android:order="1200" />
-
-    <Preference
-        android:key="development_storage"
-        android:title="@string/storage_category"
-        android:summary="@string/development_storage_summary"
-        android:fragment="com.android.settings.development.StorageSettingsFragment"
-        android:order="1300" />
-
-    <Preference
-        android:key="development_location"
-        android:title="@string/location_category"
-        android:summary="@string/development_location_summary"
-        android:fragment="com.android.settings.development.LocationSettingsFragment"
-        android:order="1400" />
-
-    <Preference
-        android:key="development_input_method"
-        android:title="@string/input_method_category"
-        android:summary="@string/development_input_method_summary"
-        android:fragment="com.android.settings.development.InputMethodSettingsFragment"
-        android:order="1500" />
 </PreferenceScreen>
