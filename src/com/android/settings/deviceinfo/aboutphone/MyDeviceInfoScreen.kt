@@ -26,7 +26,8 @@ import com.android.settings.R
 import com.android.settings.Settings.MyDeviceInfoActivity
 import com.android.settings.core.PreferenceScreenMixin
 import com.android.settings.deviceinfo.firmwareversion.FirmwareVersionScreen
-import com.android.settings.deviceinfo.hardwareinfo.HardwareInfoScreen
+import com.android.settings.deviceinfo.hardwareinfo.DeviceModelPreference
+import com.android.settings.deviceinfo.hardwareinfo.HardwareVersionPreference
 import com.android.settings.flags.Flags
 import com.android.settings.utils.makeLaunchIntent
 import com.android.settingslib.metadata.PreferenceCategory
@@ -81,12 +82,20 @@ open class MyDeviceInfoScreen :
     override fun getPreferenceHierarchy(context: Context, coroutineScope: CoroutineScope) =
         preferenceHierarchy(context) {
             +PreferenceCategory(
+                key = HARDWARE_INFO_CATEGORY,
+                purpose = R.string.device_detail_category_purpose,
+                title = R.string.my_device_info_hardware_info_category_title,
+            ) +=
+                {
+                    +DeviceModelPreference() order 10
+                    +HardwareVersionPreference() order 40
+                }
+            +PreferenceCategory(
                 key = DEVICE_DETAIL_CATEGORY,
                 purpose = R.string.device_detail_category_purpose,
                 title = R.string.my_device_info_device_details_category_title,
             ) +=
                 {
-                    +HardwareInfoScreen.KEY order 30
                     +FirmwareVersionScreen.KEY order 42
                 }
         }
@@ -96,6 +105,7 @@ open class MyDeviceInfoScreen :
     companion object {
         const val KEY = "my_device_info_pref_screen"
 
+        internal const val HARDWARE_INFO_CATEGORY = "hardware_info_category"
         internal const val DEVICE_DETAIL_CATEGORY = "device_detail_category"
     }
 }
