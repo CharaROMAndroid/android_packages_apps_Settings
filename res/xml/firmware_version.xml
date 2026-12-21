@@ -83,7 +83,8 @@
     <Preference
         android:key="os_build_number"
         android:title="@string/build_fingerprint"
-        android:summary="@string/device_info_protected_single_press"
+        android:selectable="false"
+        settings:enableCopying="true"
         settings:searchable="false"
         settings:controller="com.android.settings.deviceinfo.firmwareversion.SimpleBuildNumberPreferenceController"/>
 

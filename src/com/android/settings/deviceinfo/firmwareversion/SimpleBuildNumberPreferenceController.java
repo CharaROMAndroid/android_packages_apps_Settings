@@ -22,13 +22,10 @@ import android.text.BidiFormatter;
 
 import androidx.preference.Preference;
 
-import com.android.settings.R;
 import com.android.settings.core.BasePreferenceController;
 
 // LINT.IfChange
 public class SimpleBuildNumberPreferenceController extends BasePreferenceController {
-
-    private boolean mExpanded;
 
     public SimpleBuildNumberPreferenceController(Context context,
             String preferenceKey) {
@@ -42,25 +39,13 @@ public class SimpleBuildNumberPreferenceController extends BasePreferenceControl
 
     @Override
     public CharSequence getSummary() {
-        return mExpanded ? BidiFormatter.getInstance().unicodeWrap(Build.FINGERPRINT)
-                : mContext.getString(R.string.device_info_protected_single_press);
+        return BidiFormatter.getInstance().unicodeWrap(Build.FINGERPRINT);
     }
 
     @Override
     public void updateState(Preference preference) {
         super.updateState(preference);
-        preference.setCopyingEnabled(mExpanded);
+        preference.setCopyingEnabled(true);
     }
-
-    @Override
-    public boolean handlePreferenceTreeClick(Preference preference) {
-        if (!getPreferenceKey().equals(preference.getKey())) {
-            return false;
-        }
-        mExpanded = !mExpanded;
-        updateState(preference);
-        return true;
-    }
-
 }
 // LINT.ThenChange(SimpleBuildNumberPreference.kt)

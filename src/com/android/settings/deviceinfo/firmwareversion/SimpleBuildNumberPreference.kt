@@ -32,10 +32,7 @@ import com.android.settingslib.preference.PreferenceBinding
 
 // LINT.IfChange
 class SimpleBuildNumberPreference :
-    PersistentPreference<String>, PreferenceMetadata, PreferenceSummaryProvider, PreferenceBinding,
-    Preference.OnPreferenceClickListener {
-
-    private var expanded = false
+    PersistentPreference<String>, PreferenceMetadata, PreferenceSummaryProvider, PreferenceBinding {
 
     override val key: String
         get() = "os_build_number"
@@ -58,23 +55,14 @@ class SimpleBuildNumberPreference :
     override fun storage(context: Context): KeyValueStore = createSummaryStorage(context, key)
 
     override fun getSummary(context: Context): CharSequence? {
-        if (!expanded) return context.getString(R.string.device_info_protected_single_press)
         val isRtl = context.resources.configuration.layoutDirection == LAYOUT_DIRECTION_RTL
         return BidiFormatter.getInstance(isRtl).unicodeWrap(Build.FINGERPRINT)
     }
 
     override fun bind(preference: Preference, metadata: PreferenceMetadata) {
         super.bind(preference, metadata)
-        preference.isSelectable = true
-        preference.isCopyingEnabled = expanded
-        preference.onPreferenceClickListener = this
-    }
-
-    override fun onPreferenceClick(preference: Preference): Boolean {
-        expanded = !expanded
-        preference.summary = getSummary(preference.context)
-        preference.isCopyingEnabled = expanded
-        return true
+        preference.isSelectable = false
+        preference.isCopyingEnabled = true
     }
 
     override val sensitivityLevel
