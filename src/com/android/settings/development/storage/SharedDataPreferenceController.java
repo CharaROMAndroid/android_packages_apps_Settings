@@ -51,12 +51,15 @@ public class SharedDataPreferenceController extends DeveloperOptionsPreferenceCo
             final boolean showPref = mBlobStoreManager != null
                     && !mBlobStoreManager.queryBlobsForUser(UserHandle.CURRENT).isEmpty();
             preference.setEnabled(showPref);
+            // Nothing to inspect: hide the row instead of showing a dead entry.
+            preference.setVisible(showPref);
             preference.setSummary(
                     showPref ? com.android.settingslib.R.string.shared_data_summary
                             : com.android.settingslib.R.string.shared_data_no_blobs_text);
         } catch (IOException e) {
             Log.e(TAG, "Unable to fetch blobs for current user: " + e.getMessage());
             preference.setEnabled(false);
+            preference.setVisible(false);
             preference.setSummary(com.android.settingslib.R.string.shared_data_no_blobs_text);
         }
     }
