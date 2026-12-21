@@ -26,7 +26,6 @@ import com.android.settings.dashboard.DashboardFragment;
 import com.android.settings.deviceinfo.imei.ImeiInfoPreferenceController;
 import com.android.settings.deviceinfo.simstatus.EidStatus;
 import com.android.settings.deviceinfo.simstatus.SimEidPreferenceController;
-import com.android.settings.deviceinfo.simstatus.SimStatusPreferenceController;
 import com.android.settings.deviceinfo.simstatus.SlotSimStatus;
 import com.android.settings.search.BaseSearchIndexProvider;
 import com.android.settingslib.core.AbstractPreferenceController;
@@ -90,10 +89,6 @@ public class NetworkAddressesFragment extends DashboardFragment {
             controllers.add(imei);
         }
         for (int slot = 0; slot < slotSimStatus.size(); slot++) {
-            final SimStatusPreferenceController sim =
-                    new SimStatusPreferenceController(context, slotSimStatus.getPreferenceKey(slot));
-            sim.init(fragment, slotSimStatus);
-            controllers.add(sim);
             if (fragment != null) {
                 final ImeiInfoPreferenceController imei =
                         new ImeiInfoPreferenceController(context,

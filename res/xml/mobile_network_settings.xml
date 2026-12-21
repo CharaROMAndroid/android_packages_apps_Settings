@@ -69,6 +69,17 @@
             settings:allowDividerBelow="true"
             settings:enableCopying="true"/>
 
+        <!-- Indexed per subscription by SimStatusSearchItem. -->
+        <Preference
+            android:key="sim_status"
+            android:order="55"
+            android:title="@string/sim_status_title"
+            android:summary="@string/summary_placeholder"
+            settings:keywords="@string/keywords_sim_status"
+            settings:searchable="false"
+            settings:isPreferenceVisible="@bool/config_show_sim_info"
+            settings:controller="com.android.settings.network.telephony.MobileNetworkSimStatusPreferenceController"/>
+
         <Preference
             android:key="cdma_lte_data_service_key"
             android:order="60"
