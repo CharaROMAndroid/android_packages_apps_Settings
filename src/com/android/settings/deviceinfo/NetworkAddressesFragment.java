@@ -38,7 +38,7 @@ import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
-/** Subpage of About phone holding SIM status and device/network identifiers. */
+/** Subpage of About phone holding device identifiers and radio information. */
 @SearchIndexable
 public class NetworkAddressesFragment extends DashboardFragment {
 
