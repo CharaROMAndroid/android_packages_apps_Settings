@@ -20,6 +20,7 @@ import android.content.Context
 import android.provider.Settings
 import android.telephony.SubscriptionInfo
 import com.android.settings.R
+import com.android.settings.core.BasePreferenceController.AVAILABLE
 import com.android.settings.datausage.BillingCyclePreferenceController.Companion.BillingCycleSearchItem
 import com.android.settings.network.telephony.CarrierSettingsVersionPreferenceController.Companion.CarrierSettingsVersionSearchItem
 import com.android.settings.network.telephony.DataUsagePreferenceController.Companion.DataUsageSearchItem
@@ -102,6 +103,32 @@ class MobileNetworkSettingsSearchIndex(
         )
     }
 
+    /** Keeps the landing subscription and highlighted preference aligned with the visible row. */
+    class SimStatusSearchItem(private val context: Context) :
+        MobileNetworkSettingsSearchItem {
+        private val controller =
+            MobileNetworkSimStatusPreferenceController(
+                context,
+                MobileNetworkSimStatusPreferenceController.KEY,
+            )
+
+        override fun getSearchResult(subId: Int): MobileNetworkSettingsSearchResult? {
+            if (controller.getAvailabilityStatus(subId) != AVAILABLE) {
+                return null
+            }
+            val info = context.requireSubscriptionManager().getActiveSubscriptionInfo(subId)
+                ?: return null
+            return MobileNetworkSettingsSearchResult(
+                key = MobileNetworkSimStatusPreferenceController.KEY,
+                title = context.getString(R.string.sim_status_title),
+                keywords = context.getString(
+                    if (info.isEmbedded) R.string.keywords_sim_status_esim
+                    else R.string.keywords_sim_status
+                ),
+            )
+        }
+    }
+
     companion object {
         /** suppress full page if user is not admin */
         @JvmStatic
@@ -121,6 +148,7 @@ class MobileNetworkSettingsSearchIndex(
                 WifiCallingSearchItem(context),
                 SatelliteConnectivitySearchItem(context),
                 SimRingtoneSearchItem(context),
+                SimStatusSearchItem(context),
             )
     }
 }

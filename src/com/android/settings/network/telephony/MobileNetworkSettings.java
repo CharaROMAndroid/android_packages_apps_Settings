@@ -269,6 +269,7 @@ public class MobileNetworkSettings extends AbstractMobileNetworkSettings impleme
         if (!isCatalystEnabled()) {
             use(MobileNetworkSwitchController.class).init(mSubId);
         }
+        use(MobileNetworkSimStatusPreferenceController.class).init(mSubId).setHost(this);
         use(CarrierSettingsVersionPreferenceController.class).init(mSubId);
         if (!isCatalystEnabled()) {
             use(BillingCyclePreferenceController.class).init(mSubId);
