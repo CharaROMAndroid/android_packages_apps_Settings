@@ -266,7 +266,12 @@ public class DevelopmentSettingsDashboardFragment extends RestrictedDashboardFra
         // Set up primary switch
         mSwitchBar = ((SettingsActivity) getActivity()).getSwitchBar();
         mSwitchBar.setTitle(getContext().getString(R.string.developer_options_main_switch_title));
-        mSwitchBar.show();
+        // Only the overview shows the master switch; subpages keep the controller for state.
+        if (getVisibleDevelopmentCategory() == null) {
+            mSwitchBar.show();
+        } else {
+            mSwitchBar.hide();
+        }
         mSwitchBarController = new DevelopmentSwitchBarController(
                 this /* DevelopmentSettings */, mSwitchBar, mIsAvailable,
                 getSettingsLifecycle());
