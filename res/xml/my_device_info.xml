@@ -62,20 +62,66 @@
     </PreferenceCategory>
 
     <PreferenceCategory
+        android:key="hardware_info_category"
+        android:selectable="false"
+        android:title="@string/my_device_info_hardware_info_category_title">
+
+        <!-- Model -->
+        <Preference
+            android:key="hardware_info_device_model"
+            android:order="10"
+            android:title="@string/model_info"
+            android:summary="@string/summary_placeholder"
+            android:selectable="false"
+            settings:keywords="@string/keywords_model_and_hardware"
+            settings:controller="com.android.settings.deviceinfo.hardwareinfo.DeviceModelPreferenceController"
+            settings:enableCopying="true"/>
+
+        <!-- Platform -->
+        <Preference
+            android:key="hardware_info_platform"
+            android:order="20"
+            android:title="@string/platform_revision"
+            android:summary="@string/summary_placeholder"
+            android:selectable="false"
+            settings:controller="com.android.settings.deviceinfo.hardwareinfo.PlatformRevisionPreferenceController"
+            settings:enableCopying="true"/>
+
+        <!-- Total RAM -->
+        <Preference
+            android:key="hardware_info_ram"
+            android:order="30"
+            android:title="@string/total_ram"
+            android:summary="@string/summary_placeholder"
+            android:selectable="false"
+            settings:controller="com.android.settings.deviceinfo.hardwareinfo.TotalRAMPreferenceController"
+            settings:enableCopying="true"/>
+
+        <!-- Hardware revision -->
+        <Preference
+            android:key="hardware_info_device_revision"
+            android:order="40"
+            android:title="@string/hardware_revision"
+            android:summary="@string/summary_placeholder"
+            android:selectable="false"
+            settings:controller="com.android.settings.deviceinfo.hardwareinfo.HardwareRevisionPreferenceController"
+            settings:enableCopying="true"/>
+
+        <!-- Manufactured year -->
+        <Preference
+            android:key="hardware_info_manufactured_year"
+            android:order="50"
+            android:title="@string/manufactured_year"
+            android:summary="@string/summary_placeholder"
+            android:selectable="false"
+            settings:controller="com.android.settings.deviceinfo.hardwareinfo.ManufacturedYearPreferenceController"
+            settings:enableCopying="true"/>
+    </PreferenceCategory>
+
+    <PreferenceCategory
         android:key="device_detail_category"
         android:selectable="false"
         android:title="@string/my_device_info_device_details_category_title">
-
-        <!-- Model & hardware -->
-        <Preference
-            android:key="device_model"
-            android:order="30"
-            android:title="@string/model_info"
-            android:summary="@string/summary_placeholder"
-            android:fragment="com.android.settings.deviceinfo.hardwareinfo.HardwareInfoFragment"
-            settings:enableCopying="true"
-            settings:keywords="@string/keywords_model_and_hardware"
-            settings:controller="com.android.settings.deviceinfo.HardwareInfoPreferenceController"/>
 
         <!-- Android version -->
         <Preference

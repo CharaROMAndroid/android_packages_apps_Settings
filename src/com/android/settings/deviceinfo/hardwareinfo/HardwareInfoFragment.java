@@ -16,50 +16,13 @@
 
 package com.android.settings.deviceinfo.hardwareinfo;
 
-import android.app.settings.SettingsEnums;
-import android.content.Context;
+import com.android.settings.deviceinfo.aboutphone.MyDeviceInfoFragment;
 
-import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
-
-import com.android.settings.R;
-import com.android.settings.dashboard.DashboardFragment;
-import com.android.settings.search.BaseSearchIndexProvider;
-import com.android.settingslib.search.SearchIndexable;
-
-// LINT.IfChange
-@SearchIndexable
-public class HardwareInfoFragment extends DashboardFragment {
-
-    public static final String TAG = "HardwareInfo";
-
-    @Override
-    public int getMetricsCategory() {
-        return SettingsEnums.DIALOG_SETTINGS_HARDWARE_INFO;
-    }
-
-    @Override
-    protected int getPreferenceScreenResId() {
-        return R.xml.hardware_info;
-    }
-
-    @Override
-    protected String getLogTag() {
-        return TAG;
-    }
-
-    @Override
-    public @Nullable String getPreferenceScreenBindingKey(@NonNull Context context) {
-        return HardwareInfoScreen.KEY;
-    }
-
-    public static final BaseSearchIndexProvider SEARCH_INDEX_DATA_PROVIDER =
-            new BaseSearchIndexProvider(R.xml.hardware_info) {
-
-                @Override
-                protected boolean isPageSearchEnabled(Context context) {
-                    return context.getResources().getBoolean(R.bool.config_show_device_model);
-                }
-            };
+/**
+ * Compatibility destination for existing hardware-info and Preferences API links.
+ *
+ * Hardware information now lives inline on About phone. Inherit its controllers and binding
+ * instead of maintaining a duplicate screen or search index.
+ */
+public class HardwareInfoFragment extends MyDeviceInfoFragment {
 }
-// LINT.ThenChange(HardwareInfoScreen.kt)
