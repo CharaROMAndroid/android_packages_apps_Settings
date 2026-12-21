@@ -15684,21 +15684,16 @@
     <string name="duress_pwd_device_warning_proceed">Proceed anyway</string>
     <string name="chara_version_title">CharaROM version</string>
     <string name="chara_version_summary">%1$s (%2$s)\n%3$s</string>
-    <string name="development_debugging_summary">USB and wireless debugging, adb authorizations, and logging</string>
+    <string name="development_debugging_summary">USB and wireless debugging, logging, and mock locations</string>
     <string name="development_general_title">General</string>
     <string name="development_general_summary">Memory, system behaviour, WebView, and DSU</string>
     <string name="development_networking_summary">Bluetooth, Wi-Fi, mobile data, and USB</string>
-    <string name="development_input_summary">Touch, pointer, keyboard, and touchpad feedback</string>
+    <string name="development_input_summary">Touch, pointer, keyboard, touchpad feedback, and stylus handwriting</string>
     <string name="development_drawing_summary">Layout bounds, animations, and display simulation</string>
-    <string name="development_graphics_summary">GPU rendering, overlays, and colour simulation</string>
+    <string name="development_graphics_summary">GPU rendering, overlays, colour simulation, and strict mode</string>
     <string name="development_media_summary">USB audio, transcoding, and DRM</string>
-    <string name="development_monitoring_summary">Strict mode and GPU rendering profiles</string>
-    <string name="development_apps_summary">Background processes, app debugging, and compatibility</string>
+    <string name="development_apps_summary">Background processes, app debugging, compatibility, autofill, and shared data</string>
     <string name="development_windows_summary">Resizable apps, freeform windows, and desktop mode</string>
-    <string name="development_autofill_summary">Autofill logging, limits, and reset options</string>
-    <string name="development_storage_summary">Shared app data and storage diagnostics</string>
-    <string name="development_location_summary">Mock locations and raw GNSS measurements</string>
-    <string name="development_input_method_summary">Stylus handwriting and input methods</string>
 
     <!-- Descriptions for the actions on the Reset options page. -->
     <string name="reset_mobile_network_options_summary">Mobile data, APNs and carrier preferences go back to defaults</string>

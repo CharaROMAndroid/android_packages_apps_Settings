@@ -103,13 +103,8 @@ public class DevelopmentSettingsDashboardFragment extends RestrictedDashboardFra
             R.xml.development_drawing_settings,
             R.xml.development_graphics_settings,
             R.xml.development_media_settings,
-            R.xml.development_monitoring_settings,
             R.xml.development_apps_settings,
-            R.xml.development_windows_settings,
-            R.xml.development_autofill_settings,
-            R.xml.development_storage_settings,
-            R.xml.development_location_settings,
-            R.xml.development_input_method_settings
+            R.xml.development_windows_settings
     };
 
     private static final String[] CATEGORY_KEYS = {
@@ -120,13 +115,8 @@ public class DevelopmentSettingsDashboardFragment extends RestrictedDashboardFra
             "debug_drawing_category",
             "debug_hw_drawing_category",
             "media_category",
-            "debug_monitoring_category",
             "debug_applications_category",
-            "window_management_category",
-            "debug_autofill_category",
-            "storage_category",
-            "location_category",
-            "input_method_category"
+            "window_management_category"
     };
 
     @VisibleForTesting static final int REQUEST_BIOMETRIC_PROMPT = 100;

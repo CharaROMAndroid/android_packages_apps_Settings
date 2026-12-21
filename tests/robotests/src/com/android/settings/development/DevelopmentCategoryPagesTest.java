@@ -38,15 +38,6 @@ public class DevelopmentCategoryPagesTest {
     }
 
     @Test
-    public void autofillSettingsFragment_hasOwnSearchLandingPage() {
-        final AutofillSettingsFragment fragment = new AutofillSettingsFragment();
-        assertThat(fragment.getVisibleDevelopmentCategory()).isEqualTo("debug_autofill_category");
-        assertThat(AutofillSettingsFragment.SEARCH_INDEX_DATA_PROVIDER
-                .getXmlResourcesToIndex(RuntimeEnvironment.application, true).get(0).xmlResId)
-                .isEqualTo(R.xml.development_autofill_settings);
-    }
-
-    @Test
     public void debuggingSettingsFragment_hasOwnSearchLandingPage() {
         final DebuggingSettingsFragment fragment = new DebuggingSettingsFragment();
         assertThat(fragment.getVisibleDevelopmentCategory()).isEqualTo("debug_debugging_category");
@@ -83,30 +74,12 @@ public class DevelopmentCategoryPagesTest {
     }
 
     @Test
-    public void inputMethodSettingsFragment_hasOwnSearchLandingPage() {
-        final InputMethodSettingsFragment fragment = new InputMethodSettingsFragment();
-        assertThat(fragment.getVisibleDevelopmentCategory()).isEqualTo("input_method_category");
-        assertThat(InputMethodSettingsFragment.SEARCH_INDEX_DATA_PROVIDER
-                .getXmlResourcesToIndex(RuntimeEnvironment.application, true).get(0).xmlResId)
-                .isEqualTo(R.xml.development_input_method_settings);
-    }
-
-    @Test
     public void inputSettingsFragment_hasOwnSearchLandingPage() {
         final InputSettingsFragment fragment = new InputSettingsFragment();
         assertThat(fragment.getVisibleDevelopmentCategory()).isEqualTo("debug_input_category");
         assertThat(InputSettingsFragment.SEARCH_INDEX_DATA_PROVIDER
                 .getXmlResourcesToIndex(RuntimeEnvironment.application, true).get(0).xmlResId)
                 .isEqualTo(R.xml.development_input_settings);
-    }
-
-    @Test
-    public void locationSettingsFragment_hasOwnSearchLandingPage() {
-        final LocationSettingsFragment fragment = new LocationSettingsFragment();
-        assertThat(fragment.getVisibleDevelopmentCategory()).isEqualTo("location_category");
-        assertThat(LocationSettingsFragment.SEARCH_INDEX_DATA_PROVIDER
-                .getXmlResourcesToIndex(RuntimeEnvironment.application, true).get(0).xmlResId)
-                .isEqualTo(R.xml.development_location_settings);
     }
 
     @Test
@@ -119,30 +92,12 @@ public class DevelopmentCategoryPagesTest {
     }
 
     @Test
-    public void monitoringSettingsFragment_hasOwnSearchLandingPage() {
-        final MonitoringSettingsFragment fragment = new MonitoringSettingsFragment();
-        assertThat(fragment.getVisibleDevelopmentCategory()).isEqualTo("debug_monitoring_category");
-        assertThat(MonitoringSettingsFragment.SEARCH_INDEX_DATA_PROVIDER
-                .getXmlResourcesToIndex(RuntimeEnvironment.application, true).get(0).xmlResId)
-                .isEqualTo(R.xml.development_monitoring_settings);
-    }
-
-    @Test
     public void networkingSettingsFragment_hasOwnSearchLandingPage() {
         final NetworkingSettingsFragment fragment = new NetworkingSettingsFragment();
         assertThat(fragment.getVisibleDevelopmentCategory()).isEqualTo("debug_networking_category");
         assertThat(NetworkingSettingsFragment.SEARCH_INDEX_DATA_PROVIDER
                 .getXmlResourcesToIndex(RuntimeEnvironment.application, true).get(0).xmlResId)
                 .isEqualTo(R.xml.development_networking_settings);
-    }
-
-    @Test
-    public void storageSettingsFragment_hasOwnSearchLandingPage() {
-        final StorageSettingsFragment fragment = new StorageSettingsFragment();
-        assertThat(fragment.getVisibleDevelopmentCategory()).isEqualTo("storage_category");
-        assertThat(StorageSettingsFragment.SEARCH_INDEX_DATA_PROVIDER
-                .getXmlResourcesToIndex(RuntimeEnvironment.application, true).get(0).xmlResId)
-                .isEqualTo(R.xml.development_storage_settings);
     }
 
     @Test
