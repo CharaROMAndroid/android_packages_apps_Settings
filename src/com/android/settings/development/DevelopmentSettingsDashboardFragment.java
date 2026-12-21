@@ -47,6 +47,7 @@ import androidx.annotation.Nullable;
 import androidx.annotation.VisibleForTesting;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceCategory;
+import androidx.preference.PreferenceGroup;
 import androidx.preference.PreferenceScreen;
 
 import androidx.localbroadcastmanager.content.LocalBroadcastManager;
@@ -524,6 +525,64 @@ public class DevelopmentSettingsDashboardFragment extends RestrictedDashboardFra
             screen.removePreference(preference);
             hidden.addPreference(preference);
         }
+        if (visibleCategory != null) {
+            final Preference category = screen.findPreference(visibleCategory);
+            if (category != null) {
+                mCategoryTitle = category.getTitle();
+                category.setTitle(null);
+            }
+        }
+    }
+
+    /** Overview row key and the category it opens, used to hide categories with no usable rows. */
+    private static final String[][] OVERVIEW_CATEGORIES = {
+            {"development_general", "debug_misc_category"},
+            {"development_debugging", "debug_debugging_category"},
+            {"development_networking", "debug_networking_category"},
+            {"development_input", "debug_input_category"},
+            {"development_drawing", "debug_drawing_category"},
+            {"development_graphics", "debug_hw_drawing_category"},
+            {"development_media", "media_category"},
+            {"development_apps", "debug_applications_category"},
+            {"development_windows", "window_management_category"}
+    };
+
+    @Nullable
+    private CharSequence mCategoryTitle;
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        if (Utils.isMonkeyRunning() || getPreferenceScreen() == null) {
+            return;
+        }
+        final String visibleCategory = getVisibleDevelopmentCategory();
+        if (visibleCategory == null) {
+            for (String[] entry : OVERVIEW_CATEGORIES) {
+                final Preference row = findPreference(entry[0]);
+                final PreferenceGroup category = findPreference(entry[1]);
+                if (row != null && category != null) {
+                    row.setVisible(hasVisibleRow(category));
+                }
+            }
+        } else if (mCategoryTitle != null) {
+            // The category name is the page title, so the duplicate header is dropped.
+            getActivity().setTitle(mCategoryTitle);
+        }
+    }
+
+    private static boolean hasVisibleRow(PreferenceGroup group) {
+        for (int i = 0; i < group.getPreferenceCount(); i++) {
+            final Preference preference = group.getPreference(i);
+            if (!preference.isVisible()) {
+                continue;
+            }
+            if (!(preference instanceof PreferenceGroup)
+                    || hasVisibleRow((PreferenceGroup) preference)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /** Null is the category overview; subpages expose exactly one original category. */
