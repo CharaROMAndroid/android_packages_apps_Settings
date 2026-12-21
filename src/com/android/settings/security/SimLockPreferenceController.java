@@ -101,10 +101,13 @@ public class SimLockPreferenceController extends BasePreferenceController {
         int protectedCount = 0;
         int count = 0;
         if (subscriptions != null) {
+            final AutoManagedSimPinHelper helper = new AutoManagedSimPinHelper(mContext);
             for (SubscriptionInfo info : subscriptions) {
                 count++;
-                if (mTelephonyManager.createForSubscriptionId(
-                        info.getSubscriptionId()).isIccLockEnabled()) {
+                // Match SimPinProtectionToggleController: an auto-managed PIN counts as on.
+                final int subId = info.getSubscriptionId();
+                if (helper.isPinAutoManagedForSubscription(subId)
+                        || mTelephonyManager.createForSubscriptionId(subId).isIccLockEnabled()) {
                     protectedCount++;
                 }
             }
