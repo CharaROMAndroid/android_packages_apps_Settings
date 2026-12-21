@@ -67,7 +67,6 @@ public class NetworkAddressesFragment extends DashboardFragment {
     private static List<AbstractPreferenceController> buildPreferenceControllers(
             Context context, NetworkAddressesFragment fragment, Lifecycle lifecycle) {
         final List<AbstractPreferenceController> controllers = new ArrayList<>();
-        controllers.add(new IpAddressPreferenceController(context, lifecycle));
         controllers.add(new WifiMacAddressPreferenceController(context, lifecycle));
         controllers.add(new BluetoothAddressPreferenceController(context, lifecycle));
         // Keep telephony queries off the UI thread and retain subscription-change observation.

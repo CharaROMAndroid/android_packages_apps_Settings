@@ -87,15 +87,6 @@
         android:order="1"
         android:selectable="false">
 
-        <!-- IP address -->
-        <Preference
-            android:key="wifi_ip_address"
-            android:order="1"
-            android:title="@string/wifi_ip_address"
-            android:summary="@string/summary_placeholder"
-            android:selectable="false"
-            settings:enableCopying="true"/>
-
         <!-- Wi-Fi MAC address -->
         <Preference
             android:key="saved_accesspoints_wifi_mac_address"
