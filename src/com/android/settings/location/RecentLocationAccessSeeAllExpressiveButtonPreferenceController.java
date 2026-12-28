@@ -17,6 +17,7 @@ package com.android.settings.location;
 
 import android.content.Context;
 
+import androidx.preference.Preference;
 import androidx.preference.PreferenceScreen;
 
 import com.android.settings.core.SubSettingLauncher;
