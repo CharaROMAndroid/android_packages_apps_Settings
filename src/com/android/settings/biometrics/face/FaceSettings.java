@@ -221,7 +221,6 @@ public class FaceSettings extends DashboardFragment {
                 ? use(BiometricLockscreenBypassPreferenceController.class)
                 : use(FaceSettingsLockscreenBypassPreferenceController.class);
         mLockscreenController.setUserId(mUserId);
-        use(FaceSettingsSwipePreferenceController.class).setUserId(mUserId);
 
         final int descriptionResId = FeatureFactory.getFeatureFactory()
                 .getFaceFeatureProvider().getFaceSettingsFeatureProvider()
@@ -240,10 +239,8 @@ public class FaceSettings extends DashboardFragment {
         Preference confirmPref = findPreference(FaceSettingsConfirmPreferenceController.KEY);
         Preference bypassPref =
                 findPreference(mLockscreenController.getPreferenceKey());
-        Preference swipePref = findPreference(
-                use(FaceSettingsSwipePreferenceController.class).getPreferenceKey());
         mTogglePreferences = new ArrayList<>(Arrays.asList(
-                keyguardPref, appPref, attentionPref, confirmPref, bypassPref, swipePref));
+                keyguardPref, appPref, attentionPref, confirmPref, bypassPref));
 
         if (Flags.biometricsOnboardingEducation()) {
             if (use(FaceSettingsKeyguardUnlockPreferenceController.class) != null) {
@@ -301,8 +298,6 @@ public class FaceSettings extends DashboardFragment {
                 || mUserManager.getUserInfo(mUserId).isPrivateProfile()) {
             removePreference(FaceSettingsKeyguardPreferenceController.KEY);
             removePreference(mLockscreenController.getPreferenceKey());
-            removePreference(
-                    use(FaceSettingsSwipePreferenceController.class).getPreferenceKey());
         }
 
         if (savedInstanceState != null) {
